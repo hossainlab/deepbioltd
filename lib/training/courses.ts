@@ -17,6 +17,7 @@ import { ampDiscovery } from './amp-discovery'
 import { agenticDrugDiscovery } from './agentic-drug-discovery'
 import { agenticAiLifeSciences } from './agentic-ai-life-sciences'
 import { mathFoundationsBiologists } from './math-foundations-biologists'
+import { preUniversityCompBio } from './pre-university-comp-bio'
 
 /** A reading, linked when it has a public URL. */
 export interface Reading {
@@ -266,6 +267,7 @@ export const courses: Course[] = [
   aiBiologicalDiscovery,
   agenticAiLifeSciences,
   mathFoundationsBiologists,
+  preUniversityCompBio,
   agenticAiCompBio,
   agenticCheminformatics,
   agenticDrugDiscovery,

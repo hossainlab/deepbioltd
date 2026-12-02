@@ -85,6 +85,16 @@ function CourseGlyph({ slug }: { slug: string }) {
           <path d="M50 22h4M60 22h4M50 30h4M60 30h4M50 38h4M60 38h4" opacity={0.6} />
         </g>
       )
+    case 'pre-university-computational-biology':
+      // A DNA double helix beside a code prompt: biology read by a computer.
+      return (
+        <g {...stroke}>
+          <path d="M10 8c0 10 18 14 18 22s-18 12-18 22M28 8c0 10-18 14-18 22s18 12 18 22" />
+          <path d="M13 14h12M13 46h12M16 22h6M16 38h6" opacity={0.6} />
+          <rect x="40" y="16" width="32" height="28" rx="3" />
+          <path d="M46 25l5 5-5 5M55 36h10" />
+        </g>
+      )
     case 'foundation-models-for-biological-discovery':
       // An open book with a spark: the handbook-led seminar.
       return (
