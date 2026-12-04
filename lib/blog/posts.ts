@@ -69,19 +69,19 @@ export const posts: Post[] = [
   {
     slug: 'community-partnership-program',
     title: 'Introducing the DeepBio Community Partnership Program',
-    dek: 'A partnership for student bioinformatics and biotech clubs, ISCB regional chapters, and the societies that run computational biology events: speakers, workshops, free seats and co-hosted events, with no fee in either direction.',
+    dek: 'A capped, no-fee partnership for student bioinformatics and biotech clubs, ISCB regional chapters, and academic societies: online talks, an annual hands-on workshop, scholarship seats and member discounts.',
     category: 'Partnerships',
     date: '2026-12-03',
     author: 'DeepBio Limited',
     intro: [
       lead(
-        'We are opening the DeepBio Community Partnership Program to student clubs, societies and regional chapters working in computational biology. Partner communities get speakers, hands-on workshops, free seats in our courses for their members, and support running their own events — in return for being a real community rather than a mailing list.',
+        'We are opening the DeepBio Community Partnership Program to student clubs, societies and regional chapters working in computational biology. Partner communities get online speakers, one annual hands-on workshop, capped scholarship seats and a 20% member discount on our cohorts — in return for running a real, active community and sharing our programmes with their members.',
       ),
       p(
         'There are more computational biology clubs in Bangladesh and the wider region than there were five years ago, and most of them hit the same wall. A committee forms, a few seminars run, the people who knew the material graduate, and the club goes quiet. The failure is almost never enthusiasm. It is that nobody outside the club was committed to showing up.',
       ),
       p(
-        'We already give talks and run workshops for groups that ask. This program is the same thing on a schedule, with what each side owes the other written down, so a club can plan a year of events around it instead of asking us one email at a time.',
+        'We already give talks and run workshops for groups that ask. This program puts that work on a clear, sustainable footing: what we can reliably deliver with a small research team, and what we ask a partner club to bring in return, so both sides can plan a year ahead without overpromising.',
       ),
     ],
     sections: [
@@ -90,13 +90,13 @@ export const posts: Post[] = [
         title: 'Our Motivation',
         body: [
           p(
-            'Clubs are where most people in this field first meet it. Not a course, not a lab rotation — a seminar somebody organised because they were curious. That makes the club the cheapest possible place to raise the floor of what students in a region know how to do, and the place where a single good workshop reaches people no syllabus would.',
+            'Clubs are where most people in this field first meet it. Not a course, not a lab rotation — a seminar somebody organised because they were curious. That makes the club the best place to raise the floor of what students in a region know how to do, and the place where a single well-run workshop reaches people no syllabus would.',
           ),
           p(
-            'It is also where the effort is most often wasted. An executive committee spends a term chasing speakers who cancel, or runs a workshop on a tool nobody can install, and the attendance halves. A standing partner who turns up when they said they would fixes a surprising amount of that.',
+            'It is also where effort is easily wasted. An executive committee spends a term chasing speakers who cancel, or runs a workshop on a tool nobody can install, and attendance halves. A dependable partner who turns up with working notebooks fixes most of that.',
           ),
           p(
-            'We get something out of it too, and it is worth being straight about what: the students we train come from these clubs, and the questions asked at club events tell us what is actually confusing people. We would rather hear that from a room than guess at it.',
+            'We are also straightforward about what DeepBio gets out of this: training is a core part of how we sustain our lab, and many of the learners who join our paid cohorts first meet us through student clubs. Helping clubs run stronger events is how we earn that trust — and keeping our commitments explicitly capped is how we make sure we can keep showing up every term.',
           ),
         ],
       },
@@ -109,13 +109,13 @@ export const posts: Post[] = [
             'ISCB regional chapters, RSG student groups, and equivalent national or regional societies.',
             'Departmental seminar series, journal clubs and reading groups with a regular meeting slot.',
             'Student organising committees behind a symposium, hackathon or datathon in this field.',
-            'Online communities with an active, identifiable core — not a channel with a large follower count and no events.',
+            'Online communities with an active, identifiable core — not a channel with a large follower count and no live events.',
           ]),
           p(
-            'You do not need funding, a venue, institutional recognition or a track record. You need a few people willing to organise, and a real audience — even a small one.',
+            'You do not need funding, a venue, institutional recognition or a long track record. You need a few people willing to organise, and a real audience that turns up.',
           ),
           note(
-            'If your club is dormant and you are trying to restart it, say so in the application. That is a case we are interested in, and the first event is usually easier to fill than the committee expects.',
+            'If your club is dormant and you are trying to restart it, say so in the application. That is a case we are interested in, provided you have a core committee ready to run the first term.',
           ),
         ],
       },
@@ -123,15 +123,17 @@ export const posts: Post[] = [
         id: 'program-perks',
         title: 'Program Perks',
         body: [
-          list('What a partner community receives:', [
-            'Speakers from DeepBio for your seminars, up to four sessions a year, online or in person where travel allows.',
-            'One hands-on workshop a year, run by us for your members, on a topic you choose from our teaching material.',
-            'Free seats in our dry-lab courses for members your committee nominates, each cohort.',
-            'Our teaching material — slides, notebooks and datasets — licensed for your own sessions, with attribution.',
-            'Help designing a term of events: what order to teach things in, what to drop, what a first-year can actually finish.',
-            'Judges, mentors and problem statements for your hackathons and datathons.',
-            'A listing as a community partner on this site, and amplification of your events through our channels.',
+          list('What a partner community receives each year:', [
+            'Up to two online seminar talks a year from DeepBio scientists (in-person visits only where the host covers travel and venue logistics).',
+            'One online hands-on workshop a year, run by us on a working Colab or reproducible workflow for your members.',
+            'One to two scholarship seats per cohort on our scalable courses for members your committee nominates, plus a dedicated 20% member discount code for our 12-week dry-lab mentorship cohorts.',
+            'Our open teaching materials — selected slides, notebooks and public datasets — licensed for your own student-led sessions, with attribution.',
+            'Advice on planning a term of events: what order to teach topics in, what to drop, and what a first-year can realistically finish.',
+            'A listing as a community partner on our channels, and amplification of joint events.',
           ]),
+          note(
+            'We cap free seats and live sessions deliberately. DeepBio is a small team funding its own compute and mentors; clear limits keep every commitment deliverable rather than aspirational.',
+          ),
         ],
       },
       {
@@ -140,14 +142,14 @@ export const posts: Post[] = [
         body: [
           list('What we ask in return:', [
             'A named point of contact on your committee, and a named successor before they graduate. This is the single thing that decides whether a partnership survives the year.',
-            'At least three events in the year, of which one is run with us.',
-            'A real audience: tell us honestly what attendance looks like, and do not inflate it. We plan sessions around the number.',
-            'Attribution when you use our material, and a link back when you publish about a joint event.',
-            'A short write-up after each joint event — what worked, what did not, how many came — which we may publish.',
-            'No charging your members for anything we provide free. If you charge for an event to cover a venue, say so up front.',
+            'At least three events in the year, including one joint session with us, with honest attendance figures (a minimum of 25 live participants for a hands-on workshop so mentor time is well used).',
+            'Sharing DeepBio cohort announcements with your members via your active channels and a brief closing slot at joint sessions, using your club’s partner discount code.',
+            'Attribution when you use our teaching material, and a link back when you publish about a joint event.',
+            'A short write-up after each joint event — what worked, what did not, and actual attendance — which we may publish.',
+            'No charging your members for scholarship seats or free material we provide. If you charge a small ticket fee to cover a physical venue, state that clearly up front.',
           ]),
           p(
-            'No fee is paid in either direction, and we do not ask for exclusivity: partner with anyone else you like. We do ask that an event we are part of is announced as a joint event rather than as our recruitment drive, because it is not one.',
+            'No fee is paid in either direction, and we do not ask for exclusivity: partner with anyone else you like. Partnerships are reviewed annually against the commitments above.',
           ),
         ],
       },
@@ -156,11 +158,11 @@ export const posts: Post[] = [
         title: 'Apply Now',
         body: [
           p(
-            'Write to us with four things: the club or chapter, the institution or region it serves, who the committee contact is, and what you would want from the first six months. A short email is enough.',
+            'Write to us with four things: the club or chapter, the institution or region it serves, who the committee contact is, and what you want to run in the next six months. A short email is enough.',
           ),
           p('Applications are read on a rolling basis; we onboard partners at the start of each academic term.'),
           note(
-            'Starting a club rather than running one? Write anyway, and tell us where you are. The first three events are the hard part and we can help you plan them.',
+            'Starting a club rather than running one? Write anyway, and tell us where you are. We can help you scope your first semester of events.',
           ),
         ],
         // Swap href for the Google Form URL when it exists; the mailto keeps
@@ -172,20 +174,20 @@ export const posts: Post[] = [
   {
     slug: 'academic-partnership-program',
     title: 'Introducing the DeepBio Academic Partnership Program',
-    dek: 'A standing partnership between DeepBio and university labs in Bangladesh and beyond: dry-lab training for your students, compute and supervision for your projects, and co-authorship on the work that results.',
+    dek: 'Two clear partnership tracks for university labs and departments: reciprocal wet-lab and grant R&D collaborations, and subsidized institutional cohorts for dry-lab student training.',
     category: 'Partnerships',
     date: '2026-12-04',
     author: 'DeepBio Limited',
     featured: true,
     intro: [
       lead(
-        'We are opening the DeepBio Academic Partnership Program to university labs and departments. Partner labs get their students trained inside our dry-lab courses at no cost, access to our compute and our supervision for a jointly scoped project, and authorship on what comes out of it — on the condition that the work is done properly and the partnership is reciprocal.',
+        'We are opening the DeepBio Academic Partnership Program to university labs and departments across two explicit tracks: selective, no-fee R&D collaborations with wet-lab groups that bring clinical data, experimental validation or joint grant funding; and subsidized institutional partnerships for departments that want structured dry-lab training and project supervision for their students.',
       ),
       p(
-        'Most computational biology in Bangladesh is taught without a lab attached to it. A student learns the tools in a course, finishes the course, and then has nowhere to use them: no project with a real question behind it, no compute beyond a laptop, no supervisor who has shipped the kind of analysis they have just been taught, and no path from a finished analysis to a paper with their name on it.',
+        'Most computational biology in Bangladesh is taught without a working dry lab attached to it. A student finishes a course and has nowhere to apply it: no real biological question, no GPU compute beyond a laptop, no supervisor who has shipped the analysis before, and no honest path from code to a peer-reviewed manuscript.',
       ),
       p(
-        'We have been running our own dry-lab projects against that gap — antimicrobial peptide design, small-molecule discovery, foundation-model evaluation — and the limiting factor has never been students who want to do the work. It has been the absence of a standing arrangement between the lab that has the biological question and the group that has the computational pipeline. This program is that arrangement, written down.',
+        'At the same time, sustainable partnerships cannot run on open-ended promises of free seats, free GPU hours and unpaid supervision. Compute, mentorship and infrastructure cost real money. Splitting the program into two transparent tracks lets us back genuine wet-lab R&D collaborations without fee while offering departments an affordable, self-sustaining way to train cohorts of students.',
       ),
     ],
     sections: [
@@ -194,45 +196,49 @@ export const posts: Post[] = [
         title: 'Our Motivation',
         body: [
           p(
-            'A dry-lab project fails in predictable ways, and almost none of them are about the methods. It fails because nobody owned the question, because the data was never going to answer it, because the compute ran out in week six, or because the student who did the analysis was thanked in the acknowledgements and never heard from again.',
+            'A dry-lab collaboration fails in predictable ways, and almost none of them are about the algorithms. It fails because nobody owned the biological question, because the compute ran out halfway through, because no wet lab was ever committed to testing the predictions, or because the student who did the analysis was dropped from authorship at submission.',
           ),
           p(
-            'We think those are fixable with structure rather than goodwill. A partnership that names the question, names the supervisors on both sides, states up front what each party contributes, and states up front how authorship will be decided, removes most of the ways a collaboration quietly dies. That is the whole design of this program.',
+            'Writing the terms down fixes most of that. Naming the track, the supervisors on both sides, the compute budget, the seat allocation and the authorship criteria before work starts removes the ambiguity that quietly kills academic collaborations.',
           ),
           p(
-            'We also want the training to be attached to something. Our courses already run on real targets rather than toy datasets, and partner labs give us more of those targets — questions that someone actually needs answered, brought by a group that knows the biology better than we do.',
+            'It also keeps DeepBio viable as an applied computational biology company. Training and institutional cohorts sustain our mentors and workstations; reciprocal wet-lab collaborations turn our computational hypotheses into experimentally tested science.',
           ),
         ],
       },
       {
         id: 'ideal-partners',
-        title: 'Our Ideal Partners',
+        title: 'Two Partnership Tracks',
         body: [
-          list('We are looking for groups that fit one of these descriptions:', [
-            'A wet-lab group with data or a target and no computational capacity to work on it — microbiology, pharmacy, biochemistry, genetic engineering, plant or animal science.',
-            'A department that teaches bioinformatics or computational biology and wants its students to have a project rather than only a syllabus.',
-            'A faculty member starting a computational line of work who would rather co-supervise with someone who has run the pipeline than learn it alone.',
-            'A research group outside Bangladesh that wants a collaborating dry-lab partner in the region.',
+          list('Track 1 — Wet-Lab & Grant R&D Collaboration (No fee; limited to 1–2 partner labs per year):', [
+            'Wet-lab groups in microbiology, pharmacy, biochemistry, molecular biology or clinical research bringing assets a dry lab cannot generate itself: clinical isolates, proprietary datasets, or committed wet-lab validation (MIC, enzyme kinetics, binding or cellular assays).',
+            'Faculty and research groups co-applying with DeepBio for national or international grants where compute and dry-lab supervision are budgeted cleanly into the proposal.',
+            'International research groups seeking a dedicated computational biology and foundation-model partner in South Asia on a jointly funded study.',
           ]),
-          p(
-            'You do not need a GPU, a cluster, a bioinformatics post or prior computational publications. You need a question that is worth a year of someone’s time, and a member of faculty willing to co-supervise it.',
-          ),
+          list('Track 2 — Departmental Training & Dry-Lab Partner (Subsidized institutional fee):', [
+            'University departments teaching bioinformatics, biotechnology, pharmacy or life sciences that want their students trained inside our dry-lab cohorts rather than through lectures alone.',
+            'Faculties looking for structured BSc/MSc thesis dry-lab supervision and scoped compute access for a cohort of students without bringing wet-lab assays or grant funds.',
+          ]),
           note(
-            'We are a small group and we take on as many partnerships as we can supervise properly, which is not many. We would rather run four partnerships that produce papers than twenty that produce memoranda of understanding.',
+            'We take on at most one or two Track 1 R&D partnerships a year so every wet-lab collaboration receives real senior scientist attention. We would rather ship two validated papers than sign twenty memoranda of understanding.',
           ),
         ],
       },
       {
         id: 'program-perks',
-        title: 'Program Perks',
+        title: 'What Each Track Includes',
         body: [
-          list('What a partner lab receives:', [
-            'Free seats in our dry-lab courses for your students, for the duration of the partnership — currently the antimicrobial peptide design, small-molecule drug discovery, foundation models and pre-university computational biology tracks.',
-            'Co-supervision of one scoped project per year by a DeepBio lead, with a defined question, a defined deliverable and fortnightly review.',
-            'Compute for that project: the structure prediction, docking, molecular dynamics and model training it needs, on our infrastructure rather than on student laptops.',
-            'Our pipelines, protocols and analysis templates, shared openly with your group rather than run as a black box on your behalf.',
-            'Authorship under the ICMJE criteria with contributions recorded in CRediT terms, agreed in writing at the start of the project and not renegotiated at submission.',
-            'A standing invitation to our internal seminars, and help preparing the manuscript when the work reaches that point.',
+          list('Track 1 — Wet-Lab & Grant R&D Collaboration:', [
+            'Co-supervision of one jointly scoped computational project per year by a DeepBio lead, with a defined biological question, clear milestones and fortnightly review.',
+            'A scoped compute allocation on our workstations for structure prediction, docking and screening; heavy molecular dynamics or large-scale model training is funded through the joint grant or billed strictly at cost.',
+            'Up to two scholarship seats per year in our relevant dry-lab courses for students directly assigned to the joint project.',
+            'Open sharing of our pipelines, protocols and analysis notebooks with your group, and full manuscript preparation support.',
+            'Authorship governed by ICMJE criteria with CRediT roles agreed in writing before the project starts and never renegotiated at submission.',
+          ]),
+          list('Track 2 — Departmental Training & Dry-Lab Partner:', [
+            'Reserved cohort seat blocks in our dry-lab courses — Antimicrobial Peptide Design with AI, Small-Molecule Drug Discovery with AI, Foundation Models for Biological Discovery, and Pre-University Computational Biology — priced at a 30–40% institutional discount below individual enrolment.',
+            'Dedicated mentor hours, compute access for coursework and capstone projects, and progress reporting back to the department coordinator.',
+            'Optional add-on thesis co-supervision and custom syllabus alignment for departmental credit or capstone requirements.',
           ]),
         ],
       },
@@ -240,16 +246,16 @@ export const posts: Post[] = [
         id: 'program-requirements',
         title: 'Program Requirements',
         body: [
-          list('What we ask in return:', [
-            'A named faculty co-supervisor who attends the fortnightly review. Not a signature on an agreement — a person in the meeting.',
-            'A real question from your group, with whatever data or domain knowledge sits behind it, and a commitment to the wet-lab validation if the project reaches that stage.',
-            'Students who are available for the project for at least two semesters. Partnerships break most often on students rotating out at month three.',
-            'Attribution: DeepBio named in the methods and the acknowledgements of work that used our pipelines or compute, on the same terms we will name your lab.',
-            'One short written account of how the collaboration went, at the midpoint and at the end, which we may publish — including the parts that did not work.',
-            'Data and code deposited in a public repository at publication, unless an ethics approval or a prior agreement prevents it.',
+          list('What we ask from every partner institution:', [
+            'A named faculty co-supervisor who attends fortnightly reviews (Track 1) or coordinates student progression (Track 2) — not a signature on an MOU, a person in the room.',
+            'For Track 1: a concrete dataset, clinical isolate collection, wet-lab validation commitment, or joint grant plan agreed in writing before computational work starts.',
+            'Students committed to the project for at least two semesters. Partnerships break most often when students rotate out at month three.',
+            'Mutual attribution: DeepBio named in the methods and acknowledgements of work using our pipelines or compute, on the same terms we name your lab.',
+            'A short written reflection at the midpoint and close of the collaboration — including what did not work — which we may publish.',
+            'Public deposit of code and data at publication unless ethics approval or a prior agreement restricts it.',
           ]),
           p(
-            'Nothing here involves a fee in either direction. If a project later attracts funding, how that funding is shared is agreed separately and in writing before the application goes in.',
+            'Track 1 carries no fee in either direction; if a joint project attracts grant funding, budget shares are agreed in writing before submission. Track 2 is invoiced per cohort or per semester under a written institutional quote before enrolment opens.',
           ),
         ],
       },
@@ -258,10 +264,12 @@ export const posts: Post[] = [
         title: 'Apply Now',
         body: [
           p(
-            'Write to us with three things: who you are and what your group works on, the question you would want the partnership to address, and who would co-supervise it. A page is enough; we will come back to you with questions rather than ask for a proposal up front.',
+            'Write to us with four things: which track fits your group (Track 1 R&D Collaboration or Track 2 Departmental Training), who you are and what your lab or department works on, the question or cohort size you have in mind, and who will serve as the faculty lead. One page is enough.',
           ),
-          p('Applications for the first cohort are read on a rolling basis until 31 March 2027.'),
-          note('Questions, or an idea you are not sure fits: write anyway. We would rather say no to a specific proposal than field a general enquiry.'),
+          p('Applications are reviewed on a rolling basis; Track 1 slots for the 2027 cycle are open until 31 March 2027.'),
+          note(
+            'Not sure which track your proposal falls into? Write anyway with the specifics — we will tell you plainly what we can take on and what it costs.',
+          ),
         ],
         // Swap href for the Google Form URL when it exists; the mailto keeps
         // the button working until then.
