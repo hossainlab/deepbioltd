@@ -29,7 +29,7 @@ const collaborators = [
 
 // Names left off the homepage roll. Filtered here rather than deleted from
 // lib/team/data.ts, which /team and the leadership list (picked by index) still use.
-const HIDDEN_FROM_HOME = new Set(['Pritom Kundu', 'Tajrian Rahman'])
+const HIDDEN_FROM_HOME = new Set(['Pritom Kundu', 'Tajrian Rahman', 'Nishat Mim', 'Najnin Suktara'])
 
 // Some source photos are loose, full-length crops; zoom them so faces read at 76px.
 // Each value sets the crop anchor (object-position) and zoom around the face.
