@@ -7,9 +7,9 @@ import { usePathname } from "next/navigation";
 export const minimalNav: { name: string; href: string; external?: boolean }[] =
   [
     { name: "Home", href: "/" },
-    { name: "Research", href: "/research/" },
-    { name: "Services", href: "/services/" },
     { name: "Training", href: "/training/" },
+    { name: "Services", href: "/services/" },
+    { name: "Research", href: "/research/" },
     { name: "Resources", href: "/resources/" },
     { name: "Blog", href: "/blog/" },
     // Join Us is hidden from the nav for now; /join-us/ still resolves.
@@ -50,10 +50,12 @@ export function Mark({ className = "" }: { className?: string }) {
 /** Wordmark, nav and rule shared by every minimal page. */
 export function Masthead() {
   const pathname = usePathname() || "/";
-  const isActive = (href: string) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    const normalized = href.endsWith("/") ? href : `${href}/`;
+    const bare = normalized.slice(0, -1);
+    return pathname === bare || pathname === normalized || pathname.startsWith(normalized);
+  };
 
   // Compact once the reader scrolls. Two thresholds (hysteresis) so the
   // shrinking header cannot flip the state back and forth near one line.
@@ -69,73 +71,97 @@ export function Masthead() {
   }, []);
 
   return (
-    // Wordmark and nav stay pinned together; the wordmark shrinks on scroll.
-    <header className="sticky top-0 z-40 bg-[color:var(--home-bg)]">
-      <div
-        className={`mx-auto w-full max-w-[36rem] px-14 text-center transition-[padding] duration-300 sm:px-0 ${
-          compact ? "pt-3" : "pt-12"
-        }`}
-      >
-        <Link
-          href="/"
-          aria-label="DeepBio, home"
-          className="inline-flex items-center gap-3 text-[color:var(--home-accent)] sm:gap-4"
-        >
-          <Mark
-            className={`transition-all duration-300 ${compact ? "h-6 w-6 sm:h-7 sm:w-7" : "h-9 w-9 sm:h-12 sm:w-12"}`}
-          />
-          <span
-            className={`font-bold leading-none tracking-tight transition-all duration-300 ${
-              compact
-                ? "text-[1.6rem] sm:text-[2rem]"
-                : "text-[2.6rem] sm:text-[3.6rem]"
-            }`}
-          >
-            DeepBio
-          </span>
-        </Link>
+    // The visible bar is fixed so shrinking it never alters document height
+    // (which used to shorten short pages like /training/ and clamp scrollY back
+    // above the threshold in a bounce loop). The invisible spacer below reserves
+    // the exact expanded height in document flow across every viewport width.
+    <>
+      <div aria-hidden="true" className="pointer-events-none invisible select-none">
+        <div className="mx-auto w-full max-w-[36rem] px-14 pt-12 text-center sm:px-0">
+          <div className="inline-flex items-center gap-3 sm:gap-4">
+            <Mark className="h-9 w-9 sm:h-12 sm:w-12" />
+            <span className="text-[2.6rem] font-bold leading-none tracking-tight sm:text-[3.6rem]">
+              DeepBio
+            </span>
+          </div>
+          <div className="mt-6">
+            <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-3 text-sm sm:gap-x-6 sm:text-base">
+              {minimalNav.map((item) => (
+                <li key={item.name}>{item.name}</li>
+              ))}
+            </ul>
+          </div>
+          <hr className="border-0 border-t border-transparent" />
+        </div>
+      </div>
 
-        <nav
-          aria-label="Primary"
-          className={`transition-[margin] duration-300 ${compact ? "mt-1" : "mt-6"}`}
+      <header className="fixed inset-x-0 top-0 z-40 bg-[color:var(--home-bg)] transition-colors duration-250">
+        <div
+          className={`mx-auto w-full max-w-[36rem] px-14 text-center transition-[padding] duration-300 sm:px-0 ${
+            compact ? "pt-3" : "pt-12"
+          }`}
         >
-          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-3 text-sm sm:gap-x-6 sm:text-base">
-            {minimalNav.map((item) => {
-              if (item.external) {
+          <Link
+            href="/"
+            aria-label="DeepBio, home"
+            className="inline-flex items-center gap-3 text-[color:var(--home-accent)] sm:gap-4"
+          >
+            <Mark
+              className={`transition-all duration-300 ${compact ? "h-6 w-6 sm:h-7 sm:w-7" : "h-9 w-9 sm:h-12 sm:w-12"}`}
+            />
+            <span
+              className={`font-bold leading-none tracking-tight transition-all duration-300 ${
+                compact
+                  ? "text-[1.6rem] sm:text-[2rem]"
+                  : "text-[2.6rem] sm:text-[3.6rem]"
+              }`}
+            >
+              DeepBio
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Primary"
+            className={`transition-[margin] duration-300 ${compact ? "mt-1" : "mt-6"}`}
+          >
+            <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-3 text-sm sm:gap-x-6 sm:text-base">
+              {minimalNav.map((item) => {
+                if (item.external) {
+                  return (
+                    <li key={item.name}>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-[color:var(--home-accent)]"
+                      >
+                        {item.name}
+                      </a>
+                    </li>
+                  );
+                }
+                const active = isActive(item.href);
                 return (
                   <li key={item.name}>
-                    <a
+                    <Link
                       href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors hover:text-[color:var(--home-accent)]"
+                      aria-current={active ? "page" : undefined}
+                      className={
+                        active
+                          ? "text-[color:var(--home-accent)] underline decoration-1 underline-offset-[6px]"
+                          : "transition-colors hover:text-[color:var(--home-accent)]"
+                      }
                     >
                       {item.name}
-                    </a>
+                    </Link>
                   </li>
                 );
-              }
-              const active = isActive(item.href);
-              return (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={
-                      active
-                        ? "text-[color:var(--home-accent)] underline decoration-1 underline-offset-[6px]"
-                        : "transition-colors hover:text-[color:var(--home-accent)]"
-                    }
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        <hr className="border-0 border-t border-[color:var(--home-rule)]" />
-      </div>
-    </header>
+              })}
+            </ul>
+          </nav>
+          <hr className="border-0 border-t border-[color:var(--home-rule)]" />
+        </div>
+      </header>
+    </>
   );
 }

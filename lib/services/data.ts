@@ -19,11 +19,9 @@
  */
 
 export type ServiceCategory =
-  | 'Transcriptomics'
-  | 'Human genetics'
-  | 'Structural & molecular design'
-  | 'Clinical & translational'
-  | 'Proteomics & microbiome';
+  | 'Bioinformatics Services'
+  | 'Computational Biology Services'
+  | 'AI Services';
 
 export interface WorkedExample {
   /** Title of the specific study, as distinct from the generic service. */
@@ -47,11 +45,10 @@ export interface Service {
 }
 
 export const services: Service[] = [
-  // ─── Transcriptomics ──────────────────────────────────────────────────────
   {
     id: 'deseq2-rna-seq',
     title: 'DESeq2 RNA-seq analysis',
-    category: 'Transcriptomics',
+    category: 'Bioinformatics Services',
     description:
       'Differential expression across conditions with negative-binomial modeling, shrunken fold-change estimates and multiple-testing correction.',
     input: 'Count matrix or raw FASTQ, plus a sample sheet',
@@ -67,7 +64,7 @@ export const services: Service[] = [
   {
     id: 'scrna-cell-annotation',
     title: 'Single-cell RNA-seq cell annotation',
-    category: 'Transcriptomics',
+    category: 'Bioinformatics Services',
     description:
       'Quality control, integration, clustering and cell-type assignment against reference atlases and marker panels.',
     input: 'Cell Ranger output, or an AnnData/Seurat object',
@@ -76,7 +73,7 @@ export const services: Service[] = [
   {
     id: 'pseudotime-trajectory',
     title: 'Pseudotime trajectory analysis',
-    category: 'Transcriptomics',
+    category: 'Bioinformatics Services',
     description:
       'Ordering cells along differentiation or response trajectories to recover the genes that change with progression.',
     input: 'Annotated single-cell object',
@@ -85,7 +82,7 @@ export const services: Service[] = [
   {
     id: 'spatial-transcriptomics',
     title: 'Spatial transcriptomics analysis',
-    category: 'Transcriptomics',
+    category: 'Bioinformatics Services',
     description:
       'Mapping expression back onto tissue architecture — spatial domains, niche composition and neighborhood enrichment.',
     input: 'Visium, Xenium or comparable spatial output',
@@ -94,7 +91,7 @@ export const services: Service[] = [
   {
     id: 'gene-regulatory-network',
     title: 'Gene regulatory network analysis',
-    category: 'Transcriptomics',
+    category: 'Computational Biology Services',
     description:
       'Reconstructing transcription-factor to target relationships to surface the regulators driving a phenotype.',
     input: 'Bulk or single-cell expression matrix',
@@ -109,7 +106,7 @@ export const services: Service[] = [
   {
     id: 'gene-coexpression-network',
     title: 'Gene co-expression network analysis',
-    category: 'Transcriptomics',
+    category: 'Bioinformatics Services',
     description:
       'Module detection across samples, with modules related back to traits or clinical variables.',
     input: 'Expression matrix and sample metadata',
@@ -118,18 +115,17 @@ export const services: Service[] = [
   {
     id: 'cell-cell-communication',
     title: 'Cell–cell communication analysis',
-    category: 'Transcriptomics',
+    category: 'Computational Biology Services',
     description:
       'Inferring ligand–receptor signalling between annotated populations and how it shifts between conditions.',
     input: 'Annotated single-cell object with condition labels',
     output: 'Ranked interactions, signalling network plots, differential comparison',
   },
 
-  // ─── Human genetics ───────────────────────────────────────────────────────
   {
     id: 'polygenic-risk-score',
     title: 'Polygenic risk score analysis',
-    category: 'Human genetics',
+    category: 'Computational Biology Services',
     description:
       'Scoring cohorts against published GWAS weights, with ancestry-aware evaluation of how well the score transfers.',
     input: 'Genotype data (PLINK/VCF) and phenotype table',
@@ -145,7 +141,7 @@ export const services: Service[] = [
   {
     id: 'fine-mapping',
     title: 'Fine-mapping analysis',
-    category: 'Human genetics',
+    category: 'Computational Biology Services',
     description:
       'Narrowing association signals to credible sets of likely causal variants, accounting for linkage disequilibrium.',
     input: 'GWAS summary statistics and an LD reference',
@@ -154,7 +150,7 @@ export const services: Service[] = [
   {
     id: 'mendelian-randomization',
     title: 'Mendelian randomization',
-    category: 'Human genetics',
+    category: 'Computational Biology Services',
     description:
       'Using genetic instruments to test whether an exposure plausibly causes an outcome, with sensitivity analyses for pleiotropy.',
     input: 'Exposure and outcome summary statistics',
@@ -163,18 +159,17 @@ export const services: Service[] = [
   {
     id: 'variant-annotation',
     title: 'Variant annotation',
-    category: 'Human genetics',
+    category: 'Bioinformatics Services',
     description:
       'Annotating called variants with consequence, population frequency, clinical significance and predicted impact.',
     input: 'VCF from your calling pipeline',
     output: 'Annotated VCF and a filtered, prioritized candidate table',
   },
 
-  // ─── Structural & molecular design ────────────────────────────────────────
   {
     id: 'binder-design',
     title: 'Binder design',
-    category: 'Structural & molecular design',
+    category: 'AI Services',
     description:
       'Computational design of protein binders against a chosen target, with iterative optimization of the candidate set.',
     input: 'Target structure or sequence, and the epitope you care about',
@@ -190,7 +185,7 @@ export const services: Service[] = [
   {
     id: 'protein-structure-prediction',
     title: 'Protein structure prediction',
-    category: 'Structural & molecular design',
+    category: 'Computational Biology Services',
     description:
       'Structure and complex prediction with per-residue confidence, for targets without an experimental model.',
     input: 'Sequence, or sequences for a complex',
@@ -199,7 +194,7 @@ export const services: Service[] = [
   {
     id: 'binding-affinity-ml',
     title: 'Binding affinity model building',
-    category: 'Structural & molecular design',
+    category: 'AI Services',
     description:
       'Training a predictive model on measured affinity data, evaluated on held-out compounds rather than in-sample fit.',
     input: 'Assay data with structures or sequences',
@@ -208,7 +203,7 @@ export const services: Service[] = [
   {
     id: 'primer-design',
     title: 'Primer design',
-    category: 'Structural & molecular design',
+    category: 'Bioinformatics Services',
     description:
       'Primer sets optimized for specificity and efficiency, with in-silico checks against off-target amplification.',
     input: 'Target region or sequence set',
@@ -221,11 +216,10 @@ export const services: Service[] = [
     },
   },
 
-  // ─── Clinical & translational ─────────────────────────────────────────────
   {
     id: 'survival-analysis',
     title: 'Survival analysis',
-    category: 'Clinical & translational',
+    category: 'Computational Biology Services',
     description:
       'Time-to-event modeling with Kaplan–Meier estimation, log-rank testing and Cox regression against covariates.',
     input: 'Clinical table with follow-up time, event status and covariates',
@@ -241,7 +235,7 @@ export const services: Service[] = [
   {
     id: 'biomarker-panel-design',
     title: 'Biomarker panel design',
-    category: 'Clinical & translational',
+    category: 'AI Services',
     description:
       'Selecting a compact, defensible marker panel from high-dimensional data, with cross-validated performance.',
     input: 'Expression or proteomic matrix with outcome labels',
@@ -250,18 +244,17 @@ export const services: Service[] = [
   {
     id: 'clinical-trial-landscaping',
     title: 'Clinical trial landscaping',
-    category: 'Clinical & translational',
+    category: 'Computational Biology Services',
     description:
       'Systematic review of the registered trial landscape for an indication or target, with the competitive picture summarized.',
     input: 'Indication, target or mechanism of interest',
     output: 'Structured trial table, phase and sponsor breakdown, written summary',
   },
 
-  // ─── Proteomics & microbiome ──────────────────────────────────────────────
   {
     id: 'proteomics-differential-expression',
     title: 'Proteomics differential expression',
-    category: 'Proteomics & microbiome',
+    category: 'Bioinformatics Services',
     description:
       'Differential abundance across conditions with normalization, principled missing-value handling and enrichment.',
     input: 'Protein or peptide intensity matrix with a sample sheet',
@@ -270,7 +263,7 @@ export const services: Service[] = [
   {
     id: 'microbiome-analysis',
     title: 'Microbiome analysis',
-    category: 'Proteomics & microbiome',
+    category: 'Bioinformatics Services',
     description:
       'Taxonomic and functional profiling of communities, with diversity analysis and differential abundance testing.',
     input: '16S or shotgun metagenomic reads',
@@ -278,12 +271,28 @@ export const services: Service[] = [
   },
 ];
 
+/**
+ * One line per category, shown under its heading on /services so a reader
+ * scanning the contents knows what sits under each before opening it. Written
+ * from the services actually in that category, not aspirationally.
+ */
+export const categoryBlurbs: Record<ServiceCategory, string> = {
+  'Bioinformatics Services':
+    'Analysis of sequencing and mass-spectrometry data: expression, variants, communities and assay design, run as reproducible pipelines.',
+  'Computational Biology Services':
+    'Modelling the biology behind the data — structures, regulatory and signalling networks, genetic causality and time-to-event risk.',
+  'AI Services':
+    'Machine-learning work where a model is the deliverable: generative design, trained predictors and feature selection, evaluated out of sample.',
+};
+
+/** Slug used for a category's anchor and contents entry. */
+export const categorySlug = (c: ServiceCategory) =>
+  c.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
 export const serviceCategories: ServiceCategory[] = [
-  'Transcriptomics',
-  'Human genetics',
-  'Structural & molecular design',
-  'Clinical & translational',
-  'Proteomics & microbiome',
+  'Bioinformatics Services',
+  'Computational Biology Services',
+  'AI Services',
 ];
 
 /** The six that ship a downloadable report. These carry /case-studies. */

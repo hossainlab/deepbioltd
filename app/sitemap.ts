@@ -12,6 +12,7 @@ import { absolute } from '@/lib/seo'
 import { liveCourses } from '@/lib/training/courses'
 import { projects } from '@/lib/research/projects'
 import { posts } from '@/lib/blog/posts'
+import { servicePillars } from '@/lib/services/pillars'
 
 type Entry = MetadataRoute.Sitemap[number]
 
@@ -36,5 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map((p) => entry(`/research/${p.slug}/`, 0.7, 'monthly')),
     ...liveCourses.map((c) => entry(`/training/${c.slug}/`, 0.7, 'monthly')),
     ...posts.map((x) => entry(`/blog/${x.slug}/`, 0.7, 'monthly')),
+    ...servicePillars.map((x) => entry(`/services/${x.slug}/`, 0.8, 'monthly')),
   ]
 }

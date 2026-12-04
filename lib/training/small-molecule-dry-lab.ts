@@ -27,7 +27,7 @@ const r = (title: string, href: string): Reading => ({ title, href })
 
 export const smallMoleculeDryLab: Course = {
   slug: 'small-molecule-drug-discovery-with-ai',
-  title: 'Small-Molecule Drug Discovery with AI: Train Inside a Real Biotech Dry-Lab',
+  title: 'Small-Molecule Drug Discovery with AI',
   level: 'Advanced',
   audience:
     'Final-year BSc, MSc, MPharm and early PhD students, and research staff, in pharmacy, chemistry, biochemistry, microbiology, biotechnology or bioinformatics, who want to produce a publishable computational study rather than attend another workshop.',

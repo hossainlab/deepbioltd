@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
 
-export const alt = 'DeepBio - Biological Foundation Models for Scientific Discovery'
+export const alt = 'DeepBio - Bioinformatics, Computational Biology & AI Foundation Models'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -76,7 +76,7 @@ export default function OGImage() {
               maxWidth: '900px',
             }}
           >
-            Biological Foundation Models for Scientific Discovery.
+            Bioinformatics, Computational Biology & AI Foundation Models.
           </div>
 
           <div
@@ -89,8 +89,8 @@ export default function OGImage() {
               maxWidth: '760px',
             }}
           >
-            An applied research lab at the intersection of computational biology,
-            machine learning, and life sciences.
+            Dry-lab training, reproducible analysis services and in-house R&D
+            from Dhaka, Bangladesh.
           </div>
         </div>
 
@@ -106,7 +106,7 @@ export default function OGImage() {
           }}
         >
           <div style={{ display: 'flex' }}>
-            Applied research lab
+            Training · Services · R&D
           </div>
           <div style={{ display: 'flex', color: '#5AB0E8' }}>deepbioltd.com</div>
         </div>

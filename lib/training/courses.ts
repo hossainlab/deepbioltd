@@ -170,7 +170,21 @@ export interface Course {
   resources: { label: string; href: string }[]
   /** Attribution for adapted material, shown under Supplementary Resources. */
   credit?: { text: string; source: { label: string; href: string }; license: { label: string; href: string } }
+  /**
+   * Registration / application form URL (e.g. a Google Form). When omitted,
+   * `applyHref(course)` falls back to a prefilled mailto so the CTA always works.
+   */
+  applyUrl?: string
+  /** Optional short cohort or intake note shown beside the Apply button. */
+  cohortNote?: string
 }
+
+/** Registration link for a course: Google Form when set, prefilled email otherwise. */
+export const applyHref = (c: Course) =>
+  c.applyUrl ?? `mailto:info@deepbioltd.com?subject=${encodeURIComponent(`Course registration: ${c.title}`)}`
+
+/** True for http(s) URLs that should open in a new tab. */
+export const isExternalHref = (href: string) => /^https?:\/\//.test(href)
 
 /** Course length for display, e.g. "8 weeks" or "6 days". */
 export const duration = (c: Course) => `${c.weeks} ${c.unit ?? 'week'}${c.weeks === 1 ? '' : 's'}`

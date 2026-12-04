@@ -41,9 +41,9 @@ const PORTRAIT_ZOOM: Record<string, string> = {
 }
 
 export const metadata: Metadata = pageMetadata({
-  title: 'DeepBio | Biological Foundation Models for Scientific Discovery',
+  title: 'DeepBio | Bioinformatics, Computational Biology & AI Foundation Models',
   description:
-    'DeepBio is an applied research lab in Dhaka working at the intersection of computational biology, machine learning and the life sciences.',
+    'DeepBio applies bioinformatics, computational biology and biological foundation models from Dhaka through dry-lab training, contract analysis services and in-house R&D.',
   path: '/',
 })
 
@@ -54,16 +54,19 @@ export default function HomePage() {
   return (
     <Shell>
       <Masthead />
-      <div className="mx-auto w-full max-w-[36rem] px-4 text-center text-[color:var(--home-ink)] sm:px-0">
+      <main className="mx-auto w-full max-w-[36rem] px-4 text-center text-[color:var(--home-ink)] sm:px-0">
 
         {/* Statement */}
         <section className="text-sm leading-5">
-          <h1 className="mb-2 mt-8 text-sm font-bold leading-5">Biological Foundation Models for Scientific Discovery.</h1>
+          <h1 className="mb-2 mt-8 text-sm font-bold leading-5">
+            Bioinformatics, Computational Biology &amp; AI Foundation Models for Biology.
+          </h1>
           <p className="mb-8">
-            DeepBio is an applied research lab at the intersection of computational biology,
-            machine learning, and life sciences. We investigate, adapt, and develop foundation
-            models to better represent complex biological systems, generalize across diverse
-            datasets, and enable meaningful scientific discovery.
+            DeepBio is an applied computational biology company in Dhaka working across
+            bioinformatics, molecular modelling and biological foundation models. We operate
+            three connected arms: hands-on dry-lab training, reproducible analysis services
+            for research groups and biotech teams, and in-house R&amp;D focused on high-burden
+            health problems.
           </p>
         </section>
 
@@ -139,7 +142,7 @@ export default function HomePage() {
             ))}
           </ul>
         </section>
-      </div>
+      </main>
       <Colophon />
     </Shell>
   )

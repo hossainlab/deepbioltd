@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Home } from 'lucide-react'
+import { Shell } from '@/components/minimal/Shell'
+import { Masthead } from '@/components/minimal/Masthead'
+import { Colophon } from '@/components/minimal/Colophon'
 
 /**
  * The root layout sets `robots: 'index, follow'`, which a 404 page inherits,
@@ -16,21 +18,34 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-white">
-      <div className="text-center space-y-6 px-6">
-        <h1 className="text-6xl font-bold text-slate-900">404</h1>
-        <h2 className="text-2xl font-semibold text-slate-700">Page Not Found</h2>
-        <p className="text-slate-600 max-w-md">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-brand-primary text-white rounded-full font-semibold hover:bg-opacity-90 transition-all"
-        >
-          <Home className="w-5 h-5" />
-          Back to Home
-        </Link>
+    <Shell>
+      <div className="text-[color:var(--home-ink)]">
+        <Masthead />
+
+        <main className="mx-auto w-full max-w-[36rem] px-4 py-16 text-center sm:px-0">
+          <p className="font-mono text-[13px] uppercase tracking-wider text-[color:var(--home-muted)]">404</p>
+          <h1 className="mt-2 text-[1.5rem] font-bold tracking-[-0.02em]">Page not found</h1>
+          <p className="mt-3 text-[14px] leading-[1.6] text-[color:var(--home-muted)]">
+            The page you&apos;re looking for does not exist or has moved.
+          </p>
+          <p className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14px]">
+            <Link href="/" className="text-[color:var(--home-accent)] underline underline-offset-4 hover:opacity-70">
+              Home
+            </Link>
+            <Link href="/training/" className="text-[color:var(--home-accent)] underline underline-offset-4 hover:opacity-70">
+              Training
+            </Link>
+            <Link href="/services/" className="text-[color:var(--home-accent)] underline underline-offset-4 hover:opacity-70">
+              Services
+            </Link>
+            <Link href="/research/" className="text-[color:var(--home-accent)] underline underline-offset-4 hover:opacity-70">
+              Research
+            </Link>
+          </p>
+        </main>
+
+        <Colophon />
       </div>
-    </div>
+    </Shell>
   )
 }

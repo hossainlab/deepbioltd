@@ -165,11 +165,9 @@ const byService: Record<string, ReactNode> = {
 }
 
 const byCategory: Record<ServiceCategory, ReactNode> = {
-  Transcriptomics: byService['proteomics-differential-expression'],
-  'Human genetics': byService['variant-annotation'],
-  'Structural & molecular design': byService['protein-structure-prediction'],
-  'Clinical & translational': byService['biomarker-panel-design'],
-  'Proteomics & microbiome': byService['microbiome-analysis'],
+  'Bioinformatics Services': byService['variant-annotation'],
+  'Computational Biology Services': byService['protein-structure-prediction'],
+  'AI Services': byService['biomarker-panel-design'],
 }
 
 export function ServiceGlyph({ id, category }: { id: string; category: ServiceCategory }) {

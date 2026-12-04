@@ -11,7 +11,7 @@ import type { ReactNode } from 'react'
 export const pubLink = 'text-[color:var(--home-accent)] hover:opacity-70'
 
 const frame =
-  'relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[3px] bg-white text-[#205E92] ring-1 ring-[color:var(--home-rule-soft)]'
+  'relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[3px] border border-[color:var(--home-rule-soft)] bg-white text-[#205E92] transition-colors group-hover:border-[color:var(--home-accent)]'
 
 function isExternal(href: string) {
   return /^https?:\/\//.test(href) || href.endsWith('.pdf')
@@ -103,7 +103,7 @@ export function Thumb({
 
 export function PubEntry({ id, thumb, children }: { id?: string; thumb: ReactNode; children: ReactNode }) {
   return (
-    <li id={id} className="flex scroll-mt-6 flex-col gap-3 py-5 sm:flex-row sm:gap-5">
+    <li id={id} className="group flex scroll-mt-6 flex-col gap-3 py-5 sm:flex-row sm:gap-5">
       <div className="w-[11rem] shrink-0 sm:w-[9.5rem] sm:pt-0.5">{thumb}</div>
       <div className="min-w-0 text-[13.5px] leading-[1.45]">{children}</div>
     </li>

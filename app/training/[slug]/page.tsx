@@ -18,6 +18,8 @@ import {
   duration,
   unitLabel,
   defaultAudience,
+  applyHref,
+  isExternalHref,
   type CourseTeamMember,
   type TeachingStepIcon,
   type Reading,
@@ -59,6 +61,7 @@ const sections = [
   { id: 'ai', label: 'Learner Use of Generative AI' },
   { id: 'evaluation', label: 'Evaluating the Course' },
   { id: 'resources', label: 'Supplementary Resources' },
+  { id: 'apply', label: 'Apply' },
 ]
 
 /** Line icons for teaching method steps, filled from the brand palette (tailwind.config.ts); soft fills stay legible in both themes. */
@@ -198,6 +201,8 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
   const showDescription = c.assessment.some((a) => a.description)
   const team = c.team?.length ? c.team : placeholderTeam
   const others = liveCourses.filter((x) => x.slug !== c.slug)
+  const regHref = applyHref(c)
+  const regExternal = isExternalHref(regHref)
 
   return (
     <Shell>
@@ -212,7 +217,7 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
-        <div className="relative mx-auto w-full max-w-[76rem] px-4 sm:px-6">
+        <main className="relative mx-auto w-full max-w-[76rem] px-4 sm:px-6">
           {/* Contents rail, desktop only. Spans the full article height so the sticky nav stays pinned. */}
           <aside className="absolute bottom-0 left-6 top-0 hidden w-[10.5rem] xl:block">
             <nav aria-label="Contents" className="sticky top-40 border-r border-[color:var(--home-rule-soft)] pr-4 pt-2">
@@ -250,6 +255,24 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
             <p className="mt-5 text-[1.15rem] italic leading-[1.5] opacity-90 sm:text-[1.3rem]">{c.summary}</p>
             <p className="mt-6 text-[15px] font-semibold">DeepBio Academy</p>
             <p className="mt-1 text-[13px] text-[color:var(--home-muted)]">{duration(c)} · Online and Dhaka, Bangladesh</p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a
+                href={regHref}
+                target={regExternal ? '_blank' : undefined}
+                rel={regExternal ? 'noopener noreferrer' : undefined}
+                className="inline-flex items-center gap-2 rounded-[3px] bg-[color:var(--home-accent)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--home-bg)] transition-opacity hover:opacity-85"
+              >
+                {c.applyUrl ? 'Apply for next cohort' : 'Register interest'}
+                <span aria-hidden="true">→</span>
+              </a>
+              <span className="text-[13px] text-[color:var(--home-muted)]">
+                {c.cohortNote ??
+                  (c.applyUrl
+                    ? 'Rolling cohort intake · Registration via Google Form'
+                    : 'Rolling cohort intake · Next cohort dates sent on enquiry')}
+              </span>
+            </div>
 
             <div className="mt-10 space-y-12 text-[1.05rem] leading-[1.7] sm:text-[1.15rem]">
               <section id="overview" className="scroll-mt-8">
@@ -586,6 +609,26 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                   </p>
                 )}
               </section>
+
+              <section id="apply" className="scroll-mt-8">
+                <h2 className={h2}>Apply</h2>
+                <p>
+                  Submit your interest or application for the next cohort of <span className="font-semibold">{c.title}</span>.
+                  We review applications on a rolling basis and send the cohort schedule, fee structure and onboarding
+                  bootpack directly to applicants.
+                </p>
+                <p className="mt-5">
+                  <a
+                    href={regHref}
+                    target={regExternal ? '_blank' : undefined}
+                    rel={regExternal ? 'noopener noreferrer' : undefined}
+                    className="inline-flex items-center gap-2 rounded-[3px] bg-[color:var(--home-accent)] px-5 py-3 text-[14px] font-medium text-[color:var(--home-bg)] transition-opacity hover:opacity-85"
+                  >
+                    {c.applyUrl ? 'Open registration form' : 'Apply / request cohort details'}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </p>
+              </section>
             </div>
 
             <hr className="mt-14 border-0 border-t border-[color:var(--home-rule)]" />
@@ -593,12 +636,12 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
             <ul className="mt-3 space-y-2 text-[15px]">
               {others.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/training/${o.slug}`} className="hover:text-[color:var(--home-accent)]">{o.title}</Link>
+                  <Link href={`/training/${o.slug}/`} className="hover:text-[color:var(--home-accent)]">{o.title}</Link>
                 </li>
               ))}
             </ul>
           </article>
-        </div>
+        </main>
 
         <Colophon className="max-w-[48rem]" />
       </div>

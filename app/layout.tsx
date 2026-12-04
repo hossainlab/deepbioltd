@@ -1,9 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter, IBM_Plex_Mono, Newsreader } from 'next/font/google'
 import './globals.css'
-import { Navbar } from '@/components/Navbar'
-import { Footer } from '@/components/Footer'
-import { HideOnHome } from '@/components/HideOnHome'
 import ScrollHandler from '@/components/ScrollHandler'
 
 // One family for the whole interface. Inter is a neutral, highly legible
@@ -33,9 +30,9 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://deepbioltd.com'),
-  title: 'DeepBio | Biological Foundation Models for Scientific Discovery',
-  description: 'DeepBio is an applied research lab at the intersection of computational biology, machine learning, and life sciences.',
-  keywords: ['Biological Foundation Models', 'AI for Biology', 'Computational Biology', 'Machine Learning', 'Scientific Discovery', 'DeepBio Limited'],
+  title: 'DeepBio | Bioinformatics, Computational Biology & AI Foundation Models',
+  description: 'DeepBio applies bioinformatics, computational biology and biological foundation models through dry-lab training, contract analysis services and in-house R&D.',
+  keywords: ['Bioinformatics', 'Computational Biology', 'Biological Foundation Models', 'AI for Biology', 'Scientific Discovery', 'DeepBio Limited'],
   authors: [{ name: 'DeepBio Limited' }],
   creator: 'DeepBio Limited',
   publisher: 'DeepBio Limited',
@@ -46,14 +43,14 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://deepbioltd.com',
     siteName: 'DeepBio Limited',
-    title: 'DeepBio | Biological Foundation Models for Scientific Discovery',
-    description: 'DeepBio is an applied research lab at the intersection of computational biology, machine learning, and life sciences.',
+    title: 'DeepBio | Bioinformatics, Computational Biology & AI Foundation Models',
+    description: 'DeepBio applies bioinformatics, computational biology and biological foundation models through dry-lab training, contract analysis services and in-house R&D.',
     images: [
       {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'DeepBio - Biological Foundation Models for Scientific Discovery',
+        alt: 'DeepBio - Bioinformatics, Computational Biology & AI Foundation Models',
       },
     ],
   },
@@ -62,8 +59,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@deepbioltd',
     creator: '@deepbioltd',
-    title: 'DeepBio | Biological Foundation Models for Scientific Discovery',
-    description: 'DeepBio is an applied research lab at the intersection of computational biology, machine learning, and life sciences.',
+    title: 'DeepBio | Bioinformatics, Computational Biology & AI Foundation Models',
+    description: 'DeepBio applies bioinformatics, computational biology and biological foundation models through dry-lab training, contract analysis services and in-house R&D.',
     images: ['/opengraph-image'],
   },
 
@@ -99,15 +96,16 @@ export default function RootLayout({
               "name": "DeepBio Limited",
               "url": "https://deepbioltd.com",
               "logo": "https://deepbioltd.com/logo.png",
-              "description": "Applied research lab developing and evaluating biological foundation models for scientific discovery.",
+              "description": "Applied computational biology company utilizing bioinformatics, computational biology and biological foundation models through training, contract services and R&D.",
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Dhaka",
                 "addressCountry": "BD"
               },
               "sameAs": [
-                "https://linkedin.com/company/deepbio-limited",
-                "https://twitter.com/deepbioltd"
+                "https://www.linkedin.com/company/deepbioltd/",
+                "https://twitter.com/deepbioltd",
+                "https://github.com/deepbio-lab"
               ]
             })
           }}
@@ -116,9 +114,7 @@ export default function RootLayout({
       <body className="font-sans bg-paper text-ink antialiased overflow-x-clip">
         <div className="relative min-h-screen overflow-x-clip">
           <ScrollHandler />
-          <HideOnHome><Navbar /></HideOnHome>
-          <main>{children}</main>
-          <HideOnHome><Footer /></HideOnHome>
+          {children}
         </div>
       </body>
     </html>

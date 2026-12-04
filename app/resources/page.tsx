@@ -86,7 +86,7 @@ function Glyph({ category }: { category: string }) {
 }
 
 const frame =
-  'relative block aspect-[4/3] w-full overflow-hidden rounded-[3px] bg-white ring-1 ring-[color:var(--home-rule-soft)]'
+  'relative block aspect-[4/3] w-full overflow-hidden rounded-[3px] border border-[color:var(--home-rule-soft)] bg-white transition-colors group-hover:border-[color:var(--home-accent)]'
 
 /** Drawn icon with a short label, used wherever an entry has no figure. */
 function GlyphThumb({ label, category }: { label: string; category: string }) {
@@ -127,7 +127,7 @@ function Entry({ m, category }: { m: ModelSource; category: string }) {
           href={m.paperUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`font-bold ${link}`}
+          className="font-bold text-[color:var(--home-ink)] transition-colors group-hover:text-[color:var(--home-accent)]"
         >
           {m.title}
         </a>
@@ -166,7 +166,7 @@ function ToolkitEntry({ t }: { t: Toolkit }) {
         href={t.paper?.url ?? t.codeUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={`font-bold ${link}`}
+        className="font-bold text-[color:var(--home-ink)] transition-colors group-hover:text-[color:var(--home-accent)]"
       >
         {t.paper?.title ?? t.name}
       </a>

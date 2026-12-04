@@ -1,60 +1,60 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { pageMetadata } from '@/lib/seo'
 import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
-import { PubEntry, SmartLink, Thumb, pubLink } from '@/components/minimal/PubEntry'
-import { ServiceGlyph } from '@/components/minimal/serviceGlyphs'
-import { services, serviceCategories, servicesWithExamples, type Service } from '@/lib/services/data'
+import { PubEntry, Thumb, pubLink } from '@/components/minimal/PubEntry'
+import { servicePillars, type ServicePillar } from '@/lib/services/pillars'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Services | DeepBio',
   description:
-    'Bioinformatics and computational biology analyses run by DeepBio in Dhaka, Bangladesh.',
+    'Bioinformatics Analysis Services, Molecular Dynamics Simulation Services, and AI Workflow for Your Next Experimental Decision.',
   path: '/services/',
 })
 
-/** Previous version: backups/homepage-2026-11-15/services/page.tsx (components/ServicesPage.tsx). */
-
-/** One service as a publication-style row; services with a worked example link to it. */
-function ServiceEntry({ s }: { s: Service }) {
-  const caseHref = s.example ? `/case-studies#${s.id}` : undefined
+/**
+ * Matches the publication-list photocard rhythm used by /research/ and /training/:
+ * 4:3 photocard on the left, title + concise scope + action links on the right,
+ * with no prose description block.
+ */
+function ServiceEntry({ p, priority }: { p: ServicePillar; priority?: boolean }) {
+  const href = `/services/${p.slug}/`
+  const mailto = `mailto:info@deepbioltd.com?subject=${encodeURIComponent(p.ctaSubject)}`
   return (
     <PubEntry
-      id={s.id}
       thumb={
-        s.example ? (
-          <Thumb href={caseHref} src={s.example.figure} alt={s.example.figureAlt} fit="contain" />
-        ) : (
-          <Thumb glyph={<ServiceGlyph id={s.id} category={s.category} />} />
-        )
+        <Thumb
+          href={href}
+          src={p.thumb}
+          alt={p.thumbAlt}
+          fit={p.thumbFit}
+          unoptimized
+          priority={priority}
+        />
       }
     >
-      {caseHref ? (
-        <SmartLink href={caseHref} className={`font-bold ${pubLink}`}>
-          {s.title}
-        </SmartLink>
-      ) : (
-        <p className="font-bold text-[color:var(--home-accent)]">{s.title}</p>
-      )}
+      <Link
+        href={href}
+        className="font-bold text-[color:var(--home-ink)] transition-colors group-hover:text-[color:var(--home-accent)]"
+        prefetch={false}
+      >
+        {p.title}
+      </Link>
       <p>
-        <span className="text-[color:var(--home-muted)]">You send:</span> {s.input}
+        <strong>{p.kicker}</strong>
       </p>
-      <p>
-        <span className="text-[color:var(--home-muted)]">You get:</span> {s.output}
+      <p className="text-[color:var(--home-muted)]">{p.highlights.join(' · ')}</p>
+      <p className="mt-1.5">
+        <Link href={href} className={pubLink} prefetch={false}>
+          explore service
+        </Link>
+        {' / '}
+        <a href={mailto} className={pubLink}>
+          request quote
+        </a>
       </p>
-      {s.example && (
-        <p>
-          <SmartLink href={caseHref!} className={pubLink}>
-            case study
-          </SmartLink>
-          {' / '}
-          <SmartLink href={s.example.pdf} className={pubLink}>
-            report (PDF)
-          </SmartLink>
-        </p>
-      )}
-      <p className="mt-2.5">{s.description}</p>
     </PubEntry>
   )
 }
@@ -65,34 +65,12 @@ export default function ServicesIndex() {
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
-        <main className="mx-auto w-full max-w-[36rem] px-4 pt-2 sm:px-0">
-          {serviceCategories.map((cat) => {
-            const items = services.filter((s) => s.category === cat)
-            if (!items.length) return null
-            return (
-              <section key={cat} aria-labelledby={`cat-${cat}`} className="pt-6">
-                <h2 id={`cat-${cat}`} className="text-[1.15rem] font-normal">
-                  {cat}
-                </h2>
-                <ul>
-                  {items.map((s) => (
-                    <ServiceEntry key={s.id} s={s} />
-                  ))}
-                </ul>
-              </section>
-            )
-          })}
-
-          <p className="mt-10 text-center text-[13.5px] leading-[1.6]">
-            Need something not listed, or a custom model? Write to{' '}
-            <a
-              href="mailto:info@deepbioltd.com?subject=Service%20enquiry"
-              className="text-[color:var(--home-accent)] underline underline-offset-4"
-            >
-              info@deepbioltd.com
-            </a>{' '}
-            with a short description of your data and question.
-          </p>
+        <main className="mx-auto w-full max-w-[36rem] px-4 pt-8 sm:px-0">
+          <ul>
+            {servicePillars.map((p, i) => (
+              <ServiceEntry key={p.slug} p={p} priority={i === 0} />
+            ))}
+          </ul>
         </main>
 
         <Colophon />

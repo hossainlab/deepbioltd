@@ -25,7 +25,7 @@ const r = (title: string, href: string): Reading => ({ title, href })
 
 export const ampDesignDryLab: Course = {
   slug: 'antimicrobial-peptide-design-with-ai',
-  title: 'Antimicrobial Peptide Design with AI: Inside a Real Dry-Lab',
+  title: 'Antimicrobial Peptide Design with AI',
   level: 'Advanced',
   audience:
     'Final-year BSc, MSc, MPharm and early PhD students, and research staff, in biotechnology, genetic engineering, pharmacy, microbiology, biochemistry or bioinformatics, who want to produce a publishable computational study rather than attend another workshop.',

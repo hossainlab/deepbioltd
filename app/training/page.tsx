@@ -5,7 +5,7 @@ import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
 import { PubEntry, Thumb, pubLink, glyphStroke as stroke } from '@/components/minimal/PubEntry'
-import { liveCourses, duration, type Course } from '@/lib/training/courses'
+import { liveCourses, duration, applyHref, isExternalHref, type Course } from '@/lib/training/courses'
 import { CourseListLd } from '@/components/seo/JsonLd'
 
 export const metadata: Metadata = pageMetadata({
@@ -116,7 +116,9 @@ function CourseGlyph({ slug }: { slug: string }) {
 }
 
 function Entry({ c, priority }: { c: Course; priority?: boolean }) {
-  const href = `/training/${c.slug}`
+  const href = `/training/${c.slug}/`
+  const regHref = applyHref(c)
+  const regExternal = isExternalHref(regHref)
   return (
     <PubEntry
       thumb={
@@ -131,7 +133,11 @@ function Entry({ c, priority }: { c: Course; priority?: boolean }) {
         />
       }
     >
-      <Link href={href} className={`font-bold ${pubLink}`} prefetch={false}>
+      <Link
+        href={href}
+        className="font-bold text-[color:var(--home-ink)] transition-colors group-hover:text-[color:var(--home-accent)]"
+        prefetch={false}
+      >
         {c.title}
       </Link>
       <p>
@@ -143,6 +149,15 @@ function Entry({ c, priority }: { c: Course; priority?: boolean }) {
         <Link href={href} className={pubLink} prefetch={false}>
           view syllabus
         </Link>
+        {' / '}
+        <a
+          href={regHref}
+          target={regExternal ? '_blank' : undefined}
+          rel={regExternal ? 'noopener noreferrer' : undefined}
+          className={pubLink}
+        >
+          apply
+        </a>
       </p>
       <p className="mt-2.5">{c.summary}</p>
     </PubEntry>

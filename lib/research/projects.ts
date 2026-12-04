@@ -22,6 +22,8 @@ export interface ResearchProject {
   slug: string
   /** Program area, shown as the byline under the title. */
   area: string
+  /** Honest stage label shown on the index and article header. */
+  stage?: string
   title: string
   /** One-sentence lede, set in italics on the article page. */
   subtitle: string
@@ -40,6 +42,7 @@ export const projects: ResearchProject[] = [
   {
     slug: 'restoring-carbapenems',
     area: 'Antimicrobial Resistance',
+    stage: 'Flagship program · In-silico screening',
     title: 'Restoring carbapenems against metallo-beta-lactamase resistance',
     subtitle:
       'Designing a metallo-beta-lactamase inhibitor that restores an existing, inexpensive antibiotic, against the enzyme variants circulating in Bangladeshi hospitals rather than reference laboratory alleles.',
@@ -102,6 +105,7 @@ export const projects: ResearchProject[] = [
   {
     slug: 'raredx-modality',
     area: 'Rare Disease Target Triage',
+    stage: 'Active program · Benchmarking',
     title: 'RareDx-Modality: druggability assessment across seven modalities',
     subtitle:
       'Ranking which therapeutic modality can reach a rare disease target, with calibrated uncertainty, before anyone commits to a program.',

@@ -77,12 +77,12 @@ export default async function ResearchArticle({ params }: { params: Promise<Para
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
-        <div className="relative mx-auto w-full max-w-[76rem] px-4 sm:px-6">
+        <main className="relative mx-auto w-full max-w-[76rem] px-4 sm:px-6">
           {/* Contents rail, desktop only */}
           {/* Spans the full article height so the sticky nav has room to stay pinned. */}
           <aside className="absolute bottom-0 left-6 top-0 hidden w-[10.5rem] xl:block">
             <nav aria-label="Contents" className="sticky top-40 border-r border-[color:var(--home-rule-soft)] pr-4 pt-2">
-              <Link href="/research" className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)]">
+              <Link href="/research/" className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)]">
                 ← Back to Research
               </Link>
               <p className="mt-6 text-[13px] font-semibold">Contents</p>
@@ -99,11 +99,13 @@ export default async function ResearchArticle({ params }: { params: Promise<Para
           </aside>
 
           <article className="mx-auto max-w-[48rem] pt-12">
-            <Link href="/research" className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)] xl:hidden">
+            <Link href="/research/" className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)] xl:hidden">
               ← Back to Research
             </Link>
 
-            <p className="mt-6 text-[13px] uppercase tracking-wide text-[color:var(--home-accent)] xl:mt-0">{p.area}</p>
+            <p className="mt-6 text-[13px] uppercase tracking-wide text-[color:var(--home-accent)] xl:mt-0">
+              {p.area}{p.stage ? ` · ${p.stage}` : ''}
+            </p>
             <h1 className="mt-3 text-[2rem] font-bold leading-[1.12] tracking-[-0.025em] sm:text-[2.625rem]">{p.title}</h1>
             <p className="mt-5 text-[1.15rem] italic leading-[1.5] text-[color:var(--home-ink)] opacity-90 sm:text-[1.3rem]">{p.subtitle}</p>
             <p className="mt-6 text-[15px] font-semibold">DeepBio</p>
@@ -149,16 +151,26 @@ export default async function ResearchArticle({ params }: { params: Promise<Para
             </div>
 
             <hr className="mt-14 border-0 border-t border-[color:var(--home-rule)]" />
-            <p className="mt-6 text-[13px] font-semibold">More research</p>
+            <p className="mt-6 text-[15px] leading-[1.6]">
+              Working on wet-lab validation, clinical isolates, datasets or a joint grant in this area? Write to{' '}
+              <a
+                href={`mailto:info@deepbioltd.com?subject=${encodeURIComponent(`Research collaboration: ${p.title}`)}`}
+                className="text-[color:var(--home-accent)] underline underline-offset-4 hover:opacity-70"
+              >
+                info@deepbioltd.com
+              </a>
+              .
+            </p>
+            <p className="mt-10 text-[13px] font-semibold">More research</p>
             <ul className="mt-3 space-y-2 text-[15px]">
               {others.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/research/${o.slug}`} className="hover:text-[color:var(--home-accent)]">{o.title}</Link>
+                  <Link href={`/research/${o.slug}/`} className="hover:text-[color:var(--home-accent)]">{o.title}</Link>
                 </li>
               ))}
             </ul>
           </article>
-        </div>
+        </main>
 
         <Colophon className="max-w-[48rem]" />
       </div>

@@ -113,7 +113,7 @@ function ProjectGlyph({ slug }: { slug: string }) {
  * the left, then title, area, models used, a read-more link and the lede.
  */
 function Entry({ p, priority }: { p: (typeof projects)[number]; priority?: boolean }) {
-  const href = `/research/${p.slug}`
+  const href = `/research/${p.slug}/`
   return (
     <PubEntry
       thumb={
@@ -127,12 +127,16 @@ function Entry({ p, priority }: { p: (typeof projects)[number]; priority?: boole
         />
       }
     >
-        <Link href={href} className={`font-bold ${link}`} prefetch={false}>
+        <Link
+          href={href}
+          className="font-bold text-[color:var(--home-ink)] transition-colors group-hover:text-[color:var(--home-accent)]"
+          prefetch={false}
+        >
           {p.title}
         </Link>
         <p>
           <strong>{p.area}</strong>
-          <span className="text-[color:var(--home-muted)]"> · Active program</span>
+          <span className="text-[color:var(--home-muted)]"> · {p.stage ?? 'Active program'}</span>
         </p>
         <p>{p.models.join(' · ')}</p>
         <p>

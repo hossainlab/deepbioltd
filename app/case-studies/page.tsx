@@ -70,7 +70,14 @@ export default function CaseStudiesIndex() {
                       report (PDF)
                     </SmartLink>
                     {' / '}
-                    <SmartLink href={`/services#${s.id}`} className={pubLink}>
+                    <SmartLink
+                      href={
+                        s.id === 'binder-design'
+                          ? '/services/ai-workflow-for-your-next-experimental-decision/'
+                          : '/services/bioinformatics-analysis-services/'
+                      }
+                      className={pubLink}
+                    >
                       service
                     </SmartLink>
                   </p>
