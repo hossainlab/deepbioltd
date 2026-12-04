@@ -65,19 +65,7 @@ export default function ServicesIndex() {
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
-        <main className="mx-auto w-full max-w-[36rem] px-4 sm:px-0">
-          <div className="pb-4 pt-8">
-            <h1 className="text-center text-[1.05rem] text-[color:var(--home-accent)]">Services</h1>
-            <p className="mt-3 text-[13.5px] leading-[1.55]">
-              Analyses we run for labs, hospitals and companies. {servicesWithExamples.length} of them
-              include a worked example you can read first; all are collected under{' '}
-              <SmartLink href="/case-studies/" className={pubLink}>
-                case studies
-              </SmartLink>
-              .
-            </p>
-          </div>
-
+        <main className="mx-auto w-full max-w-[36rem] px-4 pt-2 sm:px-0">
           {serviceCategories.map((cat) => {
             const items = services.filter((s) => s.category === cat)
             if (!items.length) return null

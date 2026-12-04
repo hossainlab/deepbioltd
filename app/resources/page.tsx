@@ -222,17 +222,8 @@ export default function ResourcesIndex() {
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
-        <main className="mx-auto w-full max-w-[36rem] px-4 sm:px-0">
-          <div className="pb-4 pt-8">
-            <h1 className="text-center text-[1.05rem] text-[color:var(--home-accent)]">Resources</h1>
-            <p className="mt-3 text-[13.5px] leading-[1.55]">
-              The open agent skill libraries that connect models and public databases to AI agents,
-              followed by the biological foundation models we build on, with the paper that
-              introduced each one and where to get its code or weights.
-            </p>
-          </div>
-
-          <section aria-labelledby="cat-skills" className="pt-6">
+        <main className="mx-auto w-full max-w-[36rem] px-4 pt-8 sm:px-0">
+          <section aria-labelledby="cat-skills">
             <h2 id="cat-skills" className="text-[1.15rem] font-normal">
               Agent skills &amp; research assistants
             </h2>

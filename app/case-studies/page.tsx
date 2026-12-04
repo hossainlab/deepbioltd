@@ -42,21 +42,8 @@ export default function CaseStudiesIndex() {
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
-        <main className="mx-auto w-full max-w-[36rem] px-4 sm:px-0">
-          <div className="pb-4 pt-8">
-            <h1 className="text-center text-[1.05rem] text-[color:var(--home-accent)]">Case Studies</h1>
-            <p className="mt-3 text-[13.5px] leading-[1.55]">
-              Real DeepBio outputs, so you can see the deliverable before commissioning work. Each
-              report includes the figures, methods and interpretation. The full list of analyses is
-              under{' '}
-              <SmartLink href="/services/" className={pubLink}>
-                services
-              </SmartLink>
-              .
-            </p>
-          </div>
-
-          <ul className="pt-2">
+        <main className="mx-auto w-full max-w-[36rem] px-4 pt-8 sm:px-0">
+          <ul>
             {servicesWithExamples.map((s, i) => {
               const ex = s.example!
               return (

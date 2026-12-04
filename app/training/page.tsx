@@ -7,7 +7,6 @@ import { Colophon } from '@/components/minimal/Colophon'
 import { PubEntry, Thumb, pubLink, glyphStroke as stroke } from '@/components/minimal/PubEntry'
 import { liveCourses, duration, type Course } from '@/lib/training/courses'
 import { CourseListLd } from '@/components/seo/JsonLd'
-import { ISCB_FRAMEWORK_URL } from '@/lib/training/iscb'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Training Courses in Bioinformatics and AI | DeepBio',
@@ -157,18 +156,7 @@ export default function TrainingIndex() {
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
-        <main className="mx-auto w-full max-w-[36rem] px-4 sm:px-0">
-          <div className="pb-8 pt-8 text-center">
-            <h1 className="text-[1.05rem] text-[color:var(--home-accent)]">Training</h1>
-            <p className="mt-2 text-[13px] text-[color:var(--home-muted)]">
-              Courses in bioinformatics, computational biology, and AI, designed to the{' '}
-              <a href={ISCB_FRAMEWORK_URL} target="_blank" rel="noopener noreferrer" className={pubLink}>
-                ISCB Competency Framework 3.0
-              </a>
-              .
-            </p>
-          </div>
-
+        <main className="mx-auto w-full max-w-[36rem] px-4 pt-8 sm:px-0">
           <ul>
             {liveCourses.map((c, i) => (
               <Entry key={c.slug} c={c} priority={i === 0} />

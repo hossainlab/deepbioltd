@@ -151,14 +151,7 @@ export default function ResearchIndex() {
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
-        <main className="mx-auto w-full max-w-[36rem] px-4 sm:px-0">
-          <div className="pb-8 pt-8 text-center">
-            <h1 className="text-[1.05rem] text-[color:var(--home-accent)]">Research</h1>
-            <p className="mt-2 text-[13px] text-[color:var(--home-muted)]">
-              Active research programs at DeepBio.
-            </p>
-          </div>
-
+        <main className="mx-auto w-full max-w-[36rem] px-4 pt-8 sm:px-0">
           <ul>
             {projects.map((p, i) => (
               <Entry key={p.slug} p={p} priority={i === 0} />
