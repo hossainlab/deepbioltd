@@ -55,6 +55,7 @@ export function Thumb({
   glyph,
   label,
   unoptimized,
+  priority,
 }: {
   href?: string
   src?: string
@@ -63,6 +64,12 @@ export function Thumb({
   glyph?: ReactNode
   /** True for sources already generated at display size (scripts/gen-thumbs.mjs). */
   unoptimized?: boolean
+  /**
+   * Set on the first row of an index page. Index thumbnails are the LCP
+   * element on those routes, and the default lazy loading makes the browser
+   * wait for layout before it even requests the image.
+   */
+  priority?: boolean
   label?: string
 }) {
   const body = src ? (
@@ -72,6 +79,8 @@ export function Thumb({
       fill
       sizes="152px"
       unoptimized={unoptimized}
+      priority={priority}
+      loading={priority ? 'eager' : 'lazy'}
       className={fit === 'cover' ? 'object-cover' : 'object-contain p-1.5'}
     />
   ) : (

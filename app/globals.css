@@ -213,6 +213,7 @@ body {
   --home-accent: #1E4E79;
   --home-rule: #0A1118;
   --home-rule-soft: #E2E8F0;
+  --home-highlight: #DDE8F2;
   background-color: var(--home-bg);
   color: var(--home-ink);
   transition: background-color 250ms ease, color 250ms ease;
@@ -224,6 +225,7 @@ body {
   --home-accent: #8DBBE3;
   --home-rule: #E6EDF4;
   --home-rule-soft: #1E3349;
+  --home-highlight: #17344F;
 }
 .home-shell h2 { color: var(--home-ink); }
 .home-shell .logo-tile { transition: transform 200ms ease; }

@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Join Us | DeepBio',
   description: 'Careers at DeepBio. No open positions right now; get in touch to be considered for future roles.',
-}
+  path: '/join-us/',
+})
 
 type Role = { title: string; meta: string[]; href: string }
 
@@ -24,6 +26,7 @@ export default function JoinUs() {
         <Masthead />
 
         <main className="mx-auto w-full max-w-[36rem] px-4 pt-8 text-[14px] leading-5 sm:px-0">
+          <h1 className="mb-4 text-[1.15rem] font-semibold">Join Us</h1>
           <p>
             We are building AI for biology from Dhaka, for the health problems of Bangladesh, and are looking for
             exceptional people to join us. We have no open positions right now, but we are always glad to hear

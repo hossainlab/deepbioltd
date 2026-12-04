@@ -85,10 +85,14 @@ for (const f of (await readdir('public/course_img')).filter((f) => /-card\.jpe?g
   made++
 }
 
-/** Partner logos render up to 200px wide, on white, so keep the whole mark. */
+/**
+ * Partner logos render at roughly 95x45 CSS px on the homepage (max 200px
+ * wide), so 260px covers a 2x display with room to spare. They were 400px,
+ * which shipped about 45 KB of pixels no screen could show.
+ */
 for (const f of (await readdir('public/partner_logos/clean')).filter((f) => /\.(png|jpe?g)$/i.test(f))) {
   const src = path.join('public/partner_logos/clean', f)
-  saved += await convert(src, src.replace(/\.[^.]+$/, '.webp'), { width: 400, fit: 'inside', withoutEnlargement: true })
+  saved += await convert(src, src.replace(/\.[^.]+$/, '.webp'), { width: 260, fit: 'inside', withoutEnlargement: true })
   made++
 }
 

@@ -18,8 +18,11 @@ export const PrivacyPage: React.FC = () => {
         generate biological data ourselves.
       </p>
       <p>
-        <em>[TO CONFIRM] Registered company name, company registration number,
-        and registered office address.</em>
+        DeepBio Limited is registered with the Registrar of Joint Stock Companies
+        and Firms, Bangladesh, under registration number C-202963/2025.
+      </p>
+      <p>
+        <em>[TO CONFIRM] Registered office address.</em>
       </p>
       <p>
         For any question about this policy or about data we hold, contact{' '}

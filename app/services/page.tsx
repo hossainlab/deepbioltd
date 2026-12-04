@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
@@ -6,10 +7,12 @@ import { PubEntry, SmartLink, Thumb, pubLink } from '@/components/minimal/PubEnt
 import { ServiceGlyph } from '@/components/minimal/serviceGlyphs'
 import { services, serviceCategories, servicesWithExamples, type Service } from '@/lib/services/data'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Services | DeepBio',
-  description: 'Bioinformatics and computational biology analyses run by DeepBio in Dhaka, Bangladesh.',
-}
+  description:
+    'Bioinformatics and computational biology analyses run by DeepBio in Dhaka, Bangladesh.',
+  path: '/services/',
+})
 
 /** Previous version: backups/homepage-2026-11-15/services/page.tsx (components/ServicesPage.tsx). */
 
@@ -68,7 +71,7 @@ export default function ServicesIndex() {
             <p className="mt-3 text-[13.5px] leading-[1.55]">
               Analyses we run for labs, hospitals and companies. {servicesWithExamples.length} of them
               include a worked example you can read first; all are collected under{' '}
-              <SmartLink href="/case-studies" className={pubLink}>
+              <SmartLink href="/case-studies/" className={pubLink}>
                 case studies
               </SmartLink>
               .

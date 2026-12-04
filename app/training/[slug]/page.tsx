@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import { BreadcrumbLd, CourseLd } from '@/components/seo/JsonLd'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -6,7 +8,7 @@ import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
 import {
-  courses,
+  liveCourses,
   defaultRubric,
   gradeBands,
   aiPolicy,
@@ -25,18 +27,22 @@ import { iscbCompetencies, ISCB_FRAMEWORK_URL } from '@/lib/training/iscb'
 
 type Params = { slug: string }
 
-// Only the slugs in lib/training/courses.ts exist; anything else is a hard 404.
+// Only launched courses have a page; every other slug, unlaunched ones included, is a hard 404.
 export const dynamicParams = false
 
 export function generateStaticParams(): Params[] {
-  return courses.map((c) => ({ slug: c.slug }))
+  return liveCourses.map((c) => ({ slug: c.slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params
-  const c = courses.find((x) => x.slug === slug)
+  const c = liveCourses.find((x) => x.slug === slug)
   if (!c) return {}
-  return { title: `${c.title} | Training | DeepBio`, description: c.summary }
+  return pageMetadata({
+    title: `${c.title} | Training | DeepBio`,
+    description: c.summary,
+    path: `/training/${c.slug}/`,
+  })
 }
 
 /** The syllabus sections every course has, in order. */
@@ -49,6 +55,7 @@ const sections = [
   { id: 'iscb', label: 'ISCB Competency' },
   { id: 'assessment', label: 'Assessment' },
   { id: 'rubric', label: 'Grading Rubric' },
+  { id: 'authorship', label: 'Authorship and Research Integrity', optional: true },
   { id: 'ai', label: 'Learner Use of Generative AI' },
   { id: 'evaluation', label: 'Evaluating the Course' },
   { id: 'resources', label: 'Supplementary Resources' },
@@ -179,7 +186,7 @@ const weekLabel = 'mt-3 text-[0.8rem] font-semibold uppercase tracking-wide text
 
 export default async function CourseSyllabus({ params }: { params: Promise<Params> }) {
   const { slug } = await params
-  const c = courses.find((x) => x.slug === slug)
+  const c = liveCourses.find((x) => x.slug === slug)
   if (!c) notFound()
 
   const rubric = c.rubric ?? defaultRubric
@@ -190,10 +197,18 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
   const showDue = c.assessment.some((a) => a.due)
   const showDescription = c.assessment.some((a) => a.description)
   const team = c.team?.length ? c.team : placeholderTeam
-  const others = courses.filter((x) => x.slug !== c.slug)
+  const others = liveCourses.filter((x) => x.slug !== c.slug)
 
   return (
     <Shell>
+      <CourseLd c={c} />
+      <BreadcrumbLd
+        trail={[
+          { name: 'DeepBio', path: '/' },
+          { name: 'Training', path: '/training/' },
+          { name: c.title, path: `/training/${c.slug}/` },
+        ]}
+      />
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
@@ -201,12 +216,18 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
           {/* Contents rail, desktop only. Spans the full article height so the sticky nav stays pinned. */}
           <aside className="absolute bottom-0 left-6 top-0 hidden w-[10.5rem] xl:block">
             <nav aria-label="Contents" className="sticky top-40 border-r border-[color:var(--home-rule-soft)] pr-4 pt-2">
-              <Link href="/training" className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)]">
+              <Link href="/training/" className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)]">
                 ← Back to Training
               </Link>
               <p className="mt-6 text-[13px] font-semibold">Contents</p>
               <ul className="mt-3 space-y-2.5 text-[13px] leading-snug">
-                {sections.filter((s) => !s.optional || (s.id === 'method' && c.teachingMethod)).map((s) => (
+                {sections
+                  .filter((s) =>
+                    !s.optional ||
+                    (s.id === 'method' && c.teachingMethod) ||
+                    (s.id === 'authorship' && c.authorship),
+                  )
+                  .map((s) => (
                   <li key={s.id}>
                     <a href={`#${s.id}`} className="block border-l-2 border-transparent pl-3 hover:border-[color:var(--home-accent)] hover:text-[color:var(--home-accent)]">
                       {s.label}
@@ -218,7 +239,7 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
           </aside>
 
           <article className="mx-auto max-w-[48rem] pt-12">
-            <Link href="/training" className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)] xl:hidden">
+            <Link href="/training/" className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)] xl:hidden">
               ← Back to Training
             </Link>
 
@@ -487,6 +508,27 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                   </>
                 )}
               </section>
+
+              {c.authorship && (
+                <section id="authorship" className="scroll-mt-8">
+                  <h2 className={h2}>Authorship and Research Integrity</h2>
+                  {c.authorship.lead && <p className="mb-4">{c.authorship.lead}</p>}
+                  {c.authorship.groups.map((g) => (
+                    <div key={g.heading} className="mt-4 first:mt-0">
+                      <p className="font-semibold">{g.heading}</p>
+                      {g.lead && <p className="mt-1.5">{g.lead}</p>}
+                      <ul className="mt-1.5 list-disc space-y-1.5 pl-5">
+                        {g.items.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  {c.authorship.closing?.map((x) => (
+                    <p key={x} className="mt-4">{x}</p>
+                  ))}
+                </section>
+              )}
 
               <section id="ai" className="scroll-mt-8">
                 <h2 className={h2}>Learner Use of Generative AI</h2>

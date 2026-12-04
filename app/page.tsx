@@ -1,9 +1,11 @@
+import type { Metadata } from 'next'
 import React from 'react'
 import Image from 'next/image'
 import { teamMembers } from '@/lib/team/data'
 import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
+import { pageMetadata } from '@/lib/seo'
 
 /**
  * DeepBio Homepage — minimal, single-column colophon.
@@ -38,6 +40,13 @@ const PORTRAIT_ZOOM: Record<string, string> = {
   'Najnin Suktara': '!object-[47%_51%] scale-[2.7] origin-[47%_52%]',
 }
 
+export const metadata: Metadata = pageMetadata({
+  title: 'DeepBio | Biological Foundation Models for Scientific Discovery',
+  description:
+    'DeepBio is an applied research lab in Dhaka working at the intersection of computational biology, machine learning and the life sciences.',
+  path: '/',
+})
+
 export default function HomePage() {
   // Split names into three balanced, top-aligned columns (column-major, like a credit roll).
   const team = teamMembers.filter((m) => !HIDDEN_FROM_HOME.has(m.name))
@@ -49,7 +58,7 @@ export default function HomePage() {
 
         {/* Statement */}
         <section className="text-sm leading-5">
-          <p className="mb-2 mt-8 font-bold">Biological Foundation Models for Scientific Discovery.</p>
+          <h1 className="mb-2 mt-8 text-sm font-bold leading-5">Biological Foundation Models for Scientific Discovery.</h1>
           <p className="mb-8">
             DeepBio is an applied research lab at the intersection of computational biology,
             machine learning, and life sciences. We investigate, adapt, and develop foundation

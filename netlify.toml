@@ -23,3 +23,30 @@
   for = "/partner_logos/*"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
+# Security headers. Cloudflare sits in front of this origin and may add or
+# override headers at the edge, so verify with `curl -I` after deploying.
+# HSTS is the one that matters most: without it a first visit over http can be
+# intercepted before the 301 to https runs.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+# The investor deck and the brand template are served through a rewrite from
+# public/. Neither is linked from the site and neither is meant to rank, so
+# keep them out of search results. This does NOT make them private: anyone with
+# the URL can still open them. Put them behind auth if that matters.
+[[headers]]
+  for = "/biohpc-deck/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/brand-template/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

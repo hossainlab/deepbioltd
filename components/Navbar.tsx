@@ -154,11 +154,12 @@ export const Navbar: React.FC = () => {
   // Sequential order strictly matching homepage flow: What We Do -> Foundation Models -> Team -> Active Research
   const navLinks: NavItem[] = [
     { name: 'Home', path: '/' },
-    { name: 'Research', path: '/research' },
-    { name: 'Services', path: '/services' },
+    { name: 'Research', path: '/research/' },
+    { name: 'Services', path: '/services/' },
     { name: 'Training', path: 'https://deepbioacademy.com/', external: true },
-    { name: 'Resources', path: '/resources' },
-    { name: 'Join Us', path: '/join-us' }
+    { name: 'Resources', path: '/resources/' },
+    { name: 'Blog', path: '/blog/' }
+    // Join Us is hidden from the nav for now; /join-us/ still resolves.
   ]
 
   const isItemActive = (item: NavItem) => {

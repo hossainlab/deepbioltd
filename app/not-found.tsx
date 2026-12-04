@@ -1,5 +1,18 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Home } from 'lucide-react'
+
+/**
+ * The root layout sets `robots: 'index, follow'`, which a 404 page inherits,
+ * so without this it emitted both `noindex` (from Next) and `index, follow`
+ * (inherited) and left crawlers to pick. The title is its own too: inheriting
+ * the homepage title made every 404 look like the homepage in a crawl.
+ */
+export const metadata: Metadata = {
+  title: 'Page not found | DeepBio',
+  description: 'This page does not exist or has moved.',
+  robots: 'noindex, follow',
+}
 
 export default function NotFound() {
   return (

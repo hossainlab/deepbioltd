@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -20,7 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params
   const p = projects.find((x) => x.slug === slug)
   if (!p) return {}
-  return { title: `${p.title} | DeepBio`, description: p.subtitle }
+  return pageMetadata({
+    title: `${p.title} | DeepBio`,
+    description: p.subtitle,
+    path: `/research/${p.slug}/`,
+    type: 'article',
+  })
 }
 
 const sections = [

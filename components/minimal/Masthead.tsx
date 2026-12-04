@@ -7,11 +7,12 @@ import { usePathname } from "next/navigation";
 export const minimalNav: { name: string; href: string; external?: boolean }[] =
   [
     { name: "Home", href: "/" },
-    { name: "Research", href: "/research" },
-    { name: "Services", href: "/services" },
-    { name: "Training", href: "/training" },
-    { name: "Resources", href: "/resources" },
-    { name: "Join Us", href: "/join-us" },
+    { name: "Research", href: "/research/" },
+    { name: "Services", href: "/services/" },
+    { name: "Training", href: "/training/" },
+    { name: "Resources", href: "/resources/" },
+    { name: "Blog", href: "/blog/" },
+    // Join Us is hidden from the nav for now; /join-us/ still resolves.
   ];
 
 export function Mark({ className = "" }: { className?: string }) {

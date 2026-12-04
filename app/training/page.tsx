@@ -1,17 +1,20 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
 import { PubEntry, Thumb, pubLink, glyphStroke as stroke } from '@/components/minimal/PubEntry'
-import { courses, duration, type Course } from '@/lib/training/courses'
+import { liveCourses, duration, type Course } from '@/lib/training/courses'
+import { CourseListLd } from '@/components/seo/JsonLd'
 import { ISCB_FRAMEWORK_URL } from '@/lib/training/iscb'
 
-export const metadata: Metadata = {
-  title: 'Training | DeepBio',
+export const metadata: Metadata = pageMetadata({
+  title: 'Training Courses in Bioinformatics and AI | DeepBio',
   description:
-    'DeepBio training courses in bioinformatics, computational biology, and AI, designed to the ISCB Competency Framework 3.0.',
-}
+    'DeepBio courses in bioinformatics, computational biology and AI, from a pre-university introduction to twelve-week dry-lab research mentorships, mapped to the ISCB Competency Framework 3.0.',
+  path: '/training/',
+})
 
 /** Line drawings standing in for course thumbnails, keyed by course slug. */
 function CourseGlyph({ slug }: { slug: string }) {
@@ -113,7 +116,7 @@ function CourseGlyph({ slug }: { slug: string }) {
   }
 }
 
-function Entry({ c }: { c: Course }) {
+function Entry({ c, priority }: { c: Course; priority?: boolean }) {
   const href = `/training/${c.slug}`
   return (
     <PubEntry
@@ -124,6 +127,7 @@ function Entry({ c }: { c: Course }) {
           alt={`Illustration for the ${c.title} course`}
           fit={c.thumbFit}
           unoptimized
+          priority={priority}
           glyph={<CourseGlyph slug={c.slug} />}
         />
       }
@@ -149,6 +153,7 @@ function Entry({ c }: { c: Course }) {
 export default function TrainingIndex() {
   return (
     <Shell>
+      <CourseListLd courses={liveCourses} />
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
@@ -165,8 +170,8 @@ export default function TrainingIndex() {
           </div>
 
           <ul>
-            {courses.map((c) => (
-              <Entry key={c.slug} c={c} />
+            {liveCourses.map((c, i) => (
+              <Entry key={c.slug} c={c} priority={i === 0} />
             ))}
           </ul>
         </main>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
@@ -6,10 +7,12 @@ import { Colophon } from '@/components/minimal/Colophon'
 import { PubEntry, Thumb, pubLink } from '@/components/minimal/PubEntry'
 import { projects } from '@/lib/research/projects'
 
-export const metadata: Metadata = {
-  title: 'Research | DeepBio',
-  description: 'Active research programs at DeepBio.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Research Programs | DeepBio',
+  description:
+    'Active DeepBio research programs on antimicrobial resistance, drug repurposing, rare disease and biological foundation models, each with its problem, approach and current focus.',
+  path: '/research/',
+})
 
 /** Previous version: backups/homepage-2026-11-15/research/page.tsx */
 
@@ -109,7 +112,7 @@ function ProjectGlyph({ slug }: { slug: string }) {
  * One program, laid out like the Resources publication list: a thumbnail on
  * the left, then title, area, models used, a read-more link and the lede.
  */
-function Entry({ p }: { p: (typeof projects)[number] }) {
+function Entry({ p, priority }: { p: (typeof projects)[number]; priority?: boolean }) {
   const href = `/research/${p.slug}`
   return (
     <PubEntry
@@ -119,6 +122,7 @@ function Entry({ p }: { p: (typeof projects)[number] }) {
           src={p.thumb}
           alt={`Figure from the ${p.title} program`}
           fit={p.thumbFit}
+          priority={priority}
           glyph={<ProjectGlyph slug={p.slug} />}
         />
       }
@@ -156,8 +160,8 @@ export default function ResearchIndex() {
           </div>
 
           <ul>
-            {projects.map((p) => (
-              <Entry key={p.slug} p={p} />
+            {projects.map((p, i) => (
+              <Entry key={p.slug} p={p} priority={i === 0} />
             ))}
           </ul>
         </main>

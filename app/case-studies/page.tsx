@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { absolute } from '@/lib/seo'
 import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
@@ -11,7 +12,9 @@ const description =
 export const metadata: Metadata = {
   title: 'Case Studies | DeepBio',
   description,
+  alternates: { canonical: absolute('/case-studies/') },
   openGraph: {
+    url: absolute('/case-studies/'),
     title: 'Case Studies | DeepBio',
     description,
     images: [
@@ -46,7 +49,7 @@ export default function CaseStudiesIndex() {
               Real DeepBio outputs, so you can see the deliverable before commissioning work. Each
               report includes the figures, methods and interpretation. The full list of analyses is
               under{' '}
-              <SmartLink href="/services" className={pubLink}>
+              <SmartLink href="/services/" className={pubLink}>
                 services
               </SmartLink>
               .
@@ -54,13 +57,13 @@ export default function CaseStudiesIndex() {
           </div>
 
           <ul className="pt-2">
-            {servicesWithExamples.map((s) => {
+            {servicesWithExamples.map((s, i) => {
               const ex = s.example!
               return (
                 <PubEntry
                   key={s.id}
                   id={s.id}
-                  thumb={<Thumb href={ex.pdf} src={ex.figure} alt={ex.figureAlt} fit="contain" />}
+                  thumb={<Thumb href={ex.pdf} src={ex.figure} alt={ex.figureAlt} fit="contain" priority={i === 0} />}
                 >
                   <SmartLink href={ex.pdf} className={`font-bold ${pubLink}`}>
                     {ex.title}

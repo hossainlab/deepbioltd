@@ -14,6 +14,8 @@ import { aiBiologicalDiscovery } from './ai-biological-discovery'
 import { agenticAiCompBio } from './agentic-ai-comp-bio'
 import { agenticCheminformatics } from './agentic-cheminformatics'
 import { ampDiscovery } from './amp-discovery'
+import { ampDesignDryLab } from './amp-design-dry-lab'
+import { smallMoleculeDryLab } from './small-molecule-dry-lab'
 import { agenticDrugDiscovery } from './agentic-drug-discovery'
 import { agenticAiLifeSciences } from './agentic-ai-life-sciences'
 import { mathFoundationsBiologists } from './math-foundations-biologists'
@@ -59,6 +61,18 @@ export interface RubricRow {
   criterion: string
   /** One descriptor per rubric level, in the order of the level headings. */
   levels: string[]
+}
+
+/**
+ * Authorship and research integrity terms, for courses whose learners
+ * co-author a manuscript. The section renders only when a course sets it.
+ */
+export interface AuthorshipPolicy {
+  lead?: string
+  /** Named blocks, e.g. the ICMJE criteria or the author-order rule. */
+  groups: { heading: string; lead?: string; items: string[] }[]
+  /** Closing paragraphs, e.g. the fee-does-not-buy-authorship statement. */
+  closing?: string[]
 }
 
 /** A course's policy on learner use of generative AI. */
@@ -145,6 +159,8 @@ export interface Course {
   rubricNotes?: string[]
   /** Set to false to hide the shared grade bands. */
   showGradeBands?: boolean
+  /** Authorship and integrity terms; the section shows only when set. */
+  authorship?: AuthorshipPolicy
   /** Overrides the shared generative AI policy. */
   aiPolicy?: AiPolicy
   /** Course-specific paragraphs added after the (shared or own) AI policy. */
@@ -262,6 +278,21 @@ export const courseEvaluation: CourseEvaluation = {
   ],
 }
 
+/**
+ * Courses written but not yet launched. They are kept in `courses` so the
+ * syllabus and its data stay under review, but they are left out of
+ * `liveCourses`, so they do not appear on /training and their page is not
+ * generated: the URL 404s until the slug is removed from this set.
+ */
+const unlaunched = new Set([
+  'agentic-ai-for-life-sciences',
+  'mathematical-foundations-for-biologists',
+  'computational-biology-with-ai-agents',
+  'cheminformatics-with-ai-agents',
+  'drug-discovery-with-ai-agents',
+  'antimicrobial-peptide-discovery-with-ai-agents',
+])
+
 export const courses: Course[] = [
   // Flagship seminar, listed first.
   aiBiologicalDiscovery,
@@ -272,4 +303,9 @@ export const courses: Course[] = [
   agenticCheminformatics,
   agenticDrugDiscovery,
   ampDiscovery,
+  ampDesignDryLab,
+  smallMoleculeDryLab,
 ]
+
+/** The courses open to learners now; everything the site shows comes from here. */
+export const liveCourses: Course[] = courses.filter((c) => !unlaunched.has(c.slug))

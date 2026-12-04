@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Mail } from 'lucide-react'
 
 function XIcon({ className = '' }: { className?: string }) {
@@ -55,7 +56,14 @@ export function Colophon({ className = 'max-w-[36rem]' }: { className?: string }
             <Mail className="h-[18px] w-[18px]" strokeWidth={1.6} />
           </a>
         </div>
-        <span>Made in Dhaka, Bangladesh</span>
+        <span>Virtual HQ</span>
+        {/* Legal pages were reachable only by typing the URL; a footer link is
+            what readers and search engines both expect of them. */}
+        <span className="flex items-center gap-4 sm:ml-auto">
+          <Link href="/trust/" className="hover:opacity-70">Trust Center</Link>
+          <Link href="/privacy/" className="hover:opacity-70">Privacy</Link>
+          <Link href="/terms/" className="hover:opacity-70">Terms</Link>
+        </span>
       </footer>
     </div>
   )

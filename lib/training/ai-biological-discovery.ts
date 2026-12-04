@@ -21,7 +21,7 @@ export const aiBiologicalDiscovery: Course = {
   slug: 'foundation-models-for-biological-discovery',
   title: 'Foundation Models for Biological Discovery: Evidence, Evaluation, and Translation',
   level: 'Advanced',
-  // 4:3 crop of course_img/Genomic foundation models.jpeg
+  // 4:3 frame of course_img/foundation-models.jpg (scripts/gen-thumbs.mjs)
   thumb: '/course_img/foundation-models-card.webp',
   weeks: 12,
   summary:

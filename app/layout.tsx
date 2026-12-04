@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, IBM_Plex_Mono } from 'next/font/google'
+import { Inter, IBM_Plex_Mono, Newsreader } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
@@ -12,6 +12,15 @@ const inter = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
+})
+
+// A display serif, used for headlines on the blog and nowhere else. The
+// interface stays Inter; long-form writing gets a face built for reading.
+const serif = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  display: 'swap',
+  style: ['normal', 'italic'],
 })
 
 // Mono is reserved for numbers, units and axis labels — never interface chrome.
@@ -58,9 +67,9 @@ export const metadata: Metadata = {
     images: ['/opengraph-image'],
   },
 
-  alternates: {
-    canonical: 'https://deepbioltd.com',
-  },
+  // No canonical here on purpose: pages inherit this object, so a canonical
+  // set at the root would point every route at the homepage. Each page sets its
+  // own through pageMetadata() in lib/seo.ts.
 
   other: {
     'theme-color': '#071A2C',
@@ -73,7 +82,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${serif.variable} ${mono.variable}`}>
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

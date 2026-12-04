@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Image from 'next/image'
 import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
@@ -7,10 +8,11 @@ import { PubEntry, pubLink } from '@/components/minimal/PubEntry'
 import { modelCategories, type ModelSource } from '@/lib/resources/models'
 import { toolkits, type Toolkit } from '@/lib/resources/toolkits'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Resources | DeepBio',
   description: 'Papers and code for the biological foundation models DeepBio works with.',
-}
+  path: '/resources/',
+})
 
 const link = pubLink
 
