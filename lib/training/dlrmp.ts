@@ -138,48 +138,32 @@ export interface DlrmpTrack {
   title: string
   /** What the track's teams work on, in one line. */
   focus: string
-  /** The three team questions, short form. */
-  teams: string[]
-  /** What this track's safety gate is about. */
-  gate: string
+  /** The team questions, short form. Absent until the cohort's questions are cleared. */
+  teams?: string[]
+  /** What this track's safety gate is about, once it is defined. */
+  gate?: string
 }
 
 export const dlrmpTracks: DlrmpTrack[] = [
   {
-    slug: 'antimicrobial-peptide-design-with-ai',
-    title: 'Antimicrobial Peptide Design with AI',
+    title: 'Structural Biology & Proteomics',
     focus:
-      'Peptide antibiotics against resistant Gram-negative pathogens: mining, design and condition-aware prediction, with membrane simulation as the physical check.',
-    teams: [
-      'Bacteriocin dark matter in South Asian Aeromonas and estuarine commensal proteomes.',
-      'Charge-resilient cyclic peptides across wild-type, L-Ara4N- and pEtN-modified Lipid A membranes.',
-      'PhysioAMP: condition-aware prediction of salt and serum activity loss that current benchmarks ignore.',
-    ],
-    gate: 'Hemolysis, cytotoxicity, host-proteome cross-reactivity, and dual-use review before release.',
+      'Protein structure prediction and validation, complex and interface modelling, structural comparison, and proteome-wide annotation.',
   },
   {
-    slug: 'small-molecule-drug-discovery-with-ai',
-    title: 'Small-Molecule Drug Discovery with AI',
+    title: 'Cheminformatics',
     focus:
-      'Structure- and ligand-based discovery against resistance and neglected-disease targets, with validated docking protocols and honest activity models.',
-    teams: [
-      'NDM-1 metallo-beta-lactamase inhibitors to restore carbapenems.',
-      'Leishmania donovani leads for kala-azar, endemic in northern Bangladesh.',
-      'BanglaNP: a curated natural-product set from documented Bangladeshi medicinal plants, with honest activity models built on it.',
-    ],
-    gate: 'ADMET and structural-alert liabilities, assay comparability, and no therapeutic claim from a predicted score.',
+      'Molecular representation, property and activity prediction, docking and virtual screening, on chemical data curated to assay-comparable standards.',
   },
   {
-    title: 'Target Discovery & Systems Biology',
+    title: 'Genomics & Functional Regulation',
     focus:
-      'Deciding what is worth working on before anyone commits a programme: multi-omics evidence integration, network and pathway analysis, and druggability and modality calls that carry their own uncertainty.',
-    teams: [
-      'Rare disease target triage across seven therapeutic modalities, with calibrated uncertainty and the packaging and delivery constraints that rule modalities out.',
-      'Host response networks in dengue and enteric fever: co-expression module discovery and severity-associated hubs in public South Asian cohorts, held to independent-cohort replication.',
-      'How much target evidence survives scrutiny: leave-one-datatype-out and publication-bias analysis of association signals in open target-evidence platforms.',
-    ],
-    gate:
-      'Cohort provenance, batch confounding and ancestry representation reviewed before release. An association is not a target and a target is not a drug, and no diagnostic or prognostic claim is made from a retrospective reanalysis.',
+      'Variant and regulatory analysis across genomes: sequence models, chromatin and expression data, and functional interpretation of non-coding variation.',
+  },
+  {
+    title: 'Mass Spectrometry & Metabolomics',
+    focus:
+      'Raw spectra to identified compounds: peak detection, spectral matching, compound annotation, and quantitative comparison between groups.',
   },
 ]
 

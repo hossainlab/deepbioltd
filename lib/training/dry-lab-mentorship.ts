@@ -247,7 +247,7 @@ export const dryLabMentorship: Course = {
         'Dual-use and responsible-disclosure review before anything is posted',
       ],
       lab: 'Audit the adjacent workstream in your team and rerun it yourself, then complete your track’s safety gate with the mentor.',
-      note: `${dlrmpSpine[5].detail} ${dlrmpTracks.map((t) => `${t.title}: ${t.gate}`).join(' ')}`,
+      note: dlrmpSpine[5].detail,
       assignment: 'Written peer audit, due end of Week 10. The Week 10 contribution scorecard is scored and shown to the whole team.',
     },
     {
