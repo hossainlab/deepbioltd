@@ -37,7 +37,7 @@ const trackTitles = dlrmpTracks
 export const dryLabMentorship: Course = {
   slug: DLRMP.slug,
   program: 'dlrmp',
-  title: DLRMP.name,
+  title: `${DLRMP.name} (${DLRMP.short})`,
   level: 'Advanced',
   audience:
     'Final-year BSc, MSc, MPharm and early PhD students, and research staff, in the life sciences, pharmacy, chemistry or bioinformatics, who want to produce a publishable computational study rather than attend another workshop. You apply to one track, not to the programme in the abstract.',
