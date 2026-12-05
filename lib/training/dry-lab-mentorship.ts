@@ -299,5 +299,6 @@ export const dryLabMentorship: Course = {
     { label: 'Living Journal of Computational Molecular Science best practices', href: 'https://livecomsjournal.org/' },
     { label: 'ISCB Competency Framework 3.0', href: 'https://competency.iscb.org/' },
   ],
-  cohortNote: 'Rolling cohort intake · Apply to a track, not to the programme',
+  applyUrl: 'https://forms.gle/fXR2cJMc4yTzDZBe9',
+  cohortNote: 'Rolling cohort intake · One form, state your track preference',
 }
