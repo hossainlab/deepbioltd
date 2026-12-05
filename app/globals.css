@@ -218,7 +218,7 @@ body {
   color: var(--home-ink);
   transition: background-color 250ms ease, color 250ms ease;
 }
-.home-shell[data-theme="dark"] {
+html[data-home-theme="dark"] .home-shell {
   --home-bg: #07121E;
   --home-ink: #E6EDF4;
   --home-muted: #94A3B8;
@@ -231,5 +231,5 @@ body {
 .home-shell .logo-tile { transition: transform 200ms ease; }
 .home-shell .logo-tile:hover { transform: translateY(-1px); }
 /* Logos keep their real colours; in dark mode they sit on a light tile so they stay legible. */
-.home-shell[data-theme="dark"] .logo-tile { background: #FFFFFF; border-radius: 8px; }
+html[data-home-theme="dark"] .home-shell .logo-tile { background: #FFFFFF; border-radius: 8px; }
 

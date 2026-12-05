@@ -18,6 +18,9 @@ const serif = Newsreader({
   variable: '--font-serif',
   display: 'swap',
   style: ['normal', 'italic'],
+  // Blog-only face: don't preload it on every page. The browser still fetches
+  // it as soon as a blog headline asks for it.
+  preload: false,
 })
 
 // Mono is reserved for numbers, units and axis labels — never interface chrome.
@@ -26,6 +29,9 @@ const mono = IBM_Plex_Mono({
   weight: ['400', '500', '600'],
   variable: '--font-mono',
   display: 'swap',
+  // Used only for figures on detail pages; keep it out of the preload list so
+  // the body face (Inter) is the only font competing with the first paint.
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -79,8 +85,20 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${serif.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${serif.variable} ${mono.variable}`}
+      // The theme script below sets data-home-theme before React hydrates.
+      suppressHydrationWarning
+    >
       <head>
+        {/* Apply a saved dark theme before first paint, so dark-mode readers
+            never see a flash of the light page. Shell.tsx owns the toggle. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('deepbio-home-theme')==='dark')document.documentElement.dataset.homeTheme='dark'}catch(e){}`,
+          }}
+        />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />

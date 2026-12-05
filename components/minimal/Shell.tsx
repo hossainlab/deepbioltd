@@ -8,24 +8,23 @@ const KEY = 'deepbio-home-theme'
 
 /**
  * Wraps a minimal page in a themed surface and owns the light/dark switch.
- * Colors are CSS variables declared under .home-shell in globals.css, so
- * every child reads them without knowing which theme is on.
+ * Colors are CSS variables declared under .home-shell in globals.css, keyed on
+ * html[data-home-theme]. An inline script in app/layout.tsx sets that attribute
+ * from localStorage before first paint, so a saved dark theme never flashes light.
  */
 export function Shell({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light')
 
+  // Sync the toggle icon with whatever the pre-paint script applied.
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(KEY)
-      if (saved === 'light' || saved === 'dark') setTheme(saved)
-    } catch {
-      /* storage unavailable: stay light */
-    }
+    if (document.documentElement.dataset.homeTheme === 'dark') setTheme('dark')
   }, [])
 
   const toggle = () => {
     const next: Theme = theme === 'light' ? 'dark' : 'light'
     setTheme(next)
+    if (next === 'dark') document.documentElement.dataset.homeTheme = 'dark'
+    else delete document.documentElement.dataset.homeTheme
     try {
       window.localStorage.setItem(KEY, next)
     } catch {
@@ -34,7 +33,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="home-shell min-h-screen" data-theme={theme}>
+    <div className="home-shell min-h-screen">
       <button
         type="button"
         onClick={toggle}
