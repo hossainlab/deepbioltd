@@ -28,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/', 1, 'weekly'),
     entry('/research/', 0.9, 'weekly'),
     entry('/training/', 0.9, 'weekly'),
-    entry('/training/dry-lab-research-mentorship/', 0.8, 'monthly'),
     entry('/services/', 0.8, 'monthly'),
     entry('/case-studies/', 0.8, 'monthly'),
     entry('/blog/', 0.8, 'weekly'),

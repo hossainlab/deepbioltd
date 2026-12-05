@@ -14,6 +14,7 @@ import { aiBiologicalDiscovery } from './ai-biological-discovery'
 import { agenticAiCompBio } from './agentic-ai-comp-bio'
 import { agenticCheminformatics } from './agentic-cheminformatics'
 import { ampDiscovery } from './amp-discovery'
+import { dryLabMentorship } from './dry-lab-mentorship'
 import { ampDesignDryLab } from './amp-design-dry-lab'
 import { smallMoleculeDryLab } from './small-molecule-dry-lab'
 import { agenticDrugDiscovery } from './agentic-drug-discovery'
@@ -323,6 +324,7 @@ export const courses: Course[] = [
   agenticCheminformatics,
   agenticDrugDiscovery,
   ampDiscovery,
+  dryLabMentorship,
   ampDesignDryLab,
   smallMoleculeDryLab,
 ]

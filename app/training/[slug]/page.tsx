@@ -252,7 +252,7 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
             <p className="mt-6 text-[13px] uppercase tracking-wide text-[color:var(--home-accent)] xl:mt-0">
               Syllabus · {c.level}
             </p>
-            {c.program === 'dlrmp' && (
+            {c.program === 'dlrmp' && c.slug !== DLRMP.slug && (
               <p className="mt-2 text-[13px] text-[color:var(--home-muted)]">
                 A track of the{' '}
                 <Link href={DLRMP.path} className={link} prefetch={false}>

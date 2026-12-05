@@ -97,6 +97,21 @@ function CourseGlyph({ slug }: { slug: string }) {
           <path d="M46 25l5 5-5 5M55 36h10" />
         </g>
       )
+    case 'dry-lab-research-mentorship':
+      // Three research teams feeding one manuscript.
+      return (
+        <g {...stroke}>
+          {[18, 40, 62].map((x) => (
+            <g key={x}>
+              <circle cx={x} cy="14" r="5" />
+              <path d={`M${x} 19v8`} opacity={0.6} />
+            </g>
+          ))}
+          <rect x="26" y="30" width="28" height="24" rx="2" />
+          <path d="M32 38h16M32 44h16M32 50h10" opacity={0.6} />
+          <path d="M18 27h44" opacity={0.45} />
+        </g>
+      )
     case 'foundation-models-for-biological-discovery':
       // An open book with a spark: the handbook-led seminar.
       return (
