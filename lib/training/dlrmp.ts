@@ -140,6 +140,8 @@ export interface DlrmpTrack {
   focus: string
   /** The team questions, short form. Absent until the cohort's questions are cleared. */
   teams?: string[]
+  /** The track's projects: one research team takes one project. */
+  projects?: { title: string; objective: string }[]
   /** What this track's safety gate is about, once it is defined. */
   gate?: string
 }
@@ -148,22 +150,70 @@ export const dlrmpTracks: DlrmpTrack[] = [
   {
     title: 'Structural Biology & Proteomics',
     focus:
-      'Protein structure prediction and validation, complex and interface modelling, structural comparison, and proteome-wide annotation.',
+      'Protein structure prediction and validation, complex and interface modelling, structural similarity search, and atomistic simulation.',
+    projects: [
+      {
+        title: 'Discovering Hidden Antimicrobial Peptides Using 3D Protein Structures',
+        objective:
+          'Sequence search misses antimicrobial peptides whose sequences have diverged while their 3D shape stayed the same. Scholars will combine protein language models, structure prediction, structural similarity search and gene-cluster context to find candidates in underexplored microbial genomes. Each candidate is then screened for predicted haemolysis and host-cell toxicity, and for similarity to human proteins. Candidates leave the project as computational hypotheses with an evidence case, not as validated antimicrobials.',
+      },
+      {
+        title: 'Designing Cyclic Antimicrobial Peptides to Overcome Drug-Resistant Bacterial Membranes',
+        objective:
+          'Drug-resistant bacteria survive peptide attack partly by modifying their outer membrane so that it carries less negative charge, which weakens peptide binding. Scholars will design cyclic peptides intended to bind and disrupt these modified membranes. The designs are tested by 3D target modelling and atomistic molecular dynamics simulation across wild-type and modified membranes, with a mammalian membrane as a control, alongside predicted protease resistance and toxicity. Simulation reports predicted binding and membrane disruption; it does not measure antimicrobial activity, potency or safety.',
+      },
+    ],
   },
   {
-    title: 'Cheminformatics',
+    title: 'Chemistry & Cheminformatics',
     focus:
-      'Molecular representation, property and activity prediction, docking and virtual screening, on chemical data curated to assay-comparable standards.',
+      'Molecular representation, protein-ligand prediction, docking and virtual screening, and activity and liability models built on curated assay data.',
+    projects: [
+      {
+        title: 'Testing AI Protein\u2013Ligand Co-Folding Against Classical Docking for Antiviral Drug Discovery',
+        objective:
+          'AI co-folding tools predict protein\u2013ligand complexes directly from sequence, but they have not been systematically benchmarked against docking on flexible viral targets, where the binding site moves. Scholars will benchmark co-folding against classical docking on one viral enzyme with a mobile active site, using the same prepared structures and scoring protocol for both. Promising candidates are then optimised in silico under synthetic-accessibility constraints, and the predicted poses are tested by molecular dynamics to see whether they hold or drift. The project reports predicted poses and their simulated stability; it does not measure binding affinity or antiviral activity.',
+      },
+      {
+        title: 'Predicting Drug Safety and Potency Trade-Offs with Machine Learning',
+        objective:
+          'A small chemical change that raises potency often brings a liability with it: hERG inhibition and cardiac risk, inhibition of liver CYP enzymes, or poor solubility. Scholars will curate experimental assay data with its sources and conditions recorded, then train models that predict potency and these liabilities together. Validation uses scaffold-aware splits, so reported performance is not inflated by near-duplicate molecules between train and test. The models yield candidate design rules, each stated as a hypothesis with the data behind it, not as an established safety profile.',
+      },
+    ],
   },
   {
     title: 'Genomics & Functional Regulation',
     focus:
-      'Variant and regulatory analysis across genomes: sequence models, chromatin and expression data, and functional interpretation of non-coding variation.',
+      'Regulatory sequence models, chromatin and expression data, and the functional interpretation of non-coding variation.',
+    projects: [
+      {
+        title: 'Mapping Hidden Non-Coding DNA Variants That Affect Drug Response Across Populations',
+        objective:
+          'Clinical genetic tests read protein-coding mutations and largely skip the non-coding regions that control when drug-metabolising genes are switched on. Those regions are least well characterised in populations that reference panels underrepresent. Scholars will combine regulatory sequence models, chromatin accessibility maps and tissue expression data to prioritise non-coding variants that may influence drug response and toxicity. Each prioritised variant is a computational hypothesis for functional follow-up, not a basis for dosing, prescribing or clinical interpretation.',
+      },
+      {
+        title: 'Identifying Non-Coding Genetic Modifiers of Disease Severity in Inherited Blood Disorders',
+        objective:
+          'Patients who carry the same causal mutation in an inherited blood disorder can differ widely in severity, and part of that difference is explained by regulatory DNA near the affected locus. Scholars will combine regulatory sequence models, enhancer maps and transcription-factor binding analysis to prioritise candidate regions associated with severity. The same pipeline is applied to variants of uncertain significance, the clinically unresolved cases, to rank which are worth functional testing. The project outputs ranked hypotheses; it does not reclassify any clinical variant or predict an individual patient\u2019s course.',
+      },
+    ],
   },
   {
     title: 'Mass Spectrometry & Metabolomics',
     focus:
-      'Raw spectra to identified compounds: peak detection, spectral matching, compound annotation, and quantitative comparison between groups.',
+      'Raw spectra to identified compounds: formula assignment, structure elucidation, spectral matching, and the confidence a match actually carries.',
+    projects: [
+      {
+        title: 'Improving Molecular Identification of Complex Adducts and Conjugated Metabolites in Mass Spectrometry',
+        objective:
+          'Most metabolomics software performs best on simple protonated ions. Biological samples routinely produce salt adducts and conjugated metabolites, which formula-assignment and structure-elucidation tools handle poorly. Scholars will measure where current tools fail on these ions, scoring them against spectra whose answers are already known, then build a neutral-loss-guided workflow that recovers the core structure from the conjugated form. Annotations produced this way remain putative: without an authentic standard and matching retention time, a proposed structure is a ranked hypothesis, not a confirmed identification.',
+      },
+      {
+        title: 'Detecting False-Positive Isomer Matches in Public Mass Spectrometry Libraries',
+        objective:
+          'Isomers share an exact mass and can fragment almost identically, so spectral matching returns confident identifications that are wrong. Scholars will audit isomer-driven mismatches across the major open MS/MS libraries, defining in advance what counts as an error. Fragment substructure analysis and agreement between independent tools are then combined into a confidence checker, reported with its own false-positive and false-negative rates on held-out spectra. A flag marks a match as unsafe to rely on without orthogonal evidence; it does not declare the library entry incorrect.',
+      },
+    ],
   },
 ]
 

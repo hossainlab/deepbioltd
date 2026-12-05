@@ -358,7 +358,7 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                   </p>
                   {/* Native <details>, so the accordion needs no client JS and every track stays in the DOM. */}
                   <div className={`mt-5 divide-y ${rule} border-y ${rule}`}>
-                    {c.tracks.map((t) => (
+                    {c.tracks.map((t, ti) => (
                       <details key={t.title} className="group py-1 [&_summary::-webkit-details-marker]:hidden">
                         <summary className="flex cursor-pointer list-none items-baseline gap-3 py-3.5 hover:text-[color:var(--home-accent)]">
                           <span aria-hidden="true" className="mt-0.5 text-[0.8rem] text-[color:var(--home-muted)] transition-transform duration-200 group-open:rotate-90">
@@ -369,6 +369,21 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                         </summary>
                         <div className="pb-4 pl-7 text-[0.95rem] sm:pl-[2.1rem]">
                           <p>{t.focus}</p>
+                          {t.projects?.length ? (
+                            <ol className="mt-3 space-y-3">
+                              {t.projects.map((pr, i) => (
+                                <li key={pr.title}>
+                                  <p className="font-semibold">
+                                    <span className="font-mono text-[0.85rem] text-[color:var(--home-muted)]">
+                                      Project {(c.tracks ?? []).slice(0, ti).reduce((n, x) => n + (x.projects?.length ?? 0), 0) + i + 1}.
+                                    </span>{' '}
+                                    {pr.title}
+                                  </p>
+                                  <p className="mt-1">{pr.objective}</p>
+                                </li>
+                              ))}
+                            </ol>
+                          ) : null}
                           {t.teams?.length ? (
                             <>
                               <p className="mt-2.5 font-semibold">Team questions</p>

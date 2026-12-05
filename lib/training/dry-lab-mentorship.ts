@@ -83,6 +83,7 @@ export const dryLabMentorship: Course = {
     title: t.title,
     focus: t.focus,
     teams: t.teams,
+    projects: t.projects,
     gate: t.gate,
   })),
   teachingMethod: {

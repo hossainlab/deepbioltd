@@ -138,6 +138,8 @@ export interface CourseTrack {
   focus: string
   /** The team questions that run in this track. */
   teams?: string[]
+  /** The track's projects; one research team takes one project. */
+  projects?: { title: string; objective: string }[]
   /** What the track's safety gate covers. */
   gate?: string
 }
