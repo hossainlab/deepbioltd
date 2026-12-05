@@ -26,6 +26,14 @@ import {
   dryLabAuthorship,
 } from './dlrmp'
 
+const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
+const trackCount = COUNT_WORDS[dlrmpTracks.length] ?? String(dlrmpTracks.length)
+
+/** "A, B and C" — so the overview reads properly however many tracks run. */
+const trackTitles = dlrmpTracks
+  .map((t) => t.title)
+  .reduce((acc, title, i, all) => (i === 0 ? title : `${acc}${i === all.length - 1 ? ' and ' : ', '}${title}`), '')
+
 export const dryLabMentorship: Course = {
   slug: DLRMP.slug,
   program: 'dlrmp',
@@ -40,9 +48,7 @@ export const dryLabMentorship: Course = {
     'The programme behind DeepBio’s twelve-week research mentorships: a team of five, one prior-art-cleared question, a dedicated mentor, and a preprint and journal submission with authorship earned against a published scorecard.',
   overview: [
     'DLRMP is not a lecture course and not a course catalogue. It is one way of working, run in more than one subject area at once. A track admits three research teams of five. Each team takes a single question that has been checked against the published literature and found open, works it for twelve weeks with a dedicated mentor, and finishes with a preprint, an open repository archived with a DOI, and a submission to a peer-reviewed journal.',
-    `Two tracks run under it today. ${dlrmpTracks
-      .map((t) => t.title)
-      .join(' and ')}. They differ in data, methods, physics and safety gate, and in nothing else: team size, the twelve-week arc, the cross-audit ring, the assessment weights and the authorship agreement are identical, and are set out on this page. The syllabus below is that shared arc; the track page shows what fills each week in that field.`,
+    `${trackCount} tracks run under it today: ${trackTitles}. They differ in data, methods, physics and safety gate, and in nothing else: team size, the twelve-week arc, the cross-audit ring, the assessment weights and the authorship agreement are identical, and are set out on this page. The syllabus below is that shared arc; the track page shows what fills each week in that field.`,
     'The first half is deliberately uncomfortable. Every learner runs every step themselves and fixes real failures rather than watching a demonstration: exploded simulations, out-of-memory errors, and a model whose headline performance collapses once the data is split properly. The second half is production. Each learner owns one CRediT workstream, audits a teammate’s, and defends their own part of the work at a public demo day. Everything produced is computational: a prediction is a hypothesis with an evidence case, never a measured activity, and each track states in its own terms what its results never establish.',
   ],
   prerequisites:

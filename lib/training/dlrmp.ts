@@ -129,9 +129,12 @@ export const trackGate: string[] = [
   'A leakage drill built from a real failure in that field, not a toy example.',
 ]
 
-/** One track in the programme. `slug` matches the course in lib/training/courses.ts. */
+/**
+ * One track in the programme. `slug` names the standalone course for tracks
+ * that have one; a track can run without one, so it is optional.
+ */
 export interface DlrmpTrack {
-  slug: string
+  slug?: string
   title: string
   /** What the track's teams work on, in one line. */
   focus: string
@@ -165,6 +168,18 @@ export const dlrmpTracks: DlrmpTrack[] = [
       'BanglaNP: a curated natural-product set from documented Bangladeshi medicinal plants, with honest activity models built on it.',
     ],
     gate: 'ADMET and structural-alert liabilities, assay comparability, and no therapeutic claim from a predicted score.',
+  },
+  {
+    title: 'Target Discovery & Systems Biology',
+    focus:
+      'Deciding what is worth working on before anyone commits a programme: multi-omics evidence integration, network and pathway analysis, and druggability and modality calls that carry their own uncertainty.',
+    teams: [
+      'Rare disease target triage across seven therapeutic modalities, with calibrated uncertainty and the packaging and delivery constraints that rule modalities out.',
+      'Host response networks in dengue and enteric fever: co-expression module discovery and severity-associated hubs in public South Asian cohorts, held to independent-cohort replication.',
+      'How much target evidence survives scrutiny: leave-one-datatype-out and publication-bias analysis of association signals in open target-evidence platforms.',
+    ],
+    gate:
+      'Cohort provenance, batch confounding and ancestry representation reviewed before release. An association is not a target and a target is not a drug, and no diagnostic or prognostic claim is made from a retrospective reanalysis.',
   },
 ]
 
