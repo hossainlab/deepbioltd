@@ -356,13 +356,19 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                     Each track runs the same twelve-week arc on its own science, with its own research questions,
                     its own methods and its own safety gate.
                   </p>
+                  {/* Native <details>, so the accordion needs no client JS and every track stays in the DOM. */}
                   <div className={`mt-5 divide-y ${rule} border-y ${rule}`}>
                     {c.tracks.map((t) => (
-                      <div key={t.title} className="grid gap-1 py-4 sm:grid-cols-[6rem_1fr]">
-                        <p className="font-mono text-[0.85rem] text-[color:var(--home-muted)] sm:pt-1">{t.label}</p>
-                        <div className="text-[0.95rem]">
-                          <p className="text-[1.05rem] font-semibold sm:text-[1.1rem]">{t.title}</p>
-                          <p className="mt-1.5">{t.focus}</p>
+                      <details key={t.title} className="group py-1 [&_summary::-webkit-details-marker]:hidden">
+                        <summary className="flex cursor-pointer list-none items-baseline gap-3 py-3.5 hover:text-[color:var(--home-accent)]">
+                          <span aria-hidden="true" className="mt-0.5 text-[0.8rem] text-[color:var(--home-muted)] transition-transform duration-200 group-open:rotate-90">
+                            ▶
+                          </span>
+                          <span className="font-mono text-[0.85rem] text-[color:var(--home-muted)]">{t.label}</span>
+                          <span className="text-[1.05rem] font-semibold sm:text-[1.1rem]">{t.title}</span>
+                        </summary>
+                        <div className="pb-4 pl-7 text-[0.95rem] sm:pl-[2.1rem]">
+                          <p>{t.focus}</p>
                           {t.teams?.length ? (
                             <>
                               <p className="mt-2.5 font-semibold">Team questions</p>
@@ -379,7 +385,7 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                             </p>
                           )}
                         </div>
-                      </div>
+                      </details>
                     ))}
                   </div>
                 </section>
