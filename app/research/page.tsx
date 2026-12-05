@@ -32,6 +32,18 @@ const stroke = {
  */
 function ProjectGlyph({ slug }: { slug: string }) {
   switch (slug) {
+    case 'aidar-bd':
+      // Linked relational data nodes feeding into a verified evaluation check.
+      return (
+        <g {...stroke}>
+          <rect x="8" y="14" width="18" height="12" rx="2" />
+          <rect x="8" y="34" width="18" height="12" rx="2" />
+          <path d="M12 20h10M12 40h10" opacity={0.55} />
+          <path d="M26 20h10l6 10M26 40h10l6-10" opacity={0.6} />
+          <circle cx="56" cy="30" r="12" />
+          <path d="M51 30l3.5 3.5L62 26" strokeWidth={2} />
+        </g>
+      )
     case 'raredx-modality': {
       // A target with seven modality spokes.
       const spokes = Array.from({ length: 7 }, (_, i) => {
@@ -150,17 +162,72 @@ function Entry({ p, priority }: { p: (typeof projects)[number]; priority?: boole
 }
 
 export default function ResearchIndex() {
+  const featured = projects.find((p) => p.featured)
+  const rest = projects.filter((p) => p.slug !== featured?.slug)
+
   return (
     <Shell>
       <div className="text-[color:var(--home-ink)]">
         <Masthead />
 
-        <main className="mx-auto w-full max-w-[36rem] px-4 pt-8 sm:px-0">
-          <ul>
-            {projects.map((p, i) => (
-              <Entry key={p.slug} p={p} priority={i === 0} />
-            ))}
-          </ul>
+        <main className="mx-auto w-full max-w-[36rem] px-4 pt-10 sm:px-0">
+          {featured && (
+            <article className="group">
+              <p className="inline-flex items-center gap-2 rounded-[3px] bg-[color:var(--home-highlight)] px-3 py-1.5 text-[12px] font-medium">
+                <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--home-ink)]" aria-hidden="true" />
+                Featured
+              </p>
+
+              <div className="mt-6 grid gap-6 sm:grid-cols-[13rem_1fr] sm:gap-8">
+                <div className="max-w-[13rem]">
+                  <Thumb
+                    href={`/research/${featured.slug}/`}
+                    src={featured.thumb}
+                    alt={`Figure from the ${featured.title} program`}
+                    fit={featured.thumbFit}
+                    priority
+                    glyph={<ProjectGlyph slug={featured.slug} />}
+                  />
+                </div>
+
+                <div className="self-start">
+                  <p className="text-[12px] font-medium text-[color:var(--home-muted)]">
+                    <strong className="text-[color:var(--home-ink)]">{featured.area}</strong>
+                    {' · '}
+                    {featured.stage ?? 'Active program'}
+                  </p>
+                  <h1 className="mt-1.5 text-[1.25rem] font-bold leading-[1.25] tracking-[-0.015em] sm:text-[1.4rem]">
+                    <Link
+                      href={`/research/${featured.slug}/`}
+                      className="text-[color:var(--home-ink)] transition-colors group-hover:text-[color:var(--home-accent)]"
+                      prefetch={false}
+                    >
+                      {featured.title}
+                    </Link>
+                  </h1>
+                  <p className="mt-2.5 text-[13.5px] leading-[1.55] text-[color:var(--home-muted)]">
+                    {featured.subtitle}
+                  </p>
+                  <p className="mt-2 text-[12.5px] text-[color:var(--home-muted)]">
+                    {featured.models.join(' · ')}
+                  </p>
+                  <p className="mt-3 text-[13.5px]">
+                    <Link href={`/research/${featured.slug}/`} className={link} prefetch={false}>
+                      read more →
+                    </Link>
+                  </p>
+                </div>
+              </div>
+            </article>
+          )}
+
+          <div className={featured ? 'mt-10 border-t border-[color:var(--home-rule-soft)] pt-4' : ''}>
+            <ul>
+              {rest.map((p, i) => (
+                <Entry key={p.slug} p={p} priority={!featured && i === 0} />
+              ))}
+            </ul>
+          </div>
         </main>
 
         <Colophon />

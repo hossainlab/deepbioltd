@@ -36,6 +36,8 @@ export interface ResearchProject {
   /** 'contain' keeps a whole chart visible; 'cover' crops a dense one. */
   thumbFit?: 'cover' | 'contain'
   figures?: ProjectFigure[]
+  /** At most one program should set this; shown in the top Featured slot on /research/. */
+  featured?: boolean
 }
 
 export const projects: ResearchProject[] = [
@@ -100,6 +102,31 @@ export const projects: ResearchProject[] = [
         caption:
           'Screening cascade and program timeline. (a) Compounds surviving each gate on a logarithmic scale, with the engine annotated per stage; the expensive methods run only where earlier gates have removed the bulk of the library. (b) Work-package schedule with go/no-go milestones.',
       },
+    ],
+  },
+  {
+    slug: 'aidar-bd',
+    featured: true,
+    area: 'Scientific AI & Data Infrastructure',
+    stage: 'Active program · Framework & audit',
+    title: 'AIDaR-BD: AI data readiness for scientific discovery in Bangladesh',
+    subtitle:
+      'Measuring which properties of Bangladeshi biological and clinical data ecosystems predict the reliability and failure modes of foundation models and scientific AI agents.',
+    problem:
+      'Scientific AI is shifting from curated benchmark tasks to models and agents that query experimental evidence, run analyses and guide follow-up experiments directly. In Bangladesh, substantial genomic, microbiological, natural-product and clinical data already exists across hospitals, national surveillance and universities, yet downstream AI systems fail on it for structural reasons: assay results trapped in PDFs, sequences deposited without linked MIC or clinical metadata, inconsistent units, missing negative controls and near-complete absence of South Asian strains and cohorts from reference benchmarks.',
+    approach:
+      'AIDaR-BD treats AI Data Readiness as a measurable, testable relationship between data ecosystems and model behavior rather than a checklist of generic guidelines. First, we define an auditable six-dimension readiness rubric covering machine readability, sample-to-assay linkage, ontology resolution, protocol and unit provenance, negative-data retention and leakage-safe splits, and apply it across anchor Bangladeshi datasets in clinical AMR, medicinal natural products and public omics repositories. Second, we run controlled degradation benchmarks comparing frontier foundation models and scientific agents on raw as-published Bangladeshi records versus AIDaR-curated schemas to quantify which data interventions produce the largest gains in analytical reliability.',
+    models: [
+      'AIDaR-BD Readiness Rubric',
+      'Scientific coding & retrieval agents',
+      'Boltz-2 & Chemprop benchmarks',
+      'Evo 2 & ESM-2 evaluations',
+    ],
+    focus: [
+      'Baseline readiness audit across 50–100 public Bangladeshi biomedical, AMR and omics datasets',
+      'Curated, schema-validated open releases for Bangladeshi clinical AMR (BD-AMR-Ready) and natural products (BanglaNP-Ready)',
+      'Controlled raw-versus-curated reliability benchmarks for foundation models and tool-using scientific agents',
+      'Open rubric, validation scripts and a national working group with local research institutes and hospital labs',
     ],
   },
   {
