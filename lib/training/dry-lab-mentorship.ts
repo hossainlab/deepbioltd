@@ -26,14 +26,6 @@ import {
   dryLabAuthorship,
 } from './dlrmp'
 
-const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
-const trackCount = COUNT_WORDS[dlrmpTracks.length] ?? String(dlrmpTracks.length)
-
-/** "A, B and C" — so the overview reads properly however many tracks run. */
-const trackTitles = dlrmpTracks
-  .map((t) => t.title)
-  .reduce((acc, title, i, all) => (i === 0 ? title : `${acc}${i === all.length - 1 ? ' and ' : ', '}${title}`), '')
-
 export const dryLabMentorship: Course = {
   slug: DLRMP.slug,
   program: 'dlrmp',
@@ -46,10 +38,13 @@ export const dryLabMentorship: Course = {
   weeks: 12,
   summary:
     'The programme behind DeepBio’s twelve-week research mentorships: a team of five, one prior-art-cleared question, a dedicated mentor, and a preprint and journal submission with authorship earned against a published scorecard.',
+  // Kept short on purpose: what it is, then the vision and the mission. The
+  // mechanics live in Tracks, Teaching Method and the syllabus below.
   overview: [
-    'DLRMP is not a lecture course and not a course catalogue. It is one way of working, run in more than one subject area at once. A track admits three research teams of five. Each team takes a single question that has been checked against the published literature and found open, works it for twelve weeks with a dedicated mentor, and finishes with a preprint, an open repository archived with a DOI, and a submission to a peer-reviewed journal.',
-    `${trackCount} tracks run under it today: ${trackTitles}. They differ in data, methods, physics and safety gate, and in nothing else: team size, the twelve-week arc, the cross-audit ring, the assessment weights and the authorship agreement are identical, and are set out on this page. The syllabus below is that shared arc; the track page shows what fills each week in that field.`,
-    'The first half is deliberately uncomfortable. Every learner runs every step themselves and fixes real failures rather than watching a demonstration: exploded simulations, out-of-memory errors, and a model whose headline performance collapses once the data is split properly. The second half is production. Each learner owns one CRediT workstream, audits a teammate’s, and defends their own part of the work at a public demo day. Everything produced is computational: a prediction is a hypothesis with an evidence case, never a measured activity, and each track states in its own terms what its results never establish.',
+    'DLRMP is a twelve-week research mentorship run as a dry lab, not a classroom. A team of five, one question checked against the literature and found open, a dedicated mentor, and a manuscript at the end.',
+    'Vision: life scientists in Bangladesh who can carry a research question from raw data to published work themselves \u2014 without a reagent budget, an import licence, or a collaborator abroad to do the analysis for them.',
+    'Mission: train them by doing the work. Every learner runs every step, fixes real failures, owns one contribution area, audits a teammate\u2019s, and earns authorship against a scorecard published in advance. What leaves the programme is open: the data, the code, the preprint and the submitted paper.',
+    'Everything produced here is computational. A prediction is a hypothesis with an evidence case, never a measured result, and each track states plainly what its results do not establish.',
   ],
   prerequisites:
     'Working Python, comfort with the command line and Git, and a background in the life sciences, pharmacy or chemistry appropriate to your track. A short self-paced bootpack on Python, Colab, Git and the agent workspace is sent ten days before Week 1, with a fifteen-minute diagnostic used to balance each team between stronger coders and stronger experimentalists. A laptop and a stable connection are required; GPU compute is provided.',
