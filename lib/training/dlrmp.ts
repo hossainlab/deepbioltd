@@ -14,7 +14,7 @@
  * Course files import `dryLabAssessment` and `dryLabAuthorship` from here, so
  * the assessment weights and the authorship scorecard cannot drift apart
  * between tracks. A course joins the programme by setting `program: 'dlrmp'`
- * in lib/training/courses.ts, which is what links it to /training/dry-lab-research-mentorship/.
+ * in lib/training/courses.ts, which is what links it to /training/dlrmp/.
  */
 
 import type { CourseAssessment, AuthorshipPolicy } from './courses'
@@ -22,8 +22,8 @@ import type { CourseAssessment, AuthorshipPolicy } from './courses'
 export const DLRMP = {
   name: 'Dry-Lab Research Mentorship Program',
   short: 'DLRMP',
-  slug: 'dry-lab-research-mentorship',
-  path: '/training/dry-lab-research-mentorship/',
+  slug: 'dlrmp',
+  path: '/training/dlrmp/',
   tagline:
     'Twelve weeks inside a working dry lab: a research team of five, one prior-art-cleared question, and a manuscript with your name on it earned by the work you can show.',
 } as const

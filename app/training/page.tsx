@@ -97,7 +97,7 @@ function CourseGlyph({ slug }: { slug: string }) {
           <path d="M46 25l5 5-5 5M55 36h10" />
         </g>
       )
-    case 'dry-lab-research-mentorship':
+    case 'dlrmp':
       // Three research teams feeding one manuscript.
       return (
         <g {...stroke}>

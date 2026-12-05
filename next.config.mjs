@@ -58,6 +58,8 @@ const nextConfig = {
       { source: '/career-guide', destination: 'https://deepbioacademy.com/', permanent: true },
       { source: '/career-guide/:path*', destination: 'https://deepbioacademy.com/', permanent: true },
       { source: '/thesis-support', destination: 'https://deepbioacademy.com/', permanent: true },
+      // The programme shipped briefly on its long slug before moving to /training/dlrmp/.
+      { source: '/training/dry-lab-research-mentorship', destination: '/training/dlrmp/', permanent: true },
     ]
   },
   async rewrites() {
