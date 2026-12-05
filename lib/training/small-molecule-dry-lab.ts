@@ -45,8 +45,6 @@ export const smallMoleculeDryLab: Course = {
   ],
   prerequisites:
     'Working Python, comfort with the command line and Git, and a background in pharmacy, chemistry, biochemistry or a related life science. Organic chemistry to undergraduate level is assumed; molecular modelling experience is not. A short self-paced bootpack on Python, Colab, Git and the agent workspace is sent ten days before Week 1, with a fifteen-minute diagnostic used to balance each team between stronger coders and stronger chemists. GPU and CPU compute are provided.',
-  // 4:3 frame of course_img/Small-molecule drug structure.jpeg (scripts/gen-thumbs.mjs)
-  thumb: '/course_img/small-molecule-drug-discovery-card.webp',
   tools: [
     'Python',
     'RDKit',

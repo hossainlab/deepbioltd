@@ -97,6 +97,47 @@ function CourseGlyph({ slug }: { slug: string }) {
           <path d="M46 25l5 5-5 5M55 36h10" />
         </g>
       )
+    case 'antimicrobial-peptide-design-with-ai':
+      // A helical wheel designed, then inserted into a bilayer.
+      return (
+        <g {...stroke}>
+          <circle cx="22" cy="30" r="13" />
+          <circle cx="22" cy="30" r="2" fill="currentColor" stroke="none" />
+          {[
+            [35, 30],
+            [28.5, 18.7],
+            [15.5, 18.7],
+            [9, 30],
+            [15.5, 41.3],
+            [28.5, 41.3],
+          ].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="2.5" />
+          ))}
+          <path d="M22 30l13 0M22 30l-6.5-11.3M22 30l6.5 11.3" opacity={0.45} />
+          <path d="M40 30h12M48 26l4 4-4 4" opacity={0.8} />
+          <path d="M60 8v44M72 8v44" opacity={0.55} />
+          {[14, 26, 38, 50].map((y) => (
+            <g key={y}>
+              <circle cx="60" cy={y} r="1.8" opacity={0.5} />
+              <circle cx="72" cy={y} r="1.8" opacity={0.5} />
+            </g>
+          ))}
+        </g>
+      )
+    case 'small-molecule-drug-discovery-with-ai':
+      // A small molecule seated in a binding pocket, scored.
+      return (
+        <g {...stroke}>
+          <path d="M22 8c-10 6-15 14-15 22s5 16 15 22" />
+          <path d="M26 15c-6 4-9 9-9 15s3 11 9 15" opacity={0.5} />
+          <path d="M40 19l9 5v11l-9 5-9-5V24z" />
+          <path d="M49 24l7-4M40 40v6" opacity={0.7} />
+          <circle cx="57" cy="19" r="2.5" />
+          <path d="M20 23h9M20 38h9" strokeDasharray="2 3" opacity={0.6} />
+          <path d="M62 50h14" opacity={0.5} />
+          <path d="M64 50v-8M69 50v-14M74 50v-20" opacity={0.7} />
+        </g>
+      )
     case 'dlrmp':
       // Three research teams feeding one manuscript.
       return (
@@ -122,9 +163,11 @@ function CourseGlyph({ slug }: { slug: string }) {
         </g>
       )
     default:
+      // Fallback: a sequence read into a result.
       return (
         <g {...stroke}>
           <path d="M8 34c5-12 11-12 16 0s11 12 16 0 11-12 16 0 11 12 16 0" />
+          <path d="M8 46h64" opacity={0.4} />
         </g>
       )
   }

@@ -43,8 +43,6 @@ export const ampDesignDryLab: Course = {
   ],
   prerequisites:
     'Working Python, comfort with the command line and Git, and a background in molecular biology, microbiology, pharmacy or chemistry. A short self-paced bootpack on Python, Colab, Git and the agent workspace is sent ten days before Week 1, with a fifteen-minute diagnostic used to balance each team between stronger coders and stronger experimentalists. Access to a laptop and a stable connection is required; GPU compute is provided.',
-  // 4:3 crop of course_img/antimicrobial peptides.jpg (scripts/gen-thumbs.mjs)
-  thumb: '/course_img/antimicrobial-peptide-design-card.webp',
   tools: [
     'Python',
     'Google Colab',

@@ -31,8 +31,6 @@ export const preUniversityCompBio: Course = {
   ],
   prerequisites:
     'Enrolment in, or completion of, the HSC science group, with biology. No programming experience is needed. You need a Google account and access to a laptop or desktop computer with an internet connection for the sessions; shared computers can be arranged for students who do not have one.',
-  // Circular badge on white, matching the card frame (scripts/gen-thumbs.mjs)
-  thumb: '/course_img/combio-pre-university-card.webp',
   tools: ['Python', 'Google Colab', 'Biopython', 'NCBI BLAST', 'Nextstrain', 'AlphaFold DB', 'Mol* viewer'],
   teachingMethod: {
     lead: 'Every week follows the same four steps.',
