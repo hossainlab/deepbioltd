@@ -20,11 +20,13 @@
  */
 
 import type { Course, Reading } from './courses'
+import { dryLabAssessment, dryLabAssessmentNote, dryLabAuthorship } from './dlrmp'
 
 const r = (title: string, href: string): Reading => ({ title, href })
 
 export const ampDesignDryLab: Course = {
   slug: 'antimicrobial-peptide-design-with-ai',
+  program: 'dlrmp',
   title: 'Antimicrobial Peptide Design with AI',
   level: 'Advanced',
   audience:
@@ -374,71 +376,17 @@ export const ampDesignDryLab: Course = {
     { code: 'K3', how: 'Writing a manuscript, answering hostile review in writing, and presenting the work at a public demo day.' },
     { code: 'L3', how: 'Working as a research team of five with a cross-audit ring in which every learner verifies an adjacent workstream.' },
   ],
-  assessment: [
-    { item: 'Weekly labs and troubleshooting logs', weight: 20, description: 'Each week’s lab run on your own machine, with the drill fixed and the diagnosis written down.', due: 'Weekly, Weeks 1–6' },
-    { item: 'Gate 1: reproducible mini-pipeline', weight: 15, description: 'An end-to-end pipeline as a reviewed pull request that runs from a clean checkout.', due: 'Week 6' },
-    { item: 'Gate 2: production results and controls', weight: 20, description: 'Your workstream’s full-scale results with passing negative and decoy controls and a convergence report.', due: 'Week 8' },
-    { item: 'Peer audit of an adjacent workstream', weight: 15, description: 'A written audit of a teammate’s splits, controls, figures or rerun, with the issues you found and what was done about them.', due: 'Weeks 9–10' },
-    { item: 'Manuscript contribution', weight: 20, description: 'Your drafted sections, tables and figures, and your written response to the internal review.', due: 'Weeks 11–12' },
-    { item: 'Demo day presentation', weight: 10, description: 'The team presentation, with your own part of the work explained and defended.', due: 'Week 12' },
-  ],
-  assessmentNote:
-    'Assessment and authorship are decided by the same evidence: commits, audits, drafts and reruns. The contribution scorecard that sets author order is reviewed openly in Week 10 and is set out in full under Authorship and Research Integrity below.',
-  authorship: {
-    lead:
-      'Learners on this course co-author a manuscript submitted for peer review, so authorship is governed from Day 1 rather than settled at the end. Every team signs a one-page authorship and integrity agreement in Week 1, and the terms below are those of that agreement. They apply to the principal investigator, the mentors and the learners alike.',
-    groups: [
-      {
-        heading: 'Every author meets all four ICMJE criteria',
-        lead: 'There is no gift authorship, no honorary authorship and no authorship by seniority. A name appears on the paper only when all four of these hold:',
-        items: [
-          'A substantial contribution to the conception or design of the work, or to the acquisition, analysis or interpretation of the data.',
-          'Drafting the manuscript or revising it critically for important intellectual content.',
-          'Final approval of the version that is submitted.',
-          'Agreement to be accountable for the accuracy and integrity of the work, including questions raised after publication.',
-        ],
-      },
-      {
-        heading: 'Who takes which position',
-        items: [
-          'Learners take the leading author positions, first through fifth, ordered by the Week 10 scorecard. The work of the paper is theirs.',
-          'The research team mentor is normally the second-to-last author, and is a co-corresponding author when they lead the technical revisions.',
-          'The principal investigator is last author and corresponding author, responsible for submission, peer review, and long-term stewardship of the data and code.',
-          'Learners are listed with dual affiliation: their own university or department, and DeepBio as a computational research trainee.',
-        ],
-      },
-      {
-        heading: 'How author order is decided: the 100-point scorecard',
-        lead: 'Scored in Week 10 by the mentor and the principal investigator together, shown to the whole team, and open to challenge before it is fixed:',
-        items: [
-          '35 points for verifiable commits, code quality, compute executed and troubleshooting logs across Weeks 1–9.',
-          '25 points for the rigour of your audit of an adjacent teammate’s workstream, and for reproducing it.',
-          '25 points for original manuscript drafting, statistical tables and publication-grade figures in Weeks 10–11.',
-          '15 points for meeting sprint deadlines and for how you worked with the rest of the team.',
-          'The top one or two scorers, within five points of each other and at or above 85, share first authorship marked as equal contribution. Everyone at or above 70 is ordered by score.',
-        ],
-      },
-      {
-        heading: 'If you do not qualify',
-        items: [
-          'Anyone who withdraws, misses more than a fifth of the milestones, or scores below 70 without verifiable code or writing is named in the acknowledgements instead, with their written permission, and their tasks are absorbed by the rest of the team.',
-          'Acknowledgement is not a demotion dressed up: it is the honest description of a contribution that did not meet the ICMJE bar, and it is what protects the authors who did meet it.',
-          'Co-authors stay responsible after submission: you answer the reviewers on your own sections, or give written approval for someone else to revise them.',
-        ],
-      },
-      {
-        heading: 'Disclosure, conflicts and what stays open',
-        items: [
-          'Every manuscript discloses that the work was carried out in DeepBio’s computational training programme, and names the principal investigator as founder and the mentors as staff.',
-          'Course manuscripts, curated datasets and code are released openly under a permissive licence and archived with a DOI. That openness is the point: it is what the work is worth to you afterwards.',
-          'Anything that later becomes commercial, such as proprietary peptide modifications or a downstream discovery pipeline, is ring-fenced under a separate written agreement and is not part of the course.',
-        ],
-      },
-    ],
-    closing: [
-      'Fees pay for training, mentorship and compute. They do not buy authorship. No one is listed as an author for work they did not do, and no one who did the work is left off.',
-    ],
-  },
+  assessment: dryLabAssessment({
+    gate2Controls: 'negative and decoy',
+    auditScope: 'splits, controls, figures or rerun',
+  }),
+  assessmentNote: dryLabAssessmentNote,
+  authorship: dryLabAuthorship({
+    openRelease:
+      'Course manuscripts, curated datasets and code are released openly under a permissive licence and archived with a DOI. That openness is the point: it is what the work is worth to you afterwards.',
+    commercialCarveOut:
+      'Anything that later becomes commercial, such as proprietary peptide modifications or a downstream discovery pipeline, is ring-fenced under a separate written agreement and is not part of the course.',
+  }),
   aiPolicyExtra: [
     'This course is run with AI assistance throughout, for mining, coding, debugging and drafting, and that is part of what you are learning. The standard is unchanged: you must be able to explain, rerun and defend everything submitted under your name, and anything an assistant wrote that reaches the manuscript is your responsibility to verify. Use is disclosed in the submission and in the manuscript.',
     'Every candidate produced here is a computational hypothesis. Nothing in this course demonstrates antimicrobial activity, safety or efficacy, and no result may be described as a validated antimicrobial. Before any public release, every team completes a responsible-disclosure and dual-use review with the mentor and the principal investigator.',

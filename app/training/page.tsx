@@ -7,6 +7,7 @@ import { Colophon } from '@/components/minimal/Colophon'
 import { PubEntry, Thumb, pubLink, glyphStroke as stroke } from '@/components/minimal/PubEntry'
 import { liveCourses, duration, applyHref, isExternalHref, type Course } from '@/lib/training/courses'
 import { CourseListLd } from '@/components/seo/JsonLd'
+import { DLRMP } from '@/lib/training/dlrmp'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Training Courses in Bioinformatics and AI | DeepBio',
@@ -172,6 +173,14 @@ export default function TrainingIndex() {
         <Masthead />
 
         <main className="mx-auto w-full max-w-[36rem] px-4 pt-8 sm:px-0">
+          {/* The umbrella over the twelve-week dry-lab tracks; the tracks themselves stay in the list below. */}
+          <p className="mb-8 border-b border-[color:var(--home-rule-soft)] pb-6 text-[0.95rem] leading-[1.6] text-[color:var(--home-muted)]">
+            The twelve-week research mentorships run under one programme:{' '}
+            <Link href={DLRMP.path} className="text-[color:var(--home-accent)] hover:opacity-70" prefetch={false}>
+              {DLRMP.name}
+            </Link>
+            . A research team of five, one prior-art-cleared question, a preprint and a journal submission.
+          </p>
           <ul>
             {liveCourses.map((c, i) => (
               <Entry key={c.slug} c={c} priority={i === 0} />

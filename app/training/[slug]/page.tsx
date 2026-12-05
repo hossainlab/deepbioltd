@@ -26,6 +26,7 @@ import {
 } from '@/lib/training/courses'
 import { teamMembers } from '@/lib/team/data'
 import { iscbCompetencies, ISCB_FRAMEWORK_URL } from '@/lib/training/iscb'
+import { DLRMP } from '@/lib/training/dlrmp'
 
 type Params = { slug: string }
 
@@ -251,6 +252,14 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
             <p className="mt-6 text-[13px] uppercase tracking-wide text-[color:var(--home-accent)] xl:mt-0">
               Syllabus · {c.level}
             </p>
+            {c.program === 'dlrmp' && (
+              <p className="mt-2 text-[13px] text-[color:var(--home-muted)]">
+                A track of the{' '}
+                <Link href={DLRMP.path} className={link} prefetch={false}>
+                  {DLRMP.name}
+                </Link>
+              </p>
+            )}
             <h1 className="mt-3 text-[2rem] font-bold leading-[1.12] tracking-[-0.025em] sm:text-[2.625rem]">{c.title}</h1>
             <p className="mt-5 text-[1.15rem] italic leading-[1.5] opacity-90 sm:text-[1.3rem]">{c.summary}</p>
             <p className="mt-6 text-[15px] font-semibold">DeepBio Academy</p>

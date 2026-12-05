@@ -121,6 +121,12 @@ export interface TeachingMethod {
 export interface Course {
   slug: string
   title: string
+  /**
+   * The umbrella programme this course is a track of. 'dlrmp' is the Dry-Lab
+   * Research Mentorship Program (lib/training/dlrmp.ts); its tracks share the
+   * twelve-week spine, the assessment structure and the authorship agreement.
+   */
+  program?: 'dlrmp'
   level: 'Beginner' | 'Intermediate' | 'Advanced'
   /** Who the course is for, when the level alone does not say. */
   audience?: string
