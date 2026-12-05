@@ -59,6 +59,15 @@ export const dryLabMentorship: Course = {
     'scikit-learn',
     'Zenodo',
   ],
+  // Described in place, numbered in programme order. Deliberately not linked
+  // to the standalone course entries for these subjects.
+  tracks: dlrmpTracks.map((t, i) => ({
+    label: `Track ${i + 1}`,
+    title: t.title,
+    focus: t.focus,
+    teams: t.teams,
+    gate: t.gate,
+  })),
   teachingMethod: {
     lead: 'Every track runs the same dry-lab cycle, repeated weekly and scaled up after Week 6.',
     steps: [

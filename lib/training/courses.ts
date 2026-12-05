@@ -119,6 +119,23 @@ export interface TeachingMethod {
   steps: { label: string; text: string; icon: TeachingStepIcon }[]
 }
 
+/**
+ * One track of an umbrella programme, shown in the Tracks section of the
+ * programme's own syllabus page. A track is described here in its own words
+ * and is deliberately not linked to any course entry.
+ */
+export interface CourseTrack {
+  /** e.g. "Track 1". */
+  label: string
+  title: string
+  /** What the track's teams work on, in one or two sentences. */
+  focus: string
+  /** The team questions that run in this track. */
+  teams?: string[]
+  /** What the track's safety gate covers. */
+  gate?: string
+}
+
 export interface Course {
   slug: string
   title: string
@@ -148,6 +165,8 @@ export interface Course {
   thumb?: string
   /** 'cover' crops to the 4:3 card, 'contain' letterboxes the whole image. */
   thumbFit?: 'cover' | 'contain'
+  /** Tracks of this programme; the Tracks section shows only when set. */
+  tracks?: CourseTrack[]
   /** Teaching method steps; the section shows only when set. */
   teachingMethod?: TeachingMethod
   /** Course team; falls back to placeholderTeam when not set. */

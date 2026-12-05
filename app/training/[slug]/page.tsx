@@ -51,6 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 /** The syllabus sections every course has, in order. */
 const sections = [
   { id: 'overview', label: 'Overview' },
+  { id: 'tracks', label: 'Tracks', optional: true },
   { id: 'method', label: 'Teaching Method', optional: true },
   { id: 'team', label: 'Course Team' },
   { id: 'objectives', label: 'Learning Objectives' },
@@ -230,6 +231,7 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                 {sections
                   .filter((s) =>
                     !s.optional ||
+                    (s.id === 'tracks' && c.tracks?.length) ||
                     (s.id === 'method' && c.teachingMethod) ||
                     (s.id === 'authorship' && c.authorship),
                   )
@@ -340,6 +342,42 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                   ) : null}
                 </dl>
               </section>
+
+              {c.tracks?.length ? (
+                <section id="tracks" className="scroll-mt-8">
+                  <h2 className={h2}>Tracks</h2>
+                  <p>
+                    Each track runs the same twelve-week arc on its own science, with its own research questions,
+                    its own methods and its own safety gate.
+                  </p>
+                  <div className={`mt-5 divide-y ${rule} border-y ${rule}`}>
+                    {c.tracks.map((t) => (
+                      <div key={t.title} className="grid gap-1 py-4 sm:grid-cols-[6rem_1fr]">
+                        <p className="font-mono text-[0.85rem] text-[color:var(--home-muted)] sm:pt-1">{t.label}</p>
+                        <div className="text-[0.95rem]">
+                          <p className="text-[1.05rem] font-semibold sm:text-[1.1rem]">{t.title}</p>
+                          <p className="mt-1.5">{t.focus}</p>
+                          {t.teams?.length ? (
+                            <>
+                              <p className="mt-2.5 font-semibold">Team questions</p>
+                              <ul className="mt-1 list-disc space-y-1 pl-5">
+                                {t.teams.map((q) => (
+                                  <li key={q}>{q}</li>
+                                ))}
+                              </ul>
+                            </>
+                          ) : null}
+                          {t.gate && (
+                            <p className="mt-2.5 text-[color:var(--home-muted)]">
+                              <span className="font-semibold text-[color:var(--home-ink)]">Safety gate:</span> {t.gate}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
 
               {c.teachingMethod && (
                 <section id="method" className="scroll-mt-8">
