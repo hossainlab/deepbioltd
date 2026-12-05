@@ -154,12 +154,20 @@ function CourseGlyph({ slug }: { slug: string }) {
         </g>
       )
     case 'foundation-models-for-biological-discovery':
-      // An open book with a spark: the handbook-led seminar.
+      // Sequence in, stacked model layers, predicted structure out.
       return (
         <g {...stroke}>
-          <path d="M40 18c-8-5-18-5-26-2v30c8-3 18-3 26 2 8-5 18-5 26-2V16c-8-3-18-3-26 2z" />
-          <path d="M40 18v30" opacity={0.6} />
-          <path d="M54 6v8M50 10h8" strokeWidth={2} />
+          {[16, 24, 32, 40].map((y) => (
+            <path key={y} d={`M4 ${y}h10`} opacity={0.7} />
+          ))}
+          <path d="M17 28h5" opacity={0.6} />
+          <rect x="34" y="14" width="22" height="36" rx="3" opacity={0.3} />
+          <rect x="32" y="12" width="22" height="36" rx="3" opacity={0.55} />
+          <rect x="30" y="10" width="22" height="36" rx="3" />
+          <path d="M35 20h12M35 28h12M35 36h12" opacity={0.5} />
+          <path d="M58 28h5" opacity={0.6} />
+          <path d="M66 12c7 3 7 8 0 11s-7 8 0 11 7 8 0 11" />
+          <path d="M70 12c-7 3-7 8 0 11s7 8 0 11-7 8 0 11" opacity={0.6} />
         </g>
       )
     default:
