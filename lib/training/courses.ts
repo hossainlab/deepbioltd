@@ -331,6 +331,10 @@ const unlaunched = new Set([
   'cheminformatics-with-ai-agents',
   'drug-discovery-with-ai-agents',
   'antimicrobial-peptide-discovery-with-ai-agents',
+  // Hidden for now: both run as tracks of the Dry-Lab Research Mentorship
+  // Program, which describes them in its Tracks section.
+  'antimicrobial-peptide-design-with-ai',
+  'small-molecule-drug-discovery-with-ai',
 ])
 
 export const courses: Course[] = [
