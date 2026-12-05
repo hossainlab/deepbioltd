@@ -64,6 +64,8 @@ export const dryLabMentorship: Course = {
   ],
   prerequisites:
     'Working Python, comfort with the command line and Git, and a background in the life sciences, pharmacy or chemistry appropriate to your track. A short self-paced bootpack on Python, Colab, Git and the agent workspace is sent ten days before Week 1, with a fifteen-minute diagnostic used to balance each team between stronger coders and stronger experimentalists. A laptop and a stable connection are required; GPU compute is provided.',
+  // 4:3 crop of course_img/dlrmp-card.png (scripts/gen-thumbs.mjs)
+  thumb: '/course_img/dlrmp-card.webp',
   tools: [
     'Python',
     'Google Colab',

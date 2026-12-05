@@ -78,8 +78,8 @@ for (const ref of portraits) {
   made++
 }
 
-/** Course cards render at 152-176px wide; 400px covers 2x displays. */
-for (const f of (await readdir('public/course_img')).filter((f) => /-card\.jpe?g$/.test(f))) {
+/** Course cards render at 152-176px wide; 400px covers 2x displays. Sources may be JPEG or PNG. */
+for (const f of (await readdir('public/course_img')).filter((f) => /-card\.(jpe?g|png)$/.test(f))) {
   const src = path.join('public/course_img', f)
   saved += await convert(src, src.replace(/\.[^.]+$/, '.webp'), { width: 400, height: 300, fit: 'cover' })
   made++
