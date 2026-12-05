@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 const sections = [
   { id: 'overview', label: 'Overview' },
   { id: 'tracks', label: 'Tracks', optional: true },
-  { id: 'method', label: 'Teaching Method', optional: true },
+  { id: 'method', label: 'Teaching Method', optional: true }, // label overridden by c.teachingMethod.heading
   { id: 'team', label: 'Course Team' },
   { id: 'objectives', label: 'Learning Objectives' },
   { id: 'syllabus', label: 'Syllabus' },
@@ -238,7 +238,7 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                   .map((s) => (
                   <li key={s.id}>
                     <a href={`#${s.id}`} className="block border-l-2 border-transparent pl-3 hover:border-[color:var(--home-accent)] hover:text-[color:var(--home-accent)]">
-                      {s.label}
+                        {s.id === 'method' ? c.teachingMethod?.heading ?? s.label : s.label}
                     </a>
                   </li>
                 ))}
@@ -408,7 +408,7 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
 
               {c.teachingMethod && (
                 <section id="method" className="scroll-mt-8">
-                  <h2 className={h2}>Teaching Method</h2>
+                  <h2 className={h2}>{c.teachingMethod.heading ?? 'Teaching Method'}</h2>
                   {c.teachingMethod.lead && <p>{c.teachingMethod.lead}</p>}
                   <ol className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
                     {c.teachingMethod.steps.map((step, i, all) => (

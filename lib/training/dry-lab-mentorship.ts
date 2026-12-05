@@ -87,6 +87,7 @@ export const dryLabMentorship: Course = {
     gate: t.gate,
   })),
   teachingMethod: {
+    heading: 'Mentoring Method',
     lead: 'Every track runs the same dry-lab cycle, repeated weekly and scaled up after Week 6.',
     steps: [
       {

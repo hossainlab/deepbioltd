@@ -121,6 +121,8 @@ export type TeachingStepIcon = 'concept' | 'code' | 'interpret' | 'forward'
 
 /** How a course teaches, shown as numbered steps after the Overview. */
 export interface TeachingMethod {
+  /** Section heading; defaults to "Teaching Method". A mentorship calls it something else. */
+  heading?: string
   lead?: string
   steps: { label: string; text: string; icon: TeachingStepIcon }[]
 }
