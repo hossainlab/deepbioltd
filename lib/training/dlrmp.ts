@@ -142,6 +142,8 @@ export interface DlrmpTrack {
   teams?: string[]
   /** The track's projects: one research team takes one project. */
   projects?: { title: string; objective: string }[]
+  /** The track-specific tools and methods used in Weeks 3 to 7. */
+  tools?: string[]
   /** What this track's safety gate is about, once it is defined. */
   gate?: string
 }
@@ -149,6 +151,7 @@ export interface DlrmpTrack {
 export const dlrmpTracks: DlrmpTrack[] = [
   {
     title: 'Structural Biology & Proteomics',
+    tools: ['Protein language models (ESM-2)', 'AlphaFold', 'Foldseek 3D search', 'Mol* 3D Viewer', 'Boltz-2 co-folding', 'OpenMM membrane molecular dynamics', 'PyMOL'],
     focus:
       'Protein structure prediction and validation, complex and interface modelling, structural similarity search, and atomistic simulation.',
     projects: [
@@ -166,6 +169,7 @@ export const dlrmpTracks: DlrmpTrack[] = [
   },
   {
     title: 'Chemistry & Cheminformatics',
+    tools: ['RDKit descriptors and PAINS filtering', 'pH 7.4 ionization', 'Boltz-2 co-folding vs. smina/Vina docking', 'ligand strain', 'OpenMM MD', 'retrosynthesis', 'scaffold-split QSAR and MMPA'],
     focus:
       'Molecular representation, protein-ligand prediction, docking and virtual screening, and activity and liability models built on curated assay data.',
     projects: [
@@ -183,6 +187,7 @@ export const dlrmpTracks: DlrmpTrack[] = [
   },
   {
     title: 'Genomics & Functional Regulation',
+    tools: ['AlphaGenome variant impact and saturation mutagenesis', 'ClinVar', 'gnomAD ancestry stratification', 'Ensembl VEP', 'ENCODE cCREs', 'GTEx eQTLs', 'JASPAR/UniBind TF motifs', 'Open Targets'],
     focus:
       'Regulatory sequence models, chromatin and expression data, and the functional interpretation of non-coding variation.',
     projects: [
@@ -200,6 +205,7 @@ export const dlrmpTracks: DlrmpTrack[] = [
   },
   {
     title: 'Mass Spectrometry & Metabolomics',
+    tools: ['MS2 preprocessing', 'adduct-mass conversion', 'neutral-loss mining', 'GNPS and MoNA spectral library search', 'SIRIUS formula ranking', 'MetFrag', 'MAGMa substructure coverage', 'RDKit validation'],
     focus:
       'Raw spectra to identified compounds: formula assignment, structure elucidation, spectral matching, and the confidence a match actually carries.',
     projects: [

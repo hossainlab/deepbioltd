@@ -142,6 +142,8 @@ export interface CourseTrack {
   teams?: string[]
   /** The track's projects; one research team takes one project. */
   projects?: { title: string; objective: string }[]
+  /** The track-specific tools and methods. */
+  tools?: string[]
   /** What the track's safety gate covers. */
   gate?: string
 }

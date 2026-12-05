@@ -394,6 +394,12 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
                               </ul>
                             </>
                           ) : null}
+                          {t.tools?.length ? (
+                            <p className="mt-3 font-mono text-[0.82rem] text-[color:var(--home-muted)]">
+                              <span className="font-sans font-semibold text-[color:var(--home-ink)]">Weeks 3–7 tools:</span>{' '}
+                              {t.tools.join(' · ')}
+                            </p>
+                          ) : null}
                           {t.gate && (
                             <p className="mt-2.5 text-[color:var(--home-muted)]">
                               <span className="font-semibold text-[color:var(--home-ink)]">Safety gate:</span> {t.gate}
