@@ -55,7 +55,7 @@ export const dryLabMentorship: Course = {
     },
     {
       label: 'From computation to the bench',
-      text: 'A dry-lab result is the start of the case, not the end of it, so every team closes by writing a validation plan: a ranked shortlist of candidates, the specific assay that would confirm or kill each one, the controls and the sample sizes it needs, the expected cost and turnaround, and the result that would falsify the prediction. The plan is published with the preprint and offered to partner laboratories in Bangladesh and abroad. Teams whose candidates are taken up stay involved in the validation work and are credited on whatever comes of it.',
+      text: 'A dry-lab result is the start of the case, not the end of it, so every team closes by writing a validation plan: a ranked shortlist of candidates, the specific assay that would confirm or kill each one, the controls and the sample sizes it needs, the expected cost and turnaround, and the result that would falsify the prediction. The plan is published with the preprint, and we approach wet labs in Bangladesh and abroad to take promising candidates forward. Those collaborations are sought case by case and none is promised: no team is told its candidates will reach a bench. Where one is taken up, the team stays involved in the validation work and is credited on whatever comes of it.',
     },
     {
       label: 'What this is not',
