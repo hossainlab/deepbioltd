@@ -76,6 +76,12 @@ export interface AuthorshipPolicy {
   closing?: string[]
 }
 
+/**
+ * One Overview paragraph. A plain string renders as-is; an object renders with
+ * its label in bold at the head of the paragraph, e.g. "Vision: ...".
+ */
+export type OverviewParagraph = string | { label: string; text: string }
+
 /** A course's policy on learner use of generative AI. */
 export interface AiPolicy {
   lead?: string
@@ -158,7 +164,7 @@ export interface Course {
   unit?: 'week' | 'day'
   /** One-sentence lede for the index card and article subtitle. */
   summary: string
-  overview: string[]
+  overview: OverviewParagraph[]
   prerequisites: string
   tools?: string[]
   /** Card image; falls back to the drawn glyph in app/training/page.tsx. */

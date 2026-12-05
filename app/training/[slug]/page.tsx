@@ -289,9 +289,15 @@ export default async function CourseSyllabus({ params }: { params: Promise<Param
               <section id="overview" className="scroll-mt-8">
                 <h2 className={h2}>Overview</h2>
                 <div className="space-y-4">
-                  {c.overview.map((para) => (
-                    <p key={para}>{para}</p>
-                  ))}
+                  {c.overview.map((para) =>
+                    typeof para === 'string' ? (
+                      <p key={para}>{para}</p>
+                    ) : (
+                      <p key={para.text}>
+                        <strong className="font-semibold">{para.label}:</strong> {para.text}
+                      </p>
+                    ),
+                  )}
                 </div>
                 <dl className={`mt-6 divide-y ${rule} border-y ${rule} text-[0.95rem]`}>
                   <div className="grid gap-1 py-2.5 sm:grid-cols-[9rem_1fr]">

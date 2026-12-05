@@ -40,11 +40,27 @@ export const dryLabMentorship: Course = {
     'The programme behind DeepBio’s twelve-week research mentorships: a team of five, one prior-art-cleared question, a dedicated mentor, and a preprint and journal submission with authorship earned against a published scorecard.',
   // Kept short on purpose: what it is, then the vision and the mission. The
   // mechanics live in Tracks, Teaching Method and the syllabus below.
+  // Kept short on purpose: what it is, then the vision, the mission and the
+  // route a computational result takes to a bench. Mechanics live in Tracks,
+  // Teaching Method and the syllabus below.
   overview: [
     'DLRMP is a twelve-week research mentorship run as a dry lab, not a classroom. A team of five, one question checked against the literature and found open, a dedicated mentor, and a manuscript at the end.',
-    'Vision: life scientists in Bangladesh who can carry a research question from raw data to published work themselves \u2014 without a reagent budget, an import licence, or a collaborator abroad to do the analysis for them.',
-    'Mission: train them by doing the work. Every learner runs every step, fixes real failures, owns one contribution area, audits a teammate\u2019s, and earns authorship against a scorecard published in advance. What leaves the programme is open: the data, the code, the preprint and the submitted paper.',
-    'Everything produced here is computational. A prediction is a hypothesis with an evidence case, never a measured result, and each track states plainly what its results do not establish.',
+    {
+      label: 'Vision',
+      text: 'Life scientists in Bangladesh who can carry a research question from raw data to published work themselves \u2014 without a reagent budget, an import licence, or a collaborator abroad to do the analysis for them.',
+    },
+    {
+      label: 'Mission',
+      text: 'Train them by doing the work. Every learner runs every step, fixes real failures, owns one contribution area, audits a teammate\u2019s, and earns authorship against a scorecard published in advance. What leaves the programme is open: the data, the code, the preprint and the submitted paper.',
+    },
+    {
+      label: 'From computation to the bench',
+      text: 'A dry-lab result is the start of the case, not the end of it, so every team closes by writing a validation plan: a ranked shortlist of candidates, the specific assay that would confirm or kill each one, the controls and the sample sizes it needs, the expected cost and turnaround, and the result that would falsify the prediction. The plan is published with the preprint and offered to partner laboratories in Bangladesh and abroad. Teams whose candidates are taken up stay involved in the validation work and are credited on whatever comes of it.',
+    },
+    {
+      label: 'What this is not',
+      text: 'The twelve weeks are entirely computational. The programme runs no wet lab, commissions no assays and guarantees no experimental follow-up: a prediction here is a hypothesis with an evidence case, never a measured result, and each track states plainly what its own results do not establish.',
+    },
   ],
   prerequisites:
     'Working Python, comfort with the command line and Git, and a background in the life sciences, pharmacy or chemistry appropriate to your track. A short self-paced bootpack on Python, Colab, Git and the agent workspace is sent ten days before Week 1, with a fifteen-minute diagnostic used to balance each team between stronger coders and stronger experimentalists. A laptop and a stable connection are required; GPU compute is provided.',
@@ -109,6 +125,7 @@ export const dryLabMentorship: Course = {
     'Apply a safety gate appropriate to your track, and state plainly what a computational result does not establish.',
     'Produce a repository that reruns on a clean machine, archived with a Zenodo DOI.',
     'Draft, critique and submit a manuscript to a peer-reviewed journal, and account for your own contribution under the CRediT taxonomy.',
+    'Write the wet-lab validation plan your computational result implies: the ranked candidates, the assay that would test each one, its controls, cost and turnaround, and the outcome that would falsify the prediction.',
     'Audit a teammate’s workstream well enough to find a real problem in it, and take an audit of your own without defensiveness.',
   ],
   syllabus: [
@@ -252,11 +269,12 @@ export const dryLabMentorship: Course = {
         'Final clean-checkout rerun and the Zenodo archive',
         'Preprint posting and journal selection',
         'Author order from the Week 10 scorecard, and what happens if you did not qualify',
+        'The validation plan: ranked candidates, assays, controls, cost, turnaround and the falsifying result',
         'What you owe reviewers after submission',
       ],
-      lab: 'Post the preprint, archive the repository with a DOI, submit to the journal, and present your own part of the work at the public demo day.',
+      lab: 'Write your team\u2019s wet-lab validation plan, then post the preprint, archive the repository with a DOI, submit to the journal, and present your own part of the work at the public demo day.',
       note: dlrmpSpine[6].detail,
-      assignment: 'Gate 3: a posted preprint, a journal submission receipt, an archived repository with a DOI, and a demo day presentation.',
+      assignment: 'Gate 3: a posted preprint, a journal submission receipt, an archived repository with a DOI, a wet-lab validation plan, and a demo day presentation.',
     },
   ],
   competencies: [
