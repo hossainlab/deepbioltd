@@ -72,7 +72,7 @@ const dimensions: Dimension[] = [
 function MotivationDiagram() {
   return (
     <figure className="mt-7 rounded-[4px] border border-[color:var(--home-rule-soft)] bg-[color:var(--home-highlight)]/30 p-5 sm:p-6">
-      <p className="font-mono text-[11px] uppercase tracking-wider text-[color:var(--home-accent)]">
+      <p className="font-mono text-[12px] uppercase tracking-wider text-[color:var(--home-accent)]">
         Why the shift to “data-first” scientific AI is no longer optional
       </p>
 
@@ -86,7 +86,7 @@ function MotivationDiagram() {
             <path d="M35.5 27l1.8 1.8 3.2-3.4" fill="none" stroke="var(--home-bg)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <p className="mt-2.5 text-[13px] font-semibold leading-snug">Strong prototype</p>
-          <p className="mt-1 text-[11.5px] leading-snug text-[color:var(--home-muted)]">
+          <p className="mt-1 text-[12px] leading-snug text-[color:var(--home-muted)]">
             Clean demo on curated benchmark data
           </p>
         </div>
@@ -104,7 +104,7 @@ function MotivationDiagram() {
             <path d="M35 10.5v3.5M35 16h.01" stroke="#D97706" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
           <p className="mt-2.5 text-[13px] font-semibold leading-snug">Fails unpredictably at scale</p>
-          <p className="mt-1 text-[11.5px] leading-snug text-[color:var(--home-muted)]">
+          <p className="mt-1 text-[12px] leading-snug text-[color:var(--home-muted)]">
             Breaks on real lab, hospital &amp; omics files
           </p>
         </div>
@@ -122,7 +122,7 @@ function MotivationDiagram() {
             <path d="M37.5 9.5a1.8 1.8 0 0 1 3 1.2c0 1-1.5 1.3-1.5 2.2M39 15h.01" fill="none" stroke="#D97706" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
           <p className="mt-2.5 text-[13px] font-semibold leading-snug">We blame the agent</p>
-          <p className="mt-1 text-[11.5px] leading-snug text-[color:var(--home-muted)]">
+          <p className="mt-1 text-[12px] leading-snug text-[color:var(--home-muted)]">
             Swapping models while the data stays broken
           </p>
         </div>
@@ -170,7 +170,7 @@ function AidarHubDiagram() {
       x: 174,
       y: 332,
       lineX: 256,
-      lineY: 294,
+      lineY: 302,
       title: 'Generalizability',
       sub: 'Representativeness · Balance · Bias',
     },
@@ -178,7 +178,7 @@ function AidarHubDiagram() {
       x: 506,
       y: 332,
       lineX: 424,
-      lineY: 294,
+      lineY: 302,
       title: 'Structural Readiness',
       sub: 'Features · Labels · Sample Diversity',
     },
@@ -190,7 +190,7 @@ function AidarHubDiagram() {
         viewBox="0 0 680 390"
         role="img"
         aria-label="AIDaR-BD Evaluations Framework showing five dimensions radiating from the central AIDaR hub: Semantic and Metadata, Access and Governance, Structural Readiness, Generalizability, and Data Quality."
-        className="h-auto w-full"
+        className="hidden h-auto w-full sm:block"
       >
         {/* Radial spokes */}
         {nodes.map((n) => (
@@ -231,7 +231,7 @@ function AidarHubDiagram() {
           y={220}
           textAnchor="middle"
           fill="var(--home-muted)"
-          fontSize="10.5"
+          fontSize="11.5"
           fontFamily="var(--font-mono), monospace"
         >
           5 Dimensions
@@ -241,9 +241,9 @@ function AidarHubDiagram() {
         {nodes.map((n) => (
           <g key={n.title} transform={`translate(${n.x}, ${n.y})`}>
             <rect
-              x={-114}
+              x={-120}
               y={-30}
-              width={228}
+              width={240}
               height={60}
               rx={5}
               fill="var(--home-bg)"
@@ -267,7 +267,7 @@ function AidarHubDiagram() {
               y={14}
               textAnchor="middle"
               fill="var(--home-muted)"
-              fontSize="10"
+              fontSize="11"
               fontFamily="var(--font-sans), system-ui, sans-serif"
             >
               {n.sub}
@@ -275,6 +275,15 @@ function AidarHubDiagram() {
           </g>
         ))}
       </svg>
+      {/* Below sm the 680-wide SVG shrinks its labels past legibility; list the same nodes instead. */}
+      <ul className="space-y-2 sm:hidden">
+        {nodes.map((n) => (
+          <li key={n.title} className="rounded-[3px] border border-[color:var(--home-rule-soft)] px-3 py-2">
+            <p className="text-[14px] font-semibold text-[color:var(--home-accent)]">{n.title}</p>
+            <p className="mt-0.5 text-[12.5px] text-[color:var(--home-muted)]">{n.sub}</p>
+          </li>
+        ))}
+      </ul>
       <figcaption className="mt-2.5 border-t border-[color:var(--home-rule-soft)] pt-2.5 text-[12.5px] leading-[1.55] text-[color:var(--home-muted)]">
         <strong className="font-semibold text-[color:var(--home-ink)]">Figure 1.</strong> The five-dimension AI Data
         Readiness (AIDaR) Evaluations Framework adapted for Bangladeshi life sciences and clinical datasets — measuring
@@ -328,7 +337,7 @@ export function AidarProgramView({
           <article className="mx-auto max-w-[50rem] pt-10">
             <Link
               href="/research/"
-              className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)] xl:hidden"
+              className="-my-2 inline-block py-2 text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)] xl:hidden"
             >
               ← Back to Research
             </Link>
@@ -393,7 +402,7 @@ export function AidarProgramView({
                         {d.metrics.map((m) => (
                           <li
                             key={m}
-                            className="rounded-[3px] bg-[color:var(--home-highlight)] px-2 py-0.5 font-mono text-[11.5px] leading-snug"
+                            className="rounded-[3px] bg-[color:var(--home-highlight)] px-2 py-0.5 font-mono text-[12px] leading-snug"
                           >
                             {m}
                           </li>
@@ -421,10 +430,10 @@ export function AidarProgramView({
 
             <hr className="mt-14 border-0 border-t border-[color:var(--home-rule)]" />
             <p className="mt-6 text-[13px] font-semibold">More research</p>
-            <ul className="mt-3 space-y-2 text-[15px]">
+            <ul className="mt-1.5 text-[15px]">
               {others.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/research/${o.slug}/`} className="hover:text-[color:var(--home-accent)]">
+                  <Link href={`/research/${o.slug}/`} className="inline-block py-1.5 hover:text-[color:var(--home-accent)]">
                     {o.title}
                   </Link>
                 </li>

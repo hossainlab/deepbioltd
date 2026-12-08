@@ -104,7 +104,7 @@ export default async function ResearchArticle({ params }: { params: Promise<Para
           </aside>
 
           <article className="mx-auto max-w-[48rem] pt-12">
-            <Link href="/research/" className="text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)] xl:hidden">
+            <Link href="/research/" className="-my-2 inline-block py-2 text-[13px] text-[color:var(--home-muted)] hover:text-[color:var(--home-accent)] xl:hidden">
               ← Back to Research
             </Link>
 

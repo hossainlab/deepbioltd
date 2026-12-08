@@ -39,20 +39,20 @@ export function Colophon({ className = 'max-w-[36rem]' }: { className?: string }
     <div className={`mx-auto w-full px-4 pb-8 sm:px-0 ${className}`}>
       <hr className="mt-8 border-0 border-t border-[color:var(--home-rule)]" />
       <footer className="mt-5 flex flex-col items-center gap-4 text-sm text-[color:var(--home-accent)] sm:flex-row sm:justify-start sm:gap-8">
-        <div className="flex items-center gap-5">
-          <a href="https://twitter.com/deepbioltd" target="_blank" rel="noopener noreferrer" aria-label="DeepBio on X" className="hover:opacity-70">
+        <div className="flex items-center gap-6">
+          <a href="https://twitter.com/deepbioltd" target="_blank" rel="noopener noreferrer" aria-label="DeepBio on X" className="-m-3 p-3 hover:opacity-70">
             <XIcon className="h-4 w-4" />
           </a>
-          <a href="https://www.linkedin.com/company/deepbioltd/" target="_blank" rel="noopener noreferrer" aria-label="DeepBio on LinkedIn" className="hover:opacity-70">
+          <a href="https://www.linkedin.com/company/deepbioltd/" target="_blank" rel="noopener noreferrer" aria-label="DeepBio on LinkedIn" className="-m-3 p-3 hover:opacity-70">
             <LinkedInIcon className="h-4 w-4" />
           </a>
-          <a href="https://www.facebook.com/deepbioltd" target="_blank" rel="noopener noreferrer" aria-label="DeepBio on Facebook" className="hover:opacity-70">
+          <a href="https://www.facebook.com/deepbioltd" target="_blank" rel="noopener noreferrer" aria-label="DeepBio on Facebook" className="-m-3 p-3 hover:opacity-70">
             <FacebookIcon className="h-4 w-4" />
           </a>
-          <a href="https://github.com/deepbio-lab" target="_blank" rel="noopener noreferrer" aria-label="DeepBio on GitHub" className="hover:opacity-70">
+          <a href="https://github.com/deepbio-lab" target="_blank" rel="noopener noreferrer" aria-label="DeepBio on GitHub" className="-m-3 p-3 hover:opacity-70">
             <GitHubIcon className="h-4 w-4" />
           </a>
-          <a href="mailto:info@deepbioltd.com" aria-label="Email DeepBio" className="hover:opacity-70">
+          <a href="mailto:info@deepbioltd.com" aria-label="Email DeepBio" className="-m-3 p-3 hover:opacity-70">
             <Mail className="h-[18px] w-[18px]" strokeWidth={1.6} />
           </a>
         </div>
@@ -60,9 +60,9 @@ export function Colophon({ className = 'max-w-[36rem]' }: { className?: string }
         {/* Legal pages were reachable only by typing the URL; a footer link is
             what readers and search engines both expect of them. */}
         <span className="flex items-center gap-4 sm:ml-auto">
-          <Link href="/trust/" className="hover:opacity-70">Trust Center</Link>
-          <Link href="/privacy/" className="hover:opacity-70">Privacy</Link>
-          <Link href="/terms/" className="hover:opacity-70">Terms</Link>
+          <Link href="/trust/" className="-my-2 py-2 hover:opacity-70">Trust Center</Link>
+          <Link href="/privacy/" className="-my-2 py-2 hover:opacity-70">Privacy</Link>
+          <Link href="/terms/" className="-my-2 py-2 hover:opacity-70">Terms</Link>
         </span>
       </footer>
     </div>

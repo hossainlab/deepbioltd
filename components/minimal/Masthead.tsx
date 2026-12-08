@@ -85,9 +85,9 @@ export function Masthead() {
             </span>
           </div>
           <div className="mt-6">
-            <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-3 text-sm sm:gap-x-6 sm:text-base">
+            <ul className="grid grid-cols-3 gap-x-4 py-1 text-sm sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-6 sm:text-base">
               {minimalNav.map((item) => (
-                <li key={item.name}>{item.name}</li>
+                <li key={item.name} className="py-2">{item.name}</li>
               ))}
             </ul>
           </div>
@@ -124,7 +124,7 @@ export function Masthead() {
             aria-label="Primary"
             className={`transition-[margin] duration-300 ${compact ? "mt-1" : "mt-6"}`}
           >
-            <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-3 text-sm sm:gap-x-6 sm:text-base">
+            <ul className="grid grid-cols-3 gap-x-4 py-1 text-sm sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-6 sm:text-base">
               {minimalNav.map((item) => {
                 if (item.external) {
                   return (
@@ -133,7 +133,7 @@ export function Masthead() {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="transition-colors hover:text-[color:var(--home-accent)]"
+                        className="block py-2 transition-colors hover:text-[color:var(--home-accent)]"
                       >
                         {item.name}
                       </a>
@@ -148,8 +148,8 @@ export function Masthead() {
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "text-[color:var(--home-accent)] underline decoration-1 underline-offset-[6px]"
-                          : "transition-colors hover:text-[color:var(--home-accent)]"
+                          ? "block py-2 text-[color:var(--home-accent)] underline decoration-1 underline-offset-[6px]"
+                          : "block py-2 transition-colors hover:text-[color:var(--home-accent)]"
                       }
                     >
                       {item.name}
