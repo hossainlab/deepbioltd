@@ -111,22 +111,22 @@ export const projects: ResearchProject[] = [
     stage: 'Active program · Framework & audit',
     title: 'AIDaR-BD: AI data readiness for scientific discovery in Bangladesh',
     subtitle:
-      'Measuring which properties of Bangladeshi biological and clinical data ecosystems predict the reliability and failure modes of foundation models and scientific AI agents.',
+      'Applying the five-dimension AIDaR evaluation framework to Bangladeshi biological and clinical data ecosystems — measuring which data properties predict downstream model and agent reliability.',
     problem:
-      'Scientific AI is shifting from curated benchmark tasks to models and agents that query experimental evidence, run analyses and guide follow-up experiments directly. In Bangladesh, substantial genomic, microbiological, natural-product and clinical data already exists across hospitals, national surveillance and universities, yet downstream AI systems fail on it for structural reasons: assay results trapped in PDFs, sequences deposited without linked MIC or clinical metadata, inconsistent units, missing negative controls and near-complete absence of South Asian strains and cohorts from reference benchmarks.',
+      'Strong scientific AI prototypes routinely fail unpredictably at scale — and teams blame the model or the agent, when the root cause is a data-readiness failure. In Bangladesh, rich genomic, microbiological, natural-product and clinical datasets already exist across hospitals, national surveillance and universities, yet foundation models and agents break on them because of structural gaps across data quality, semantic metadata, schema structure, population representativeness and reproducible access.',
     approach:
-      'AIDaR-BD treats AI Data Readiness as a measurable, testable relationship between data ecosystems and model behavior rather than a checklist of generic guidelines. First, we define an auditable six-dimension readiness rubric covering machine readability, sample-to-assay linkage, ontology resolution, protocol and unit provenance, negative-data retention and leakage-safe splits, and apply it across anchor Bangladeshi datasets in clinical AMR, medicinal natural products and public omics repositories. Second, we run controlled degradation benchmarks comparing frontier foundation models and scientific agents on raw as-published Bangladeshi records versus AIDaR-curated schemas to quantify which data interventions produce the largest gains in analytical reliability.',
+      'AIDaR-BD adapts the five-dimension AI Data Readiness (AIDaR) Evaluations Framework — Data Quality, Semantic & Metadata, Structural Readiness, Generalizability, and Access & Governance — into an auditable empirical program for Bangladesh. We measure dataset readiness across fifteen concrete criteria, build automated schema and ontology validators, and run controlled raw-versus-curated benchmarks to quantify how data readiness predicts downstream model and agent reliability.',
     models: [
-      'AIDaR-BD Readiness Rubric',
+      'AIDaR 5-Dimension Evaluations Framework',
       'Scientific coding & retrieval agents',
       'Boltz-2 & Chemprop benchmarks',
       'Evo 2 & ESM-2 evaluations',
     ],
     focus: [
-      'Baseline readiness audit across 50–100 public Bangladeshi biomedical, AMR and omics datasets',
-      'Curated, schema-validated open releases for Bangladeshi clinical AMR (BD-AMR-Ready) and natural products (BanglaNP-Ready)',
-      'Controlled raw-versus-curated reliability benchmarks for foundation models and tool-using scientific agents',
-      'Open rubric, validation scripts and a national working group with local research institutes and hospital labs',
+      'Formalizing the 15-metric AIDaR-BD readiness rubric across all five evaluation dimensions',
+      'Automated schema validation, ontology alignment and data-card tooling for Bangladeshi biological datasets',
+      'Controlled raw-versus-curated reliability benchmarks for biological foundation models and scientific AI agents',
+      'Open national working group uniting Bangladeshi wet labs, clinicians, diaspora researchers and AI engineers',
     ],
   },
   {

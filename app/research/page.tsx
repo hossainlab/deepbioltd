@@ -32,18 +32,28 @@ const stroke = {
  */
 function ProjectGlyph({ slug }: { slug: string }) {
   switch (slug) {
-    case 'aidar-bd':
-      // Linked relational data nodes feeding into a verified evaluation check.
+    case 'aidar-bd': {
+      // Five-dimension AIDaR evaluation hub: central circle radiating to five nodes.
+      const spokes = Array.from({ length: 5 }, (_, i) => {
+        const a = (i / 5) * Math.PI * 2 - Math.PI / 2
+        return { x: 40 + Math.cos(a) * 21, y: 31 + Math.sin(a) * 20 }
+      })
       return (
         <g {...stroke}>
-          <rect x="8" y="14" width="18" height="12" rx="2" />
-          <rect x="8" y="34" width="18" height="12" rx="2" />
-          <path d="M12 20h10M12 40h10" opacity={0.55} />
-          <path d="M26 20h10l6 10M26 40h10l6-10" opacity={0.6} />
-          <circle cx="56" cy="30" r="12" />
-          <path d="M51 30l3.5 3.5L62 26" strokeWidth={2} />
+          <circle cx="40" cy="31" r="8.5" fill="currentColor" fillOpacity={0.1} />
+          <circle cx="40" cy="31" r="2.2" fill="currentColor" stroke="none" />
+          {spokes.map((p, i) => (
+            <g key={i}>
+              <path
+                d={`M${40 + (p.x - 40) * 0.44} ${31 + (p.y - 31) * 0.44}L${40 + (p.x - 40) * 0.8} ${31 + (p.y - 31) * 0.8}`}
+                opacity={0.65}
+              />
+              <circle cx={p.x} cy={p.y} r="3.6" />
+            </g>
+          ))}
         </g>
       )
+    }
     case 'raredx-modality': {
       // A target with seven modality spokes.
       const spokes = Array.from({ length: 7 }, (_, i) => {

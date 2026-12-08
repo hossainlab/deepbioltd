@@ -7,6 +7,7 @@ import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
 import { projects, type ProjectFigure } from '@/lib/research/projects'
+import { AidarProgramView } from '@/components/research/AidarProgramView'
 
 type Params = { slug: string }
 
@@ -66,9 +67,13 @@ export default async function ResearchArticle({ params }: { params: Promise<Para
   const p = projects.find((x) => x.slug === slug)
   if (!p) notFound()
 
+  const others = projects.filter((x) => x.slug !== p.slug)
+  if (p.slug === 'aidar-bd') {
+    return <AidarProgramView project={p} others={others} />
+  }
+
   const words = [p.subtitle, p.problem, p.approach, ...p.models, ...p.focus].join(' ').split(/\s+/).length
   const minutes = Math.max(1, Math.round(words / 220))
-  const others = projects.filter((x) => x.slug !== p.slug)
   const figuresIn = (section: ProjectFigure['section']) =>
     (p.figures ?? []).filter((f) => f.section === section)
 
