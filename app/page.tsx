@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import React from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { teamMembers } from '@/lib/team/data'
 import { Shell } from '@/components/minimal/Shell'
 import { Masthead } from '@/components/minimal/Masthead'
@@ -47,8 +48,11 @@ export const metadata: Metadata = pageMetadata({
   path: '/',
 })
 
+const armLink =
+  'text-[color:var(--home-accent)] underline decoration-1 underline-offset-[3px] hover:decoration-2'
+
 export default function HomePage() {
-  // Split names into three balanced, top-aligned columns (column-major, like a credit roll).
+  // Quarter-width slots on desktop (one row of four), halves on mobile (2×2, no orphan).
   const team = teamMembers.filter((m) => !HIDDEN_FROM_HOME.has(m.name))
 
   return (
@@ -57,16 +61,17 @@ export default function HomePage() {
       <main className="mx-auto w-full max-w-[36rem] px-4 text-center text-[color:var(--home-ink)] sm:px-0">
 
         {/* Statement */}
-        <section className="text-sm leading-5">
-          <h1 className="mb-2 mt-8 text-sm font-bold leading-5">
+        <section className="text-[15px] leading-6">
+          <h1 className="mb-3 mt-8 text-[17px] font-bold leading-6 [text-wrap:balance]">
             Bioinformatics, Computational Biology &amp; AI Foundation Models for Biology.
           </h1>
-          <p className="mb-8">
+          <p className="mb-8 [text-wrap:pretty]">
             DeepBio is an applied computational biology company in Dhaka working across
             bioinformatics, molecular modelling and biological foundation models. We operate
-            three connected arms: hands-on dry-lab training, reproducible analysis services
-            for research groups and biotech teams, and in-house R&amp;D focused on high-burden
-            health problems.
+            three connected arms: hands-on dry-lab <Link href="/training/" className={armLink}>training</Link>,
+            reproducible analysis <Link href="/services/" className={armLink}>services</Link> for
+            research groups and biotech teams, and in-house <Link href="/research/" className={armLink}>R&amp;D</Link>{' '}
+            focused on high-burden health problems.
           </p>
         </section>
 
@@ -89,16 +94,16 @@ export default function HomePage() {
                       className={`object-cover object-top ${PORTRAIT_ZOOM[m.name] ?? ''}`}
                     />
                   </span>
-                  <span className="mt-2 block text-[12px] font-medium leading-[1.25] text-[color:var(--home-ink)] [text-wrap:balance] transition-colors group-hover:text-[color:var(--home-accent)]">
+                  <span className="mt-2 block text-[13px] font-medium leading-[1.25] text-[color:var(--home-ink)] [text-wrap:balance] transition-colors group-hover:text-[color:var(--home-accent)]">
                     {m.name}
                   </span>
-                  <span className="mt-0.5 block text-[10.5px] leading-[1.3] text-[color:var(--home-muted)] [text-wrap:balance]">
+                  <span className="mt-0.5 block text-[12px] leading-[1.3] text-[color:var(--home-muted)] [text-wrap:balance]">
                     {m.role}
                   </span>
                 </>
               )
               return (
-                <li key={m.name} className="w-1/3 px-1 sm:w-[calc(100%/6)]">
+                <li key={m.name} className="w-1/2 px-1 sm:w-1/4">
                   {m.linkedin ? (
                     <a
                       href={m.linkedin}
@@ -110,7 +115,7 @@ export default function HomePage() {
                       {card}
                     </a>
                   ) : (
-                    <div className="group block" aria-label={`${m.name}, ${m.role}`}>
+                    <div className="group block">
                       {card}
                     </div>
                   )}
