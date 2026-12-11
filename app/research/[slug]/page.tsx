@@ -8,6 +8,7 @@ import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
 import { projects, type ProjectFigure } from '@/lib/research/projects'
 import { AidarProgramView } from '@/components/research/AidarProgramView'
+import { BiofmProgramView } from '@/components/research/BiofmProgramView'
 
 type Params = { slug: string }
 
@@ -70,6 +71,9 @@ export default async function ResearchArticle({ params }: { params: Promise<Para
   const others = projects.filter((x) => x.slug !== p.slug)
   if (p.slug === 'aidar-bd') {
     return <AidarProgramView project={p} others={others} />
+  }
+  if (p.slug === 'biofm') {
+    return <BiofmProgramView project={p} others={others} />
   }
 
   const words = [p.subtitle, p.problem, p.approach, ...p.models, ...p.focus].join(' ').split(/\s+/).length

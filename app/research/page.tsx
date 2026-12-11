@@ -54,6 +54,23 @@ function ProjectGlyph({ slug }: { slug: string }) {
         </g>
       )
     }
+    case 'biofm':
+      // Multi-layer biological neural adaptation converging onto a prioritized target node.
+      return (
+        <g {...stroke}>
+          <circle cx="14" cy="14" r="3.2" />
+          <circle cx="14" cy="30" r="3.2" />
+          <circle cx="14" cy="46" r="3.2" />
+          <circle cx="40" cy="20" r="3.8" />
+          <circle cx="40" cy="40" r="3.8" />
+          <circle cx="65" cy="30" r="5.5" fill="currentColor" fillOpacity={0.14} />
+          <circle cx="65" cy="30" r="1.8" fill="currentColor" stroke="none" />
+          <path
+            d="M17.5 15L36 19M17.5 30L36 21M17.5 30L36 39M17.5 45L36 41M44 21.5L59.5 28M44 38.5L59.5 32"
+            opacity={0.65}
+          />
+        </g>
+      )
     case 'raredx-modality': {
       // A target with seven modality spokes.
       const spokes = Array.from({ length: 7 }, (_, i) => {

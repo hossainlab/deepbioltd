@@ -42,6 +42,50 @@ export interface ResearchProject {
 
 export const projects: ResearchProject[] = [
   {
+    slug: 'aidar-bd',
+    featured: true,
+    area: 'Scientific AI & Data Infrastructure',
+    stage: 'Active program · Framework & audit',
+    title: 'AIDaR-BD: AI data readiness for scientific discovery in Bangladesh',
+    subtitle:
+      'Applying the five-dimension AIDaR evaluation framework to Bangladeshi biological and clinical data ecosystems — measuring which data properties predict downstream model and agent reliability.',
+    problem:
+      'Strong scientific AI prototypes routinely fail unpredictably at scale — and teams blame the model or the agent, when the root cause is a data-readiness failure. In Bangladesh, rich genomic, microbiological, natural-product and clinical datasets already exist across hospitals, national surveillance and universities, yet foundation models and agents break on them because of structural gaps across data quality, semantic metadata, schema structure, population representativeness and reproducible access.',
+    approach:
+      'AIDaR-BD adapts the five-dimension AI Data Readiness (AIDaR) Evaluations Framework — Data Quality, Semantic & Metadata, Structural Readiness, Generalizability, and Access & Governance — into an auditable empirical program for Bangladesh. We measure dataset readiness across fifteen concrete criteria, build automated schema and ontology validators, and run controlled raw-versus-curated benchmarks to quantify how data readiness predicts downstream model and agent reliability.',
+    models: [
+      'AIDaR 5-Dimension Evaluations Framework',
+      'Scientific coding & retrieval agents',
+      'Boltz-2 & Chemprop benchmarks',
+      'Evo 2 & ESM-2 evaluations',
+    ],
+    focus: [
+      'Formalizing the 15-metric AIDaR-BD readiness rubric across all five evaluation dimensions',
+      'Automated schema validation, ontology alignment and data-card tooling for Bangladeshi biological datasets',
+      'Controlled raw-versus-curated reliability benchmarks for biological foundation models and scientific AI agents',
+      'Open national working group uniting Bangladeshi wet labs, clinicians, diaspora researchers and AI engineers',
+    ],
+  },
+  {
+    slug: 'biofm',
+    area: 'Biological Foundation Models',
+    stage: 'Active program · Adaptation & benchmarking',
+    title: 'BioFM: Teaching biological foundation models specific biology',
+    subtitle:
+      'Benchmarking, post-training and adapting open biological foundation models on domain-specific omics and perturbation data for target identification and biomarker discovery.',
+    problem:
+      'Hundreds of biological foundation models have been pretrained on public single-cell atlases, reference genomes and protein databases, yet off-the-shelf checkpoints rarely transfer cleanly to specific disease tissues, local cohorts or experimental assays. Without systematic model selection, domain post-training and honest comparison against classical baselines, foundation models risk adding complexity without measurable gain for target or biomarker decisions.',
+    approach:
+      'BioFM is structured around a four-stage adaptation loop: benchmark candidate pretrained models on held-out experimental data; post-train the strongest representations on domain-specific biology; deploy adapted models inside reproducible target-identification and biomarker-discovery workflows; and quantify lift over classical baselines before prioritizing candidates for wet-lab validation.',
+    models: ['scGPT', 'Geneformer', 'Evo 2', 'Nucleotide Transformer', 'ESM-2 / ESM C'],
+    focus: [
+      'Zero-shot versus post-trained benchmarking of biological foundation models against classical omics baselines',
+      'Parameter-efficient fine-tuning (LoRA and task adaptation) for disease-specific target identification and biomarker discovery',
+      'In-silico perturbation and gene-network workflows grounded in held-out cohort and split discipline',
+      'Reproducible, openly owned adapted checkpoints, evaluation harnesses and negative results',
+    ],
+  },
+  {
     slug: 'restoring-carbapenems',
     area: 'Antimicrobial Resistance',
     stage: 'Flagship program · In-silico screening',
@@ -102,31 +146,6 @@ export const projects: ResearchProject[] = [
         caption:
           'Screening cascade and program timeline. (a) Compounds surviving each gate on a logarithmic scale, with the engine annotated per stage; the expensive methods run only where earlier gates have removed the bulk of the library. (b) Work-package schedule with go/no-go milestones.',
       },
-    ],
-  },
-  {
-    slug: 'aidar-bd',
-    featured: true,
-    area: 'Scientific AI & Data Infrastructure',
-    stage: 'Active program · Framework & audit',
-    title: 'AIDaR-BD: AI data readiness for scientific discovery in Bangladesh',
-    subtitle:
-      'Applying the five-dimension AIDaR evaluation framework to Bangladeshi biological and clinical data ecosystems — measuring which data properties predict downstream model and agent reliability.',
-    problem:
-      'Strong scientific AI prototypes routinely fail unpredictably at scale — and teams blame the model or the agent, when the root cause is a data-readiness failure. In Bangladesh, rich genomic, microbiological, natural-product and clinical datasets already exist across hospitals, national surveillance and universities, yet foundation models and agents break on them because of structural gaps across data quality, semantic metadata, schema structure, population representativeness and reproducible access.',
-    approach:
-      'AIDaR-BD adapts the five-dimension AI Data Readiness (AIDaR) Evaluations Framework — Data Quality, Semantic & Metadata, Structural Readiness, Generalizability, and Access & Governance — into an auditable empirical program for Bangladesh. We measure dataset readiness across fifteen concrete criteria, build automated schema and ontology validators, and run controlled raw-versus-curated benchmarks to quantify how data readiness predicts downstream model and agent reliability.',
-    models: [
-      'AIDaR 5-Dimension Evaluations Framework',
-      'Scientific coding & retrieval agents',
-      'Boltz-2 & Chemprop benchmarks',
-      'Evo 2 & ESM-2 evaluations',
-    ],
-    focus: [
-      'Formalizing the 15-metric AIDaR-BD readiness rubric across all five evaluation dimensions',
-      'Automated schema validation, ontology alignment and data-card tooling for Bangladeshi biological datasets',
-      'Controlled raw-versus-curated reliability benchmarks for biological foundation models and scientific AI agents',
-      'Open national working group uniting Bangladeshi wet labs, clinicians, diaspora researchers and AI engineers',
     ],
   },
   {
