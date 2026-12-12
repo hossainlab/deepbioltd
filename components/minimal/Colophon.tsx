@@ -38,6 +38,11 @@ export function Colophon({ className = 'max-w-[36rem]' }: { className?: string }
   return (
     <div className={`mx-auto w-full px-4 pb-8 sm:px-0 ${className}`}>
       <hr className="mt-8 border-0 border-t border-[color:var(--home-rule)]" />
+      <p className="mt-5 text-center text-sm text-[color:var(--home-accent)] sm:text-left">
+        <a href="https://deepbio.zulipchat.com/join/q4txk5ymzp2ppximcqsway44/" target="_blank" rel="noopener noreferrer" className="-my-2 inline-block py-2 hover:opacity-70">
+          Join Zulip Community
+        </a>
+      </p>
       <footer className="mt-5 flex flex-col items-center gap-4 text-sm text-[color:var(--home-accent)] sm:flex-row sm:justify-start sm:gap-8">
         <div className="flex items-center gap-6">
           <a href="https://twitter.com/deepbioltd" target="_blank" rel="noopener noreferrer" aria-label="DeepBio on X" className="-m-3 p-3 hover:opacity-70">
