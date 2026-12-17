@@ -71,7 +71,7 @@ export const posts: Post[] = [
   {
     slug: 'nvidia-inception-program',
     title: 'DeepBio Limited joins the NVIDIA Inception program',
-    dek: 'DeepBio has been accepted into NVIDIA Inception, a program that helps startups build their solutions faster. Here is what that means for our research, solutions and training work, and what it does not mean.',
+    dek: 'DeepBio has been accepted into NVIDIA Inception. The program supports our work adapting and evaluating biological foundation models for high-burden health problems.',
     category: 'Company',
     date: '2026-12-17',
     author: 'DeepBio Limited',
@@ -85,42 +85,48 @@ export const posts: Post[] = [
     featured: true,
     intro: [
       lead(
-        'DeepBio Limited has been accepted into NVIDIA Inception, a program designed to help startups build their solutions faster and accelerate growth.',
-      ),
-      p(
-        'DeepBio is a research-driven biological AI company based in Dhaka, Bangladesh. Our work centres on adapting and evaluating pretrained biological foundation models, and on applying them to disease-specific and domain-specific research questions. That work is computationally demanding, and access to the right tools and technical guidance directly affects how quickly we can test an idea.',
+        'We are pleased to share that DeepBio Limited has been accepted into NVIDIA Inception, a program that supports startups building with AI and data science.',
       ),
     ],
     sections: [
       {
-        id: 'what-it-means',
-        title: 'What it means for our work',
+        id: 'our-mission',
+        title: 'Our mission',
         body: [
-          list('As an Inception member, DeepBio gains access to the program’s benefits for startups. We plan to use them across our three areas of work:', [
-            'Research: adapting and evaluating biological foundation models for our ongoing research programs.',
-            'Solutions: building accelerated computational workflows for partners in academia and industry.',
-            'Academy: giving learners in our training and mentorship programs exposure to current accelerated-computing practice.',
+          p(
+            'DeepBio is a biological AI company based in Dhaka, Bangladesh. We adapt and evaluate pretrained biological foundation models, the protein, genomic and single-cell models trained on very large sequence and expression datasets, and apply them to specific disease and domain questions. Our research programs focus on high-burden health problems, including antimicrobial resistance, neglected tropical diseases and population-specific biomarker discovery.',
+          ),
+          p(
+            'Alongside that research we run reproducible analysis services for research groups and biotech teams, and hands-on training for the next generation of computational biologists.',
+          ),
+        ],
+      },
+      {
+        id: 'why-it-matters',
+        title: 'Why NVIDIA Inception matters',
+        body: [
+          list('Biological foundation models are expensive to adapt and expensive to evaluate properly. Being part of NVIDIA Inception gives us access to:', [
+            'Technical guidance on training, fine-tuning and inference for large biological models.',
+            'Resources and tools for accelerated workflows in sequence modelling, structure prediction and molecular simulation.',
+            'A global community of startups working on AI for science and health.',
           ]),
           p(
-            'For a small team working from Bangladesh, the practical value is time. Less of it spent working around infrastructure limits means more of it spent on the biological question.',
+            'For a team working from Bangladesh, the practical value is time. Benchmarking one foundation model across many downstream biological tasks means a large number of fine-tuning and inference runs. The faster each run finishes, the more questions we can ask of a model before deciding whether to trust it.',
           ),
         ],
       },
       {
-        id: 'what-it-does-not-mean',
-        title: 'What it does not mean',
+        id: 'looking-ahead',
+        title: 'Looking ahead',
         body: [
+          list('This milestone will help us continue building:', [
+            'BioFM, our program for teaching biological foundation models specific biology and testing what they have learned.',
+            'Structure-guided discovery pipelines for antimicrobial resistance and neglected tropical diseases.',
+            'AIDaR-BD, our work measuring how ready Bangladeshi biological and clinical data is for AI, and which data properties make models reliable.',
+            'Training that gives our learners experience with current accelerated-computing practice.',
+          ]),
           p(
-            'We want to be plain about the scope. Inception is a program for startups. Membership is not an investment in DeepBio, and it is not a research partnership with NVIDIA or an endorsement of our results. Our scientific claims stand or fall on our own evidence, and computational predictions remain hypotheses until they are validated appropriately.',
-          ),
-        ],
-      },
-      {
-        id: 'what-comes-next',
-        title: 'What comes next',
-        body: [
-          p(
-            'We are setting up our program profile and working out which benefits fit our current research and training plans. We will share updates here as that work develops.',
+            'Our focus stays on the biology: helping scientists form and test hypotheses faster, and treating every computational prediction as a hypothesis until it is validated.',
           ),
         ],
       },
@@ -131,7 +137,6 @@ export const posts: Post[] = [
           p(
             'NVIDIA Inception is a free program for startups. It offers members technical resources and training, preferred pricing on NVIDIA hardware and software, and opportunities to connect with investors and with other companies in the program.',
           ),
-          note('NVIDIA, the NVIDIA logo and NVIDIA Inception are trademarks of NVIDIA Corporation.'),
         ],
       },
     ],
