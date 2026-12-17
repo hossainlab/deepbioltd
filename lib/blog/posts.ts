@@ -53,6 +53,8 @@ export interface Post {
   thumbFit?: 'cover' | 'contain'
   /** Alt text, required whenever `thumb` is set. */
   thumbAlt?: string
+  /** Post hero pairs the DeepBio wordmark with `thumb`, for a partner announcement. */
+  lockup?: boolean
   /** Opening paragraphs, before the first section heading. */
   intro: Block[]
   sections: Section[]
@@ -66,6 +68,74 @@ const lead = (text: string): Block => ({ text, lead: true })
 const list = (text: string, items: string[]): Block => ({ text, items })
 
 export const posts: Post[] = [
+  {
+    slug: 'nvidia-inception-program',
+    title: 'DeepBio Limited joins the NVIDIA Inception program',
+    dek: 'DeepBio has been accepted into NVIDIA Inception, a program that helps startups build their solutions faster. Here is what that means for our research, solutions and training work, and what it does not mean.',
+    category: 'Company',
+    date: '2026-12-17',
+    author: 'DeepBio Limited',
+    // Official member badge, unmodified, from NVIDIA's "Inception Badges" kit
+    // (design.nvidia.com, Inception Program, Member Badge). Its rules: no
+    // recolouring or reshaping, and never larger than our own logo.
+    thumb: '/blog/nvidia-inception-program-badge.svg',
+    thumbFit: 'contain',
+    thumbAlt: 'NVIDIA Inception Program member badge',
+    lockup: true,
+    featured: true,
+    intro: [
+      lead(
+        'DeepBio Limited has been accepted into NVIDIA Inception, a program designed to help startups build their solutions faster and accelerate growth.',
+      ),
+      p(
+        'DeepBio is a research-driven biological AI company based in Dhaka, Bangladesh. Our work centres on adapting and evaluating pretrained biological foundation models, and on applying them to disease-specific and domain-specific research questions. That work is computationally demanding, and access to the right tools and technical guidance directly affects how quickly we can test an idea.',
+      ),
+    ],
+    sections: [
+      {
+        id: 'what-it-means',
+        title: 'What it means for our work',
+        body: [
+          list('As an Inception member, DeepBio gains access to the program’s benefits for startups. We plan to use them across our three areas of work:', [
+            'Research: adapting and evaluating biological foundation models for our ongoing research programs.',
+            'Solutions: building accelerated computational workflows for partners in academia and industry.',
+            'Academy: giving learners in our training and mentorship programs exposure to current accelerated-computing practice.',
+          ]),
+          p(
+            'For a small team working from Bangladesh, the practical value is time. Less of it spent working around infrastructure limits means more of it spent on the biological question.',
+          ),
+        ],
+      },
+      {
+        id: 'what-it-does-not-mean',
+        title: 'What it does not mean',
+        body: [
+          p(
+            'We want to be plain about the scope. Inception is a program for startups. Membership is not an investment in DeepBio, and it is not a research partnership with NVIDIA or an endorsement of our results. Our scientific claims stand or fall on our own evidence, and computational predictions remain hypotheses until they are validated appropriately.',
+          ),
+        ],
+      },
+      {
+        id: 'what-comes-next',
+        title: 'What comes next',
+        body: [
+          p(
+            'We are setting up our program profile and working out which benefits fit our current research and training plans. We will share updates here as that work develops.',
+          ),
+        ],
+      },
+      {
+        id: 'about-nvidia-inception',
+        title: 'About NVIDIA Inception',
+        body: [
+          p(
+            'NVIDIA Inception is a free program for startups. It offers members technical resources and training, preferred pricing on NVIDIA hardware and software, and opportunities to connect with investors and with other companies in the program.',
+          ),
+          note('NVIDIA, the NVIDIA logo and NVIDIA Inception are trademarks of NVIDIA Corporation.'),
+        ],
+      },
+    ],
+  },
   {
     slug: 'community-partnership-program',
     title: 'Introducing the DeepBio Community Partnership Program',
@@ -178,7 +248,6 @@ export const posts: Post[] = [
     category: 'Partnerships',
     date: '2026-12-04',
     author: 'DeepBio Limited',
-    featured: true,
     intro: [
       lead(
         'We are opening the DeepBio Academic Partnership Program to university labs and departments across two explicit tracks: selective, no-fee R&D collaborations with wet-lab groups that bring clinical data, experimental validation or joint grant funding; and subsidized institutional partnerships for departments that want structured dry-lab training and project supervision for their students.',

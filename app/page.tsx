@@ -145,6 +145,19 @@ export default function HomePage() {
                 />
               </li>
             ))}
+            {/* Official NVIDIA badge, unmodified; centred under the grid and
+                linked to the announcement, which states what membership means. */}
+            <li className="col-start-2 flex h-[60px] items-center justify-center">
+              <Link href="/blog/nvidia-inception-program/" className="transition-opacity hover:opacity-80">
+                <Image
+                  src="/blog/nvidia-inception-program-badge.svg"
+                  alt="NVIDIA Inception Program member badge"
+                  width={139}
+                  height={60}
+                  unoptimized
+                />
+              </Link>
+            </li>
           </ul>
         </section>
       </main>
