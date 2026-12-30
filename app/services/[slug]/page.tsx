@@ -53,6 +53,12 @@ function PillarDiagram({ slug }: { slug: string }) {
       { label: 'Physics & Controls', sub: 'Splits · Diversity · ADMET' },
       { label: 'Actionable Shortlist', sub: 'Ranked Hits · Rationale' },
     ],
+    'biofm-foundation-model-adaptation': [
+      { label: 'Evaluate', sub: 'Held-Out Splits · Baselines' },
+      { label: 'Post-Train', sub: 'LoRA · Your Disease Data' },
+      { label: 'Run Workflows', sub: 'Targets · Biomarkers' },
+      { label: 'Decide & Iterate', sub: 'Orthogonal Evidence' },
+    ],
   }
 
   const items = stages[slug] ?? stages['bioinformatics-analysis-services']
@@ -188,19 +194,21 @@ export default async function ServicePillarPage({ params }: { params: Promise<Pa
                   Data security &amp; Trust Center
                 </Link>
               </div>
-              <figure className="mt-8 overflow-hidden rounded-[4px] border border-[color:var(--home-rule-soft)] bg-white">
-                <div className="relative aspect-[16/9] w-full">
-                  <Image
-                    src={pillar.thumb}
-                    alt={pillar.thumbAlt}
-                    fill
-                    sizes="(max-width: 50rem) 100vw, 50rem"
-                    priority
-                    unoptimized
-                    className={pillar.thumbFit === 'cover' ? 'object-cover' : 'object-contain p-3'}
-                  />
-                </div>
-              </figure>
+              {pillar.thumb && (
+                <figure className="mt-8 overflow-hidden rounded-[4px] border border-[color:var(--home-rule-soft)] bg-white">
+                  <div className="relative aspect-[16/9] w-full">
+                    <Image
+                      src={pillar.thumb}
+                      alt={pillar.thumbAlt ?? ''}
+                      fill
+                      sizes="(max-width: 50rem) 100vw, 50rem"
+                      priority
+                      unoptimized
+                      className={pillar.thumbFit === 'cover' ? 'object-cover' : 'object-contain p-3'}
+                    />
+                  </div>
+                </figure>
+              )}
               <PillarDiagram slug={pillar.slug} />
             </header>
 

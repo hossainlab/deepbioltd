@@ -6,11 +6,12 @@ import { Masthead } from '@/components/minimal/Masthead'
 import { Colophon } from '@/components/minimal/Colophon'
 import { PubEntry, Thumb, pubLink } from '@/components/minimal/PubEntry'
 import { servicePillars, type ServicePillar } from '@/lib/services/pillars'
+import { ProjectGlyph } from '@/components/research/ProjectGlyph'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Services | DeepBio',
   description:
-    'Bioinformatics Analysis Services, Molecular Dynamics Simulation Services, and AI Workflow for Your Next Experimental Decision.',
+    'Bioinformatics Analysis Services, Molecular Dynamics Simulation Services, AI Workflow for Your Next Experimental Decision, and BioFM biological foundation model adaptation.',
   path: '/services/',
 })
 
@@ -30,6 +31,7 @@ function ServiceEntry({ p, priority }: { p: ServicePillar; priority?: boolean })
           src={p.thumb}
           alt={p.thumbAlt}
           fit={p.thumbFit}
+          glyph={p.glyphSlug ? <ProjectGlyph slug={p.glyphSlug} /> : undefined}
           unoptimized
           priority={priority}
         />

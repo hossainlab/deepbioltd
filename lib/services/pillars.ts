@@ -40,10 +40,16 @@ export interface ServicePillar {
   kicker: string
   /** Key methods/topics shown on the compact index row. */
   highlights: string[]
-  /** 4:3 photocard image used on /services/ and as the hero figure on /services/[slug]/. */
-  thumb: string
-  thumbAlt: string
-  thumbFit: 'cover' | 'contain'
+  /**
+   * 4:3 photocard image used on /services/ and as the hero figure on
+   * /services/[slug]/. Omitted when the pillar falls back to a line drawing
+   * (see glyphSlug).
+   */
+  thumb?: string
+  thumbAlt?: string
+  thumbFit?: 'cover' | 'contain'
+  /** Research-program slug whose line drawing stands in for a missing thumb. */
+  glyphSlug?: string
   subtitle: string
   metaDescription: string
   overview: string[]
@@ -657,6 +663,157 @@ export const servicePillars: ServicePillar[] = [
       'ML predictors are trustworthy only inside their applicability domain; out-of-domain molecules or variants are flagged rather than scored silently.',
     ],
     ctaSubject: 'AI Workflow enquiry',
+  },
+
+  {
+    slug: 'biofm-foundation-model-adaptation',
+    title: 'BioFM — Biological Foundation Model Adaptation & Discovery',
+    shortTitle: 'BioFM Adaptation & Discovery',
+    kicker: 'Model Evaluation · Post-Training · Target & Biomarker Workflows',
+    highlights: ['scGPT · Geneformer', 'Evo 2 · AlphaGenome', 'LoRA post-training', 'Held-out evaluation'],
+    glyphSlug: 'biofm',
+    subtitle:
+      'Evaluate biological foundation models against your scientific questions, post-train them on your own disease data, and run target and biomarker workflows whose candidates you can defend.',
+    metaDescription:
+      'BioFM services from DeepBio: evaluating biological foundation models on your held-out data, post-training them on your disease biology, and running target and biomarker discovery workflows with measured lift over classical baselines.',
+    overview: [
+      'Open biological foundation models are pretrained on public atlases, reference genomes and protein databases. They rarely transfer cleanly to a specific disease tissue, a local cohort or your assay readout, and a checkpoint that tops a public leaderboard can sit below a well-tuned classical baseline on your own data.',
+      'BioFM is the service form of our in-house research program. We compare candidate models on your held-out data, post-train the strongest ones on your biology, wire the adapted models into target and biomarker workflows, and hand back the weights, evaluation harness and code so your team owns what was built.',
+    ],
+    modulesHeading: 'Four Stages of a BioFM Engagement',
+    modulesIntro:
+      'Each stage ends in a decision your team makes on measured evidence, and any stage can be the whole scope of work.',
+    modules: [
+      {
+        code: '01',
+        title: 'Find the models that work on your data',
+        summary:
+          'Evaluate biological foundation models against your scientific questions. Compare results on held-out data before choosing which models to use.',
+        items: [
+          'Candidate shortlist across single-cell, genomic and protein model families, matched to your modality and question',
+          'Zero-shot embedding and prediction probes run on donor-, cohort- or scaffold-disjoint held-out splits',
+          'Classical baselines (differential expression, regularized linear and Cox models, enrichment) scored on identical splits as the floor to beat',
+          'A written model-selection report naming which checkpoints earned further compute and which did not',
+        ],
+      },
+      {
+        code: '02',
+        title: 'Teach them your biology',
+        summary:
+          'Post-train models on your disease data and experiments. Measure what improves against the criteria your team has defined.',
+        items: [
+          'Parameter-efficient fine-tuning (LoRA, adapters) and continual domain pretraining on your omics and perturbation data',
+          'Task-specific prediction heads for your endpoint: cell state, response, variant effect or clinical label',
+          'Leakage-controlled training and evaluation protocol agreed with your team before any run',
+          'Lift reported against both the zero-shot checkpoint and the classical baseline, including where there is none',
+        ],
+      },
+      {
+        code: '03',
+        title: 'Run target and biomarker workflows',
+        summary:
+          'Combine your evaluated models with scientific tools to run virtual experiments. Compare predictions and rank target and biomarker candidates for follow-up.',
+        items: [
+          'In-silico perturbation and gene-network workflows built on the adapted checkpoints',
+          'Target prioritization combining model scores with pathway, structure and druggability evidence',
+          'Compact biomarker panels selected under nested cross-validation with fold-stability and confounder checks',
+          'Panels constrained to what your intended clinical or laboratory assay can actually measure',
+        ],
+      },
+      {
+        code: '04',
+        title: 'Decide which candidates to test',
+        summary:
+          'Assess candidates against orthogonal evidence from genetics, experiments and the literature. Inspect the proposed mechanisms, then use your experimental results to refine the next round.',
+        items: [
+          'Orthogonal triangulation against human genetics, public perturbation data and curated literature',
+          'Calibrated uncertainty and stability scores per candidate, with out-of-domain cases flagged rather than scored silently',
+          'Shortlists sized to your validation throughput and spread across distinct biological hypotheses',
+          'Retraining and re-ranking once your wet-lab results come back, closing the loop',
+        ],
+      },
+    ],
+    techHeading: 'Model Families & Adaptation Stack',
+    techIntro:
+      'Open-weight checkpoints with documented training recipes, adapted inside pinned, reproducible environments — no black-box APIs.',
+    techGroups: [
+      {
+        heading: 'Single-Cell & Transcriptomics',
+        detail: 'Cell-state embeddings, perturbation shifts and biomarker panels.',
+        items: ['scGPT', 'Geneformer', 'scFoundation', 'UCE', 'Scanpy / scvi-tools'],
+      },
+      {
+        heading: 'Genomics & Regulatory DNA',
+        detail: 'Long-context variant effect and non-coding regulation.',
+        items: ['Evo 2', 'AlphaGenome', 'Nucleotide Transformer', 'Borzoi / Enformer'],
+      },
+      {
+        heading: 'Proteins & Adaptation Tooling',
+        detail: 'Sequence–structure representations and the fine-tuning stack.',
+        items: ['ESM-2 / ESM C', 'Boltz-2', 'OpenFold', 'PyTorch / PEFT (LoRA)', 'Weights & configs versioned'],
+      },
+    ],
+    workflowIntro:
+      'The same four stages run as a project: scoped so you can stop after any one of them with something usable in hand.',
+    workflow: [
+      {
+        label: 'Step 01',
+        title: 'Evaluate',
+        detail:
+          'Frame the scientific question, agree the held-out splits and success criteria, then benchmark candidate models and classical baselines on your data.',
+      },
+      {
+        label: 'Step 02',
+        title: 'Post-Train',
+        detail:
+          'Fine-tune the surviving checkpoints on your disease data and experiments, measuring improvement against the criteria set in Step 01.',
+      },
+      {
+        label: 'Step 03',
+        title: 'Run Workflows',
+        detail:
+          'Deploy the adapted models in target prioritization, in-silico perturbation and biomarker panel workflows, and rank the candidates.',
+      },
+      {
+        label: 'Step 04',
+        title: 'Decide & Iterate',
+        detail:
+          'Check candidates against orthogonal evidence, inspect the proposed mechanisms, and refold your experimental results into the next round.',
+      },
+    ],
+    inputs: [
+      'Your scientific question and the decision it feeds (which targets to validate, which biomarkers to assay)',
+      'Disease or cohort data: single-cell or bulk expression, genomic variants, perturbation screens, proteomics, or clinical labels',
+      'Sample metadata rich enough to build honest splits (donor, batch, site, timepoint, ancestry where relevant)',
+      'Your success criteria and validation throughput, plus any existing baseline results to beat',
+    ],
+    deliverables: [
+      'Model evaluation report: which foundation models beat classical baselines on your held-out data, and by how much',
+      'Post-trained checkpoints with training recipes, data cards and versioned weights, owned by your team',
+      'Ranked target or biomarker candidates with per-candidate evidence, uncertainty and proposed mechanism',
+      'Reproducible evaluation harness, workflow code and pinned environment so every number can be rerun',
+    ],
+    caseStudiesHeading: 'The Research Program Behind This Service',
+    caseStudiesIntro:
+      'BioFM services run the same methodology as our in-house research program on foundation model adaptation.',
+    caseStudies: [],
+    relatedProgram: {
+      title: 'BioFM: Teaching biological foundation models specific biology',
+      href: '/research/biofm/',
+      summary:
+        'Our research program on benchmarking, post-training and adapting open biological foundation models — including the four-step comparison ladder every adaptation experiment is judged against.',
+    },
+    checks: [
+      'Splits are built before any model runs, and are donor-, cohort- or scaffold-disjoint so a reported gain is not memorized batch structure.',
+      'Every adapted model is compared against both its own zero-shot checkpoint and a tuned classical baseline on identical splits.',
+      'Candidate shortlists are checked for stability across folds and seeds, and against orthogonal genetic or experimental evidence, before they reach you.',
+    ],
+    limits: [
+      'A foundation model that cannot beat a well-tuned classical baseline on a leakage-free split is reported as a negative result, not promoted.',
+      'Adapted models prioritize experiments; they do not establish mechanism, efficacy or safety without wet-lab validation.',
+      'Post-training needs enough well-annotated data to learn from — where a cohort is too small or metadata too thin, we say so before taking the work.',
+    ],
+    ctaSubject: 'BioFM Foundation Model Adaptation enquiry',
   },
 ]
 

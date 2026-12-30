@@ -10,6 +10,7 @@ const navSections = [
   { id: 'evaluation', label: 'Measuring the Gain' },
   { id: 'models', label: 'Model Families' },
   { id: 'principles', label: 'Design Principles' },
+  { id: 'service', label: 'Work With Us' },
 ]
 
 type StageIcon = 'benchmark' | 'adapt' | 'workflow' | 'decide'
@@ -396,6 +397,37 @@ export function BiofmProgramView({
                     </div>
                   ))}
                 </div>
+              </section>
+
+              {/* 6. Service route into the same methodology */}
+              <section
+                id="service"
+                className="scroll-mt-24 rounded-[4px] border-l-2 border-[color:var(--home-accent)] bg-[color:var(--home-highlight)]/50 p-5"
+              >
+                <p className="font-mono text-[11.5px] uppercase tracking-wider text-[color:var(--home-accent)]">
+                  Run this on your own data
+                </p>
+                <h2 className="mt-1 text-[1rem] font-semibold leading-snug">
+                  <Link
+                    href="/services/biofm-foundation-model-adaptation/"
+                    className="hover:text-[color:var(--home-accent)]"
+                  >
+                    BioFM — Biological Foundation Model Adaptation &amp; Discovery Services
+                  </Link>
+                </h2>
+                <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[color:var(--home-muted)]">
+                  The same four stages, scoped as client work: evaluating candidate models on your held-out data,
+                  post-training them on your disease biology, and ranking targets and biomarkers for your next
+                  experiment.
+                </p>
+                <p className="mt-3">
+                  <Link
+                    href="/services/biofm-foundation-model-adaptation/"
+                    className="text-[13.5px] font-medium text-[color:var(--home-accent)] underline underline-offset-4 hover:opacity-70"
+                  >
+                    See the service details →
+                  </Link>
+                </p>
               </section>
             </div>
 
